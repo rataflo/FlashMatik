@@ -7,6 +7,7 @@ from datetime import date
 import sys
 from tempfile import mktemp
 import logging
+from logsetup import make_log_handler
 from pathlib import Path
 import uuid
 import serial
@@ -71,9 +72,11 @@ pulse_count = 0      # Compteur d'impulsions pour la série en cours
 
 CURRENT_PATH = os.path.dirname(os.path.abspath(__file__))
 LOG_FILENAME = Path(CURRENT_PATH, "log.txt")
+# Rotation du log (bead FlashMatik-00e): max 5 Mo, 3 backups (log.txt.1..3)
+file_handler = make_log_handler(LOG_FILENAME)
 logging.basicConfig(
     format="%(asctime)s %(levelname)s %(message)s",
-    filename=LOG_FILENAME,
+    handlers=[file_handler],
     level=logging.DEBUG,
     datefmt="%Y-%m-%d %H:%M:%S",
 )
