@@ -1,7 +1,7 @@
 {
   "id_booth": "Flashmatik",
   "log_filename": "log.txt",
-  "price":1000,
+  "price":1200,
   "cashless_mdb": true,
   "coin_acceptor":false
 }

@@ -354,6 +354,14 @@ def main():
                             initCashlessMDB()
                         cb_transaction_active = False
 
+            # Free
+            if CONFIG.price == 0:
+                if not START:
+                    START = True
+                    COINS = 0
+                    TM1637.show(str("busy"), colon=False)
+                    logging.info("Free mode - START")
+
             if arduino_ser and arduino_ser.in_waiting:          
                 line = arduino_ser.readline().decode().strip()
                 if line == CMD_QUERY:
