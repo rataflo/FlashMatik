@@ -58,7 +58,7 @@ void Dev::init() {
     delay(100);
     tmcRot.begin();
     tmcRot.toff(5);                 // Enables driver in software
-    tmcRot.rms_current(800);        // Set motor RMS current
+    tmcRot.rms_current(1300);        // Set motor RMS current
     tmcRot.microsteps(4);          // Set microsteps to 1/16th
     tmcRot.pwm_autoscale(true);
     tmcRot.en_spreadCycle(false);   // SpreadCycle pour meilleures performances vitesse
@@ -90,7 +90,6 @@ void Dev::initY() {
     stepperY.setAcceleration(parameters.params.initAccel);
     stepperY.moveTo(parameters.params.yDistance+50);
 
-    unsigned long tY = millis();
     while (digitalReadFast(Y_ENDSTOP_PIN)) {
         stepperY.run();
     }
@@ -117,6 +116,7 @@ void Dev::initRot() {
         stepperRot.run();
         optoFound = digitalReadFast(OPTO_PIN);
     }
+    Serial.println(stepperRot.currentPosition());
     Serial.println("optoFound: " + String(optoFound));
     stepperRot.stop();
     stepperRot.run();
@@ -141,6 +141,7 @@ bool Dev::rotate(bool waitForPaper){
         digitalWrite(ROT_PIN_ENABLE, LOW);
         stepperRot.setCurrentPosition(0);
         stepperRot.moveTo(bPair ? parameters.params.rotStepPair : parameters.params.rotStepImpair);
+        debug("nbSteps", bPair ? parameters.params.rotStepPair : parameters.params.rotStepImpair);
         bRotMoving = true;
         // check if arm need to be opened or closed.
         if(!bPair){
@@ -161,14 +162,17 @@ bool Dev::rotate(bool waitForPaper){
 
     if(stepperRot.distanceToGo() != 0){
         if (!bPair && !optoFound) {
-            optoFound = digitalReadFast(OPTO_PIN);
-            if(!optoFound){
-                stepperRot.run();
-            }else{
+            if(digitalReadFast(OPTO_PIN) && stepperRot.currentPosition() > OPTO_MIN_STEP){
+                // Opto franchi a une position credible
+                optoFound = true;
+                Serial.println("opto at: " + String(stepperRot.currentPosition()));
                 stepperRot.stop();
                 stepperRot.run();
                 stepperRot.setCurrentPosition(0); 
                 stepperRot.moveTo(parameters.params.nbStepCenterArm);
+            }else{
+                // Pas de trigger, ou pin deja HIGH trop tot (residu du tour precedent) : on continue
+                stepperRot.run();
             }
         } else {
             stepperRot.run();
@@ -272,7 +276,7 @@ void Dev::down(long nbSteps, bool bManual) {
     }
 }
 
-void Dev::up(bool bActivateExit, long nbSteps, bool bManual) {
+void Dev::up(bool bActivateExit, long nbSteps, bool bManual, bool bHome) {
 
     if(!bYMoving){
         debug("up", String("begin"));
@@ -293,13 +297,20 @@ void Dev::up(bool bActivateExit, long nbSteps, bool bManual) {
     }
 
     // Activate exit when Y is near the end of its movement
-    if(bActivateExit && stepperY.distanceToGo() < 100){
+    if(bActivateExit && stepperY.distanceToGo() < 400){
         digitalWriteFast(EXIT_PIN, HIGH);
     }
 
     if (!digitalReadFast(Y_ENDSTOP_PIN) || stepperY.distanceToGo() == 0) {
         //stepperY.stop();
         //stepperY.run();
+        //Don't touche the switch.
+        if(bHome && digitalReadFast(Y_ENDSTOP_PIN)){
+            Serial.println("more steps up");
+            stepperY.setCurrentPosition(0);
+            stepperY.moveTo(50);
+            return;
+        }
         stepperY.setCurrentPosition(0);
         if(bActivateExit){
             digitalWriteFast(EXIT_PIN, LOW);

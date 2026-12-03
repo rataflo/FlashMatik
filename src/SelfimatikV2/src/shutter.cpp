@@ -198,6 +198,11 @@ void Shutter::showCountdown() {
     
 }
 
+
+void Shutter::showSmiley() {
+    displayNumber(0);
+}
+
 void Shutter::showArrowDown() {
     /*for (int row = 0; row < 8; row++) {
         byte rowData = ARROWDOWN[row];

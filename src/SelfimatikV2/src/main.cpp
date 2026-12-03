@@ -133,8 +133,8 @@ void setup() {
         photoRequested = false;
     #endif*/
     
-    photoRequested = true;
-    shutter.showArrowDown();
+    //photoRequested = true;
+    //shutter.showArrowDown();
 
     //photoState = PAPER_CUT;
 }
@@ -344,6 +344,65 @@ void handlePhotoState() {
                 photoState = TAKE_PHOTO;
             }
             break;
+
+        case SPIT_STRIP:
+            if(!paper.isEndMove()){
+                paper.movePaperNextShot();
+            }else{
+                paper.resetMove();
+                photoState = SPIT_STRIP2;
+            }
+            break;
+        case SPIT_STRIP2:
+            if(!paper.isEndMove()){
+                paper.movePaperNextShot();
+            }else{
+                paper.resetMove();
+                photoState = SPIT_STRIP3;
+            }
+            break;
+        case SPIT_STRIP3:
+            if(!paper.isEndMove()){
+                paper.movePaperNextShot();
+            }else{
+                paper.resetMove();
+                photoState = SPIT_STRIP4;
+            }
+            break;
+        case SPIT_STRIP4:
+            if(!paper.isEndMove()){
+                paper.movePaperCutPos(); // Déplacer le papier pour la découpe
+            }else{
+                paper.resetMove();
+                photoState = SPIT_STRIP5;
+            }
+            break;
+        case SPIT_STRIP5:
+            if(!scissor.isEndMove()){
+                //digitalWriteFast(ROT_PIN_ENABLE, HIGH); //free rotation to help paper positioning
+                scissor.cutPaper(); // découper le papier
+            }else{
+                scissor.resetMove();
+                photoState = SPIT_STRIP6;
+            }
+            break;
+        case SPIT_STRIP6:
+            if(!scissor.isEndMove()){
+                scissor.close(); // Refermer les ciseaux
+            }else{
+                scissor.resetMove();
+                photoState = SPIT_STRIP7;
+            }
+            break;
+        case SPIT_STRIP7:
+            if(!paper.isEndMove()){
+                paper.movePaperOut(); // Sortie du papier
+            }else{
+                paper.resetMove();
+                photoState = PAPER_REWIND;
+            }
+            break;
+            
         case WAIT_DEV:
             break;
     }
@@ -431,7 +490,7 @@ void handleDevState() {
         case UP:
             if(!dev.isYEndMove()){
                 digitalWriteFast(SECOND_EXPOSURE_PIN, LOW);
-                dev.up(dev.exitNeeded(), parameters.params.yDistance + 20, false);
+                dev.up(dev.exitNeeded(), parameters.params.yDistance, false, true);
             }else{
                 dev.resetMove();
                 
@@ -465,7 +524,7 @@ void handleDevState() {
 
         case UP_FINISH:
             if(!dev.isYEndMove()){
-                dev.up(false, parameters.params.yExitDistance + 20);
+                dev.up(false, parameters.params.yExitDistance , false, true);
             }else{
                 dev.resetMove();
                 devState = IDLE_DEV;
@@ -498,7 +557,7 @@ void handleDevState() {
 
         case UP_EXIT:
             if(!dev.isYEndMove()){
-                dev.up(true, parameters.params.yExitDistance + 5);
+                dev.up(true, parameters.params.yExitDistance , false, true);
             }else{
                 dev.resetMove();
                 devState = WAIT_EXIT;
@@ -531,7 +590,7 @@ void handleDevState() {
 
         case MANUAL_UP:
             if(!dev.isYEndMove()){
-                dev.up(false, parameters.params.yPairDistance + 50, true);
+                dev.up(false, parameters.params.yPairDistance , true, true);
             }else{
                 dev.resetMove();
                 devState = IDLE_DEV; 
@@ -544,6 +603,7 @@ void handleDevState() {
         case UNPAUSE:
             dev.resetMove();
             digitalWriteFast(ROT_PIN_ENABLE, HIGH);
+            shutter.showSmiley();
             if(dev.isPair() && photoState == WAIT_DEV){
                 devState = WAIT_PAPER;
             }else{

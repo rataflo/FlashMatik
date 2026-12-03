@@ -98,6 +98,11 @@
 // (= 337 max sur l'ecart mesure 694..715) avec marge, arret sur l'opto a chaque tour impair.
 #define X_ROTATE_PAIR 353
 #define X_ROTATE_IMPAIR 400 //420
+// Le trigger opto n'est accepte qu'apres ce nombre de pas : si la pin est deja HIGH
+// au depart de la rotation (etat residuel / opto collant), ce n'est pas un vrai
+// passage et la rotation doit se poursuivre jusqu'a PAUSE (OPTO NOT FOUND).
+// Passage normal a ~353 pas, 60 laisse une large marge sans masquer un vrai trigger.
+#define OPTO_MIN_STEP 300
 
 #define Y_SPEED 2800 //3000 //4000 //8000
 #define Y_ACCEL 800 //1000 //10000
@@ -123,14 +128,14 @@
 #define SCISSOR_ACCEL 9000 // pas complets/s^2
 #define SCISSOR_STEP_OPENED 220 // pas complets pour ouvrir la cisaille
 
-#define NB_STEP_PAPER_ONE_SHOT 1824 // Number of step to move to another shot. Previous: 1860 (bande 20.0cm: x20/20.4), 1240 (x3/2 gear 20T/60T)
-#define NB_STEP_PAPER_CUT 3706 // Number of step to move paper to cut position. Previous: 3780 (bande 20.0cm: x20/20.4), 2520
-#define NB_STEP_PAPER_OUT 5441 // Number of step to move out paper. Previous: 5550 (bande 20.0cm: x20/20.4), 3700, 1285
+#define NB_STEP_PAPER_ONE_SHOT 1240 // Number of step to move to another shot. Previous: 1860 (bande 20.0cm: x20/20.4), 1240 (x3/2 gear 20T/60T)
+#define NB_STEP_PAPER_CUT 2520 // Number of step to move paper to cut position. Previous: 3780 (bande 20.0cm: x20/20.4), 2520
+#define NB_STEP_PAPER_OUT 3700 // Number of step to move out paper. Previous: 5550 (bande 20.0cm: x20/20.4), 3700, 1285
 #define PAPER_SPEED 1000
 #define PAPER_ACCEL 800
 #define PAPER_OUT_SPEED 1000
 #define PAPER_OUT_ACCEL 1500
-#define DELTA_FIRST_SHOT 1440 //Delta in step to do after paper reach opto 1. Previous: 960 (x3/2 gear 20T/60T), -80
+#define DELTA_FIRST_SHOT 960 //Delta in step to do after paper reach opto 1. Previous: 960 (x3/2 gear 20T/60T), -80
 
 #define INIT_SPEED 1000 //4000
 #define INIT_ACCEL 400 //5000
@@ -245,7 +250,14 @@ enum PhotoState {
     PREFLASH_START,
     RED,
     GREEN,
-    BLUE
+    BLUE,
+    SPIT_STRIP,
+    SPIT_STRIP2,
+    SPIT_STRIP3,
+    SPIT_STRIP4,
+    SPIT_STRIP5,
+    SPIT_STRIP6,
+    SPIT_STRIP7
 };
 
 enum DevState {

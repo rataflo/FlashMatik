@@ -1,4 +1,6 @@
 #include "lcd.h"
+#include "dev.h"
+#include <digitalWriteFast.h>
 
 using namespace Menu;
 LiquidCrystal lcd(LCD_PINS_RS, LCD_PINS_ENABLE, LCD_PINS_D4, LCD_PINS_D5, LCD_PINS_D6, LCD_PINS_D7);
@@ -64,6 +66,24 @@ result manualDevAction(eventMask e, prompt &item) {
     }
     return proceed;
 }
+
+// --- Calibration alignement bras / exit ---
+// Precondition : machine IDLE (photoState=IDLE_PHOTO, devState=IDLE_DEV) et un
+// bras deja aligne sur le premier bac (position 0).
+// Action : 14 rotations unitaires (un tour complet du carrousel 14 positions),
+// memes pas que le cycle DEV (rotStepPair/rotStepImpair + recentrage opto).
+// A la fin : le meme bras doit etre revenu sur le premier bac. Sinon la somme
+// des pas est fausse (menu Rotation : rotStepPair/rotStepImpair).
+result rotateAction(eventMask e, prompt &item) {
+    if (e == enterEvent) {
+        if (photoState == IDLE_PHOTO && devState == IDLE_DEV) {
+            Serial.println("ROTATE from LCD");
+            devState = ROTATE;
+        }
+    }
+    return proceed;
+}
+
 
 MENU(menuData,"Data",showEvent,anyEvent,noStyle
   ,FIELD(parameters.params.totStrip,"Total"," ",0,0,0,0, doNothing ,noEvent, noStyle)
@@ -296,20 +316,45 @@ MENU(menuShot,"Shot",showEvent,anyEvent,noStyle
   ,EXIT("<Back")
 );
 
+// --- Activation manuelle de la sortie papier (EXIT) ---
+// Envoie le signal de depart EXIT_PIN (Haut). En fonctionnement normal c'est
+// dev.up() qui pilote cette pin (HIGH en fin de course haute, LOW a la fin).
+result activateExitAction(eventMask e, prompt &item) {
+    if (e == enterEvent) {
+        digitalWriteFast(EXIT_PIN, HIGH);
+        delay(100);
+        digitalWriteFast(EXIT_PIN, LOW);
+        Serial.println("EXIT activated from LCD");
+    }
+    return proceed;
+}
+
+result spitStripAction(eventMask e, prompt &item) {
+    if (e == enterEvent) {
+        if (photoState == IDLE_PHOTO && devState == IDLE_DEV) {
+            Serial.println("Spit strip from LCD");
+            photoState = SPIT_STRIP;
+        }
+    }
+    return proceed;
+}
+
 // --- Menu de contrôle manuel ---
 MENU(menuManual, "Manual Control", doNothing, noEvent, noStyle
     ,OP("Move UP", manualUpAction, enterEvent)
     ,OP("Move DOWN", manualDownAction, enterEvent)
-    ,OP("/!\ Unpause DEV", manualDevAction, enterEvent)
+    ,OP("Unpause DEV", manualDevAction, enterEvent)
+    ,OP("Activate exit", activateExitAction, enterEvent)
+    ,OP("Rotate", rotateAction, enterEvent)
+    ,OP("Spit strip", spitStripAction, enterEvent)
     ,EXIT("<Back")
 );
 
 MENU(mainMenu,"Main menu",doNothing,noEvent,wrapStyle
-  ,SUBMENU(menuShot)
+  ,SUBMENU(menuManual) 
+  ,SUBMENU(menuSetup)
   ,SUBMENU(menuTimes)
   ,SUBMENU(menuData)
-  ,SUBMENU(menuSetup)
-  ,SUBMENU(menuManual)  
 );
 
 #define MAX_DEPTH 5
@@ -350,9 +395,9 @@ void initLCD() {
   defineShot4[1].enabled = parameters.params.shotExpTimes[3] != 3 ? disabledStatus : enabledStatus; 
 
   lcd.setCursor(0, 0);
-  lcd.print("Selfimatik");
+  lcd.print("FlashMatik");
   lcd.setCursor(0, 1);
-  lcd.print("V0.2");
+  lcd.print("V0.3");
   lcd.setCursor(0, 2);
   lcd.print("Startup...");
   Timer3.initialize(1000);

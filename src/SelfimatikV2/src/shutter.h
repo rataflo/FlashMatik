@@ -25,6 +25,7 @@ public:
     void showArrowDown();
     void showCross();
     void showError();
+    void showSmiley();
     void clearLedMatrix();
     byte getCountDown();
     byte getNumFrame();

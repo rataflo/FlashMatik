@@ -30,7 +30,7 @@ public:
     bool isYEndMove();
     void resetMove();
     void down(long nbSteps, bool bManual = false);
-    void up(bool bActivateExit, long nbSteps, bool bManual = false);
+    void up(bool bActivateExit, long nbSteps, bool bManual = false, bool bHome = false);
     void agitate(bool bUp);
     void drip();
     unsigned long getAgitateStart();
