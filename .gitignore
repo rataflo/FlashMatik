@@ -12,3 +12,8 @@ src/raspi/crontab.log
 
 # Python
 __pycache__/
+
+# Hugo build artifacts
+site/public/
+site/resources/
+site/.hugo_build.lock

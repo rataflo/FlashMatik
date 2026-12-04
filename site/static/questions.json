@@ -1,0 +1,86 @@
+[
+  {
+    "id": "cam-model",
+    "cat": "Modèles 3D",
+    "q": "Le design « camera v195 » (exporté le 04/12, camera_v2.step) contient aussi l'avance papier et le cutter : ce design couvre-t-il tout le module photo, et v195 est-il la dernière version ?",
+    "ctx": "L'export STEP (3,5 Mo, 66 composants) est sur la page Modèles 3D ; BOM dédiée dans Mécanique."
+  },
+  {
+    "id": "pi-model",
+    "cat": "Électronique",
+    "q": "Quel modèle exact de Raspberry Pi ? (4 / 5, RAM, alimentation)",
+    "ctx": "Le code est déployé sous /home/minutepapillons/photomaiton/, mais le modèle n'est nulle part documenté."
+  },
+  {
+    "id": "photo-cam",
+    "cat": "Électronique",
+    "q": "Quel modèle de caméra de prise de vue ? (et le modèle de la caméra de nuit du développement ?)",
+    "ctx": "camera.py gère l'acquisition ; la caméra de nuit est affichable en HDMI à l'arrière."
+  },
+  {
+    "id": "nema17",
+    "cat": "Mécanique",
+    "q": "Fournisseur et référence des 7× NEMA17 (couple, courant, longueur de câble) ? Sont-ils identiques ?",
+    "ctx": "L'inventaire Fusion montre : Nema17 ×4, Nema17Rot ×2, « Nema17 60cm 2,1A » ×1 (probablement la cisaille… non, la cisaille est NEMA34)."
+  },
+  {
+    "id": "nema34",
+    "cat": "Mécanique",
+    "q": "Fournisseur et référence du NEMA34 cisaille (2,1 A / 65 Ncm) ?",
+    "ctx": "Actionne la lame cutter via courroie 40T→20T, pilote TMC2226, MRES=8."
+  },
+  {
+    "id": "belt",
+    "cat": "Mécanique",
+    "q": "Longueurs et largeur exactes des courroies GT2 (axe PAPER synchronisé caméra, cisaille, autres) ?",
+    "ctx": "Poulies connues : 3764N107 ×2, 3764N114 (40T), 3764N118 (60T), + 5 poulies GT2 imprimées « PulleyGT2NoTeeth »."
+  },
+  {
+    "id": "psu",
+    "cat": "Électronique",
+    "q": "Références des alimentations : 110VAC→24VDC, 110VAC→12VDC/5VDC, et convertisseur 110/220V (puissances en W) ?",
+    "ctx": "La machine est alimentée 110VAC (boîte aux lettres / fairground ?) d'après le manuel V1.0."
+  },
+  {
+    "id": "chem-ra4",
+    "cat": "Chimie",
+    "q": "Recettes exactes des bacs RA4 : produits, dilutions, volumes, et températures (35 °C confirmés ?)",
+    "ctx": "Machine actuelle : 7 bras / 14 cuves, 3 bacs chauffés (résistances aquarium, pin 12), séjours 25/20 s (pair/impair), goutte-à-goutte 5 s (valeurs EEPROM)."
+  },
+  {
+    "id": "chem-bw",
+    "cat": "Chimie",
+    "q": "Processus noir et blanc : quelle(s) recette(s) exactement ? (le doc contient un PDF « 150 DIY BW formulas » de référence)",
+    "ctx": "Tu as demandé une partie chimie RA4 ET noir et blanc : je documente ce qui est confirmé et je marque le reste à préciser."
+  },
+  {
+    "id": "flash-circuit",
+    "cat": "Électronique",
+    "q": "Détail du circuit flash : condensateur (V, µF), transistor de puissance, enclencheur ?",
+    "ctx": "3 flashs (2 haut + 1 bas), trigger pin 45, pré-éclairage RGB 100/25/12 ms, matrice 6 pixels SPI."
+  },
+  {
+    "id": "mcmaster",
+    "cat": "Mécanique",
+    "q": "Les pièces McMaster du design (visserie, roulements, poulies, fins de course) sont-elles réellement achetées chez McMaster-Carr, avec les références exactes des variantes (longueurs de vis, Ø) ?",
+    "ctx": "L'inventaire Fusion donne : 91290A194 ×6, 91290A119 ×4, 93475A210 ×4, 97260A102 ×2, 5972K91 ×3, 7779K22, 7779K42, 7658K11, 5537T911, 38755A32, 91310A124, 98689A116, 91290A171."
+  },
+  {
+    "id": "h2010",
+    "cat": "Électronique",
+    "q": "Référence exacte du capteur optique H2010 (modèle, fabricant) ? Il sert aux optos ROT et papier.",
+    "ctx": "Composant « sptH2010 » présent dans l'inventaire et les STL (spider/)."
+  },
+  {
+    "id": "license",
+    "cat": "Projet",
+    "q": "Licence pour l'open source du tout : code (GPL/MIT ?), CAO (CC-BY-SA ?), docs (CC-BY ?)",
+    "ctx": "Tu as dit « l'idée est de tout mettre en open source » — il faut un choix de licence avant publication."
+  },
+  {
+    "id": "target",
+    "cat": "Projet",
+    "q": "La doc vise-t-elle la reproduction d'une unité complète (kit série) ou la documentation de la machine existante ?",
+    "ctx": "Ça fixe le niveau de détail (plans cotés, tolérances, BOM prix) de la V2 de cette doc."
+  }
+]
