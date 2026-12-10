@@ -1,12 +1,14 @@
 {{ define "main" }}
-{{ if eq .Kind "home" }}<h1>{{ .Title }}</h1>{{ end }}
+<article class="page">
+<h1>{{ with .Params.ref }}<span class="hno">{{ . }}</span>{{ end }}{{ .Title }}</h1>
 {{ .Content }}
-{{ if and (ne .Kind "home") .Pages }}
+{{ if .RegularPages }}
 <h2>Pages de cette section</h2>
 <ul>
-{{ range .Pages.ByWeight }}
+{{ range sort .RegularPages "Title" }}
   <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
 {{ end }}
 </ul>
 {{ end }}
+</article>
 {{ end }}

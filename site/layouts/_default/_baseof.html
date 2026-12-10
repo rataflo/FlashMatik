@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ .Title }} — FlashMatik</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="alternate" type="application/rss+xml" title="FlashMatik" href="/index.xml">
+</head>
+<body>
+<div class="sheet">
+
+<header class="docbar">
+  <span class="docbar-l">FLASHMATIK — DOSSIER DE FABRICATION</span>
+  <span class="docbar-r">DOC-FAB-001 · RÉV A</span>
+</header>
+
+<nav>
+  <a href="/" {{ if or (eq .Section "") (eq .Section "_index") }}class="active"{{ end }}>Accueil</a>
+  <a href="/mecanique/" {{ if eq .Section "mecanique" }}class="active"{{ end }}>Mécanique</a>
+  <a href="/electronique/" {{ if eq .Section "electronique" }}class="active"{{ end }}>Électronique</a>
+  <a href="/logiciel/" {{ if eq .Section "logiciel" }}class="active"{{ end }}>Logiciel</a>
+  <a href="/chimie/" {{ if eq .Section "chimie" }}class="active"{{ end }}>Chimie</a>
+  <a href="/modeles/" {{ if eq .Section "modeles" }}class="active"{{ end }}>Modèles 3D</a>
+  <a href="/questions/" {{ if eq .Section "questions" }}class="active"{{ end }}>Questions</a>
+</nav>
+
+<main>
+{{ block "main" . }}{{ end }}
+</main>
+
+<footer class="titleblock">
+  <div class="tb"><span>PROJET</span>FlashMatik</div>
+  <div class="tb"><span>DOCUMENT</span>Dossier de fabrication</div>
+  <div class="tb"><span>FEUILLE</span>{{ .Title }}</div>
+  <div class="tb"><span>ÉCHELLE</span>N.T.S.</div>
+  <div class="tb"><span>DATE</span>2026-12</div>
+  <div class="tb"><span>RÉV</span>A</div>
+  <div class="tb tb-src"><span>SOURCE</span>github.com/rataflo/FlashMatik</div>
+</footer>
+
+</div>
+</body>
+</html>

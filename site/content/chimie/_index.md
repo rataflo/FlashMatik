@@ -1,45 +1,48 @@
 ---
-title: "Chimie — RA4 et noir et blanc"
+title: "Chimie — papier N&B et RA4"
 weight: 40
+ref: "04"
 ---
 
-## Ce que la machine fait (confirmé)
+## Principe : du papier, pas de pellicule
 
-Le process de développement est mécanique et piloté par le firmware
-(machine à états `DevState`) :
+Le FlashMatik n'utilise **pas de pellicule** : la caméra (35 mm) expose le
+**papier photo** directement, en contact, sur un rouleau continu. Le papier
+exposé est ensuite développé sur place dans le circuit chimique — c'est le
+principe des anciens photomatons argentiques et des **tireuses
+automatiques** (print washers) : le papier passe d'un bain à l'autre par une
+suite de bras S, émerge développé, fixé et séché.
 
-1. Le carrousel **ROT** positionne la cuve (7 bras / 14 cuves).
-2. L'axe **Y** descend la pellicule dans le bac, **agite** (175 pas) et
-   remonte.
-3. **3 bacs chauffés à 35 °C** (résistances type aquarium, pin 12, impulsion
-   10 s) — développement, fixation, lavage.
-4. Séjours : 25 s (position paire) / 20 s (impaire), goutte à goutte 5 s.
-5. Séchage (séchoir) puis sortie papier (axe EXIT, UNO).
+## Le circuit : 7 bras S, 14 bacs
 
-Toutes les durées/températures sont dans l'**EEPROM** (menu LCD) — les valeurs
-ci-dessus sont celles de la machine actuelle.
+- **7 stations**, chacune traversée en « S » : le papier **descend** dans le
+  bac bas (immersion), est **agitée** par la course Y (175 pas), **remonte**
+  vers le bac haut, puis passe à la station suivante.
+- **14 bacs** au total (2 par station) sur le carrousel ROT.
+- Cuves révélateur **chauffées à 35 °C** (résistances type aquarium, pin 12,
+  impulsion 10 s) — la température est le paramètre n°1 de la vitesse de
+  développement.
+- Séjours : 25 s (position paire) / 20 s (impaire), goutte à goutte 5 s
+  (EEPROM).
 
-## RA4 (couleur)
+## Deux recettes possibles
 
-Process couleur négatif-positif. Les temps courts et la température 35 °C sont
-cohérents avec un dev/fix/lavage express type « auto-process » RA4.
+| | **Noir et blanc (papier)** | **Couleur (RA4)** |
+|---|---|---|
+| Principe | Développement argentique du papier | Développement coloré 3 couches |
+| Bains | Révélateur → arrêt → fixateur → eau | Dév. → (blanding) → stop/fix → eau |
+| Recette | **Recette slavich** (révélateur papier N&B, en possession du concepteur) | Chimie RA4 standard (type Cofro/Ilford) |
+| Température | ~20–25 °C (selon recette) | **38 °C** impératif (dérive = teintes) |
+| Contraintes | Tolérant ; agitation par passage Y | Très sensible : température, temps, contamination |
 
-<div class="warn">⚠️ <strong>À confirmer</strong> : produits exacts
-(développeur / fixateur / bain final), dilutions, volumes par bac, fréquence
-de renouvellement. → voir <a href="../questions/">la question chimie</a>.</div>
+> **N&B (recette slavich)** : révélateur papier concentré à diluer, bain
+> d'arrêt acide, fixateur — la recette exacte (diluutions, temps) est celle du
+> site *slavich*, fournie avec le projet.
+>
+> **RA4** : si la machine tourne en couleur, chaque bain doit rester propre
+> (les contaminations croisées tuent les teintes) et les temps de séjour
+> sont courts et critiques.
 
-## Noir et blanc
-
-Le dossier de référence contient le PDF *« 150 DIY Black and White Popular
-Photographic Formulas »* (`doc/`) — formules historiques DIY.
-
-<div class="warn">⚠️ <strong>À confirmer</strong> : quelle recette est
-effectivement utilisée en machine (et si la machine est configurée pour un
-process N&amp;B ou RA4 en production). → voir la page
-<a href="../questions/">À compléter</a>.</div>
-
-## Sécurité (rappel général)
-
-- Chimie photo : gants et aération ; ne pas mélanger dév/fix.
-- Bacs chauffés à 35 °C : brûlure + vapeurs.
-- Les résistances sont des éléments type aquarium : vérifier l'étanchéité.
+<div class="note">La machine est documentée ici en **mode N&B papier**
+(recette slavich) ; le mode couleur RA4 utilise les mêmes bacs, avec la
+chimie RA4 et la consigne de température 38 °C.</div>

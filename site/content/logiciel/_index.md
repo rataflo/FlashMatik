@@ -1,6 +1,7 @@
 ---
 title: "Logiciel"
 weight: 30
+ref: "03"
 ---
 
 Trois firmwares + supervision, tous dans `src/` :
@@ -14,7 +15,7 @@ Trois firmwares + supervision, tous dans `src/` :
 | `lcd.cpp` | 390 | LCD 20×4 + encodeur rotatif, menus de calibration |
 | `shutter.cpp` | 255 | Obturateur |
 | `parameters.cpp` | 236 | EEPROM : structure `storage` (≈ 50 paramètres), migrations `checkCode` v6→v10, `dumpParameters()` au boot |
-| `paper.cpp` | 177 | Avance / coupe / sortie pellicule |
+| `paper.cpp` | 177 | Avance / coupe / sortie du papier photo |
 | `scissor.cpp` | 85 | Cisaille : pas complets, 1900 mA RMS (plafonné 1,77 A), course 220 pas |
 | `constants.h` | 278 | **Tous** les pins, vitesses, courses, structure `storage`, enums d'états |
 | `tests.cpp` | 33 | Mode test interne |

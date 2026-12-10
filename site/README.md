@@ -21,18 +21,21 @@ Mettre à jour le site :
 
 ```
 cd site
-hugo -b /FlashMatik/ --cleanDestinationDir     # régénère public/ (toujours --cleanDestinationDir !)
-git -C .. worktree add --detach /tmp/ghpages gh-pages
-git -C /tmp/ghpages rm -rq .
-cp -rf public/. /tmp/ghpages/
-git -C /tmp/ghpages add -A
-git -C /tmp/ghpages commit -m "Update site"
-git -C /tmp/ghpages push origin gh-pages
-git worktree remove /tmp/ghpages
+# ⚠️ Git Bash : MSYS convertit « /FlashMatik/ » en « C:\Program Files\Git\FlashMatik\ »
+#    → désactiver la conversion de chemin, sinon liens « /Program Files/... » :
+MSYS_NO_PATHCONV=1 hugo -b /FlashMatik/ --cleanDestinationDir
+
+git worktree add --detach /tmp/ghpages gh-pages
+cd /tmp/ghpages && git rm -rq .
+cp -rf <repo>/site/public/. .
+git add -A && git commit -m "Update site" && git push origin gh-pages
+cd <repo> && git worktree remove /tmp/ghpages
 ```
 
 Notes :
 
+- Toujours `MSYS_NO_PATHCONV=1` (Git Bash) devant `hugo -b /FlashMatik/` :
+  sans ça la conversion de chemin MSYS corrompt la baseURL.
 - Toujours `--cleanDestinationDir` (ou vider `public/`) : Hugo ne supprime
   pas les fichiers obsolètes tout seul.
 - Les STEP de `static/models/` partent dans `gh-pages` (≈ 50 Mo) ;

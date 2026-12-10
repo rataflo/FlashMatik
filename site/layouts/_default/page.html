@@ -1,0 +1,6 @@
+{{ define "main" }}
+<article class="page">
+<h1>{{ with .Params.ref }}<span class="hno">{{ . }}</span>{{ end }}{{ .Title }}</h1>
+{{ .Content }}
+</article>
+{{ end }}

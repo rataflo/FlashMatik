@@ -1,43 +1,32 @@
 ---
-title: "FlashMatik — cabine photo automatique"
+title: "FlashMatik — Documentation de fabrication"
 ---
 
-**FlashMatik** (machine « Selfimatik ») est une cabine photo **autoportrée et
-autonome** : le client se place, paie (cashless MDB ou pièces), la machine
-expose, **développe la pellicule 35 mm sur place** (chimie chaude), coupe,
-sèche et restitue la photo.
+# FlashMatik
 
-## Architecture globale
+**Cabine photo argentique automatique.** La caméra expose le **papier photo**
+(rouleau continu) — pas de pellicule — le circuit chimique développe l'image
+**sur place**, la caméra découpe, et la trémie livre le tirage.
 
-```
-┌────────────────────────────┐   USB 115200            ┌──────────────────────────────┐
-│   RASPBERRY PI (supervision)│ ◄──────────────────────► │  CARTE PRINCIPALE MKS GEN_L V2.1 │
-│  main.py   : orchestration │   /dev/flashmatik (CH340)│  (Arduino MEGA 2560 intégré)     │
-│  camera.py : prises de vue │   + connecteur optique   │  firmware SelfimatikV2           │
-│  cashless  : paiement MDB  │     d'isolement          │  axes : ROT, Y, PAPER,           │
-│  pièces    : GPIO 14       │                          │  SCISSOR, SHUTTER + servo         │
-└────────────────────────────┘                          └───────┬──────────────────────────┘
-                                          UART 115200 (SW)      │             │ 24V DC
-                                                                 ▼             ▼
-                                                    TMC2226 ×5        alimentations 24/12/5 V DC
+<div class="specs">
+  <div class="spec"><span class="v">7</span><span class="l">bras S</span></div>
+  <div class="spec"><span class="v">14</span><span class="l">bacs</span></div>
+  <div class="spec"><span class="v">N&B / RA4</span><span class="l">chimie papier</span></div>
+  <div class="spec"><span class="v">35 mm</span><span class="l">caméra contact</span></div>
+  <div class="spec"><span class="v">230+</span><span class="l">STL / STEP</span></div>
+</div>
 
-+ carte secondaire « exit board » (Arduino UNO, firmware DeliveryUnit) :
-  sortie papier fin de développement (stepper UNO D4)
-```
+> Ce site est le **dossier de fabrication** open source du FlashMatik :
+> mécanique, électronique, logiciel, chimie, modèles 3D — et les questions
+> posées au concepteur pour combler les points qui manquent encore.
 
-| Bloc | Contenu |
-|---|---|
-| [Mécanique](mecanique/) | Les 7 axes, carrousel de cuves, BOM, pièces imprimées |
-| [Électronique](electronique/) | MKS GEN_L, TMC2226, pins, capteurs, alimentation, flashs |
-| [Logiciel](logiciel/) | Firmware Mega (C++), Raspberry Pi (Python), UNO, déploiement |
-| [Chimie](chimie/) | Process RA4 et noir et blanc, bacs chauffés |
-| [Modèles 3D](modeles/) | STEP, STL, DXF, bibliothèque Fusion 360 |
-| [À compléter](questions/) | ❓ Questions ouvertes — **réponds ici**, réponses exportables |
+## Sections
 
-## Statut
-
-- **V1** de la documentation publique, générée depuis le dépôt git et le design
-  Fusion 360 « SelfimatikV2 v286 » (183 composants).
-- Objectif : **tout open source** (mécanique, électronique, logiciel, chimie).
-- Les valeurs « machine » (EEPROM) priment sur les défauts du code ; en cas de
-  divergence, le code et les mesures au banc gagnent.
+<div class="grid">
+  <a class="card" href="mecanique/"><span class="no">01</span><h2>Mécanique</h2><p>Structure, 15 moteurs, transmission courroies GT2, circuit chimique 7 bras S / 14 bacs, BOM complète (Fusion 360).</p></a>
+  <a class="card" href="electronique/"><span class="no">02</span><h2>Électronique</h2><p>Arduino Mega 2560, 12 canaux DRV8825, afficheurs I2C, pinout complet et câblage.</p></a>
+  <a class="card" href="logiciel/"><span class="no">03</span><h2>Logiciel</h2><p>Firmware C++ (caméra, trémie), Python (Raspberry Pi, caméra, éclairage), variables partagées, séquence d'une photo.</p></a>
+  <a class="card" href="chimie/"><span class="no">04</span><h2>Chimie</h2><p>Développement **papier** : révélateur noir et blanc (recette slavich) ou RA4 couleur, arrêt, fixateur, bacs chauffés.</p></a>
+  <a class="card" href="modeles/"><span class="no">05</span><h2>Modèles 3D</h2><p>STL d'impression, STEP complets exportés depuis Fusion 360 (v286, caméra, sortie, sproc).</p></a>
+  <a class="card" href="questions/"><span class="no">06</span><h2>Questions</h2><p>Questionnaire interactif : 14 questions pour finaliser la documentation, réponses sauvegardées.</p></a>
+</div>
