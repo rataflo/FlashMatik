@@ -3,66 +3,116 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chimie — RA4 et noir et blanc · FlashMatik — Documentation technique</title>
-<meta name="description" content="Cabine photo automatique self-service : mécanique, électronique, logiciel, chimie">
-<link rel="stylesheet" href="/Program%20Files/Git/FlashMatik/style.css">
+<title>Chimie — papier N&amp;B et RA4 — FlashMatik</title>
+<meta name="description" content="Dossier de fabrication du FlashMatik — cabine photo argentique automatique : mécanique, électronique, logiciel, chimie papier, modèles 3D.">
+<link rel="stylesheet" href="/FlashMatik/style.css">
+<link rel="alternate" type="application/rss+xml" title="FlashMatik" href="/FlashMatik/index.xml">
 </head>
 <body>
-<header>
-  <div class="brand">FlashMatik <span class="sub">· documentation technique</span></div>
-  <nav>
-    <a href="/">Accueil</a>
-    <a href="/Program%20Files/Git/FlashMatik/mecanique/">Mécanique</a>
-    <a href="/Program%20Files/Git/FlashMatik/electronique/">Électronique</a>
-    <a href="/Program%20Files/Git/FlashMatik/logiciel/">Logiciel</a>
-    <a href="/Program%20Files/Git/FlashMatik/chimie/">Chimie</a>
-    <a href="/Program%20Files/Git/FlashMatik/modeles/">Modèles 3D</a>
-    <a href="/Program%20Files/Git/FlashMatik/questions/" class="q">❓ À compléter</a>
-  </nav>
+<div class="sheet">
+
+<header class="docbar">
+  <span>FLASHMATIK — DOSSIER DE FABRICATION</span>
+  <span>DOC-FAB-001 · RÉV A</span>
 </header>
+
+<nav>
+  <a href="/" >Accueil</a>
+  <a href="/FlashMatik/mecanique/" >Mécanique</a>
+  <a href="/FlashMatik/electronique/" >Électronique</a>
+  <a href="/FlashMatik/logiciel/" >Logiciel</a>
+  <a href="/FlashMatik/chimie/" class="active">Chimie</a>
+  <a href="/FlashMatik/modeles/" >Modèles 3D</a>
+  <a href="/FlashMatik/questions/" >Questions</a>
+</nav>
+
 <main>
 
-
-<h2 id="ce-que-la-machine-fait-confirmé">Ce que la machine fait (confirmé)</h2>
-<p>Le process de développement est mécanique et piloté par le firmware
-(machine à états <code>DevState</code>) :</p>
-<ol>
-<li>Le carrousel <strong>ROT</strong> positionne la cuve (7 bras / 14 cuves).</li>
-<li>L&rsquo;axe <strong>Y</strong> descend la pellicule dans le bac, <strong>agite</strong> (175 pas) et
-remonte.</li>
-<li><strong>3 bacs chauffés à 35 °C</strong> (résistances type aquarium, pin 12, impulsion
-10 s) — développement, fixation, lavage.</li>
-<li>Séjours : 25 s (position paire) / 20 s (impaire), goutte à goutte 5 s.</li>
-<li>Séchage (séchoir) puis sortie papier (axe EXIT, UNO).</li>
-</ol>
-<p>Toutes les durées/températures sont dans l&rsquo;<strong>EEPROM</strong> (menu LCD) — les valeurs
-ci-dessus sont celles de la machine actuelle.</p>
-<h2 id="ra4-couleur">RA4 (couleur)</h2>
-<p>Process couleur négatif-positif. Les temps courts et la température 35 °C sont
-cohérents avec un dev/fix/lavage express type « auto-process » RA4.</p>
-<div class="warn">⚠️ <strong>À confirmer</strong> : produits exacts
-(développeur / fixateur / bain final), dilutions, volumes par bac, fréquence
-de renouvellement. → voir <a href="../questions/">la question chimie</a>.</div>
-<h2 id="noir-et-blanc">Noir et blanc</h2>
-<p>Le dossier de référence contient le PDF <em>« 150 DIY Black and White Popular
-Photographic Formulas »</em> (<code>doc/</code>) — formules historiques DIY.</p>
-<div class="warn">⚠️ <strong>À confirmer</strong> : quelle recette est
-effectivement utilisée en machine (et si la machine est configurée pour un
-process N&amp;B ou RA4 en production). → voir la page
-<a href="../questions/">À compléter</a>.</div>
-<h2 id="sécurité-rappel-général">Sécurité (rappel général)</h2>
+<article class="page">
+<h1><span class="hno">04</span>Chimie — papier N&amp;B et RA4</h1>
+<h2 id="principe--du-papier-pas-de-pellicule">Principe : du papier, pas de pellicule</h2>
+<p>Le FlashMatik n&rsquo;utilise <strong>pas de pellicule</strong> : la caméra (35 mm) expose le
+<strong>papier photo</strong> directement, en contact, sur un rouleau continu. Le papier
+exposé est ensuite développé sur place dans le circuit chimique — c&rsquo;est le
+principe des anciens photomatons argentiques et des <strong>tireuses
+automatiques</strong> (print washers) : le papier passe d&rsquo;un bain à l&rsquo;autre par une
+suite de bras S, émerge développé, fixé et séché.</p>
+<h2 id="le-circuit--7-bras-s-14-bacs">Le circuit : 7 bras S, 14 bacs</h2>
 <ul>
-<li>Chimie photo : gants et aération ; ne pas mélanger dév/fix.</li>
-<li>Bacs chauffés à 35 °C : brûlure + vapeurs.</li>
-<li>Les résistances sont des éléments type aquarium : vérifier l&rsquo;étanchéité.</li>
+<li><strong>7 stations</strong>, chacune traversée en « S » : le papier <strong>descend</strong> dans le
+bac bas (immersion), est <strong>agitée</strong> par la course Y (175 pas), <strong>remonte</strong>
+vers le bac haut, puis passe à la station suivante.</li>
+<li><strong>14 bacs</strong> au total (2 par station) sur le carrousel ROT.</li>
+<li>Cuves révélateur <strong>chauffées à 35 °C</strong> (résistances type aquarium, pin 12,
+impulsion 10 s) — la température est le paramètre n°1 de la vitesse de
+développement.</li>
+<li>Séjours : 25 s (position paire) / 20 s (impaire), goutte à goutte 5 s
+(EEPROM).</li>
 </ul>
+<h2 id="deux-recettes-possibles">Deux recettes possibles</h2>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th><strong>Noir et blanc (papier)</strong></th>
+					<th><strong>Couleur (RA4)</strong></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Principe</td>
+					<td>Développement argentique du papier</td>
+					<td>Développement coloré 3 couches</td>
+			</tr>
+			<tr>
+					<td>Bains</td>
+					<td>Révélateur → arrêt → fixateur → eau</td>
+					<td>Dév. → (blanding) → stop/fix → eau</td>
+			</tr>
+			<tr>
+					<td>Recette</td>
+					<td><strong>Recette slavich</strong> (révélateur papier N&amp;B, en possession du concepteur)</td>
+					<td>Chimie RA4 standard (type Cofro/Ilford)</td>
+			</tr>
+			<tr>
+					<td>Température</td>
+					<td>~20–25 °C (selon recette)</td>
+					<td><strong>38 °C</strong> impératif (dérive = teintes)</td>
+			</tr>
+			<tr>
+					<td>Contraintes</td>
+					<td>Tolérant ; agitation par passage Y</td>
+					<td>Très sensible : température, temps, contamination</td>
+			</tr>
+	</tbody>
+</table>
+<blockquote>
+<p><strong>N&amp;B (recette slavich)</strong> : révélateur papier concentré à diluer, bain
+d&rsquo;arrêt acide, fixateur — la recette exacte (diluutions, temps) est celle du
+site <em>slavich</em>, fournie avec le projet.</p>
+<p><strong>RA4</strong> : si la machine tourne en couleur, chaque bain doit rester propre
+(les contaminations croisées tuent les teintes) et les temps de séjour
+sont courts et critiques.</p>
+</blockquote>
+<div class="note">La machine est documentée ici en **mode N&B papier**
+(recette slavich) ; le mode couleur RA4 utilise les mêmes bacs, avec la
+chimie RA4 et la consigne de température 38 °C.</div>
 
 
+</article>
 
 </main>
-<footer>
-  FlashMatik / Selfimatik — V1, en cours d'ouverture open source.
-  Source : dépôt git <code>FlashMatik</code> + design Fusion 360 « SelfimatikV2 v286 ».
+
+<footer class="titleblock">
+  <div class="tb"><span>PROJET</span>FlashMatik</div>
+  <div class="tb"><span>DOCUMENT</span>Dossier de fabrication</div>
+  <div class="tb"><span>FEUILLE</span>Chimie — papier N&amp;B et RA4</div>
+  <div class="tb"><span>ÉCHELLE</span>N.T.S.</div>
+  <div class="tb"><span>DATE</span>2026-12</div>
+  <div class="tb"><span>RÉV</span>A</div>
+  <div class="tb"><span>SOURCE</span>github.com/rataflo/FlashMatik</div>
 </footer>
+
+</div>
 </body>
 </html>

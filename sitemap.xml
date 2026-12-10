@@ -2,22 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>c:/Program%20Files/Git/FlashMatik/mecanique/</loc>
+    <loc>/FlashMatik/mecanique/</loc>
   </url><url>
-    <loc>c:/Program%20Files/Git/FlashMatik/mecanique/bom/</loc>
+    <loc>/FlashMatik/mecanique/bom/</loc>
   </url><url>
-    <loc>c:/Program%20Files/Git/FlashMatik/electronique/</loc>
+    <loc>/FlashMatik/electronique/</loc>
   </url><url>
-    <loc>c:/Program%20Files/Git/FlashMatik/mecanique/bom-camera/</loc>
+    <loc>/FlashMatik/mecanique/bom-camera/</loc>
   </url><url>
-    <loc>c:/Program%20Files/Git/FlashMatik/logiciel/</loc>
+    <loc>/FlashMatik/logiciel/</loc>
   </url><url>
-    <loc>c:/Program%20Files/Git/FlashMatik/chimie/</loc>
+    <loc>/FlashMatik/chimie/</loc>
   </url><url>
-    <loc>c:/Program%20Files/Git/FlashMatik/modeles/</loc>
+    <loc>/FlashMatik/modeles/</loc>
   </url><url>
-    <loc>c:/Program%20Files/Git/FlashMatik/questions/</loc>
+    <loc>/FlashMatik/questions/</loc>
   </url><url>
-    <loc>c:/Program%20Files/Git/FlashMatik/</loc>
+    <loc>/FlashMatik/</loc>
   </url>
 </urlset>

@@ -3,26 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mécanique · FlashMatik — Documentation technique</title>
-<meta name="description" content="Cabine photo automatique self-service : mécanique, électronique, logiciel, chimie">
-<link rel="stylesheet" href="/Program%20Files/Git/FlashMatik/style.css">
+<title>Mécanique — FlashMatik</title>
+<meta name="description" content="Dossier de fabrication du FlashMatik — cabine photo argentique automatique : mécanique, électronique, logiciel, chimie papier, modèles 3D.">
+<link rel="stylesheet" href="/FlashMatik/style.css">
+<link rel="alternate" type="application/rss+xml" title="FlashMatik" href="/FlashMatik/index.xml">
 </head>
 <body>
-<header>
-  <div class="brand">FlashMatik <span class="sub">· documentation technique</span></div>
-  <nav>
-    <a href="/">Accueil</a>
-    <a href="/Program%20Files/Git/FlashMatik/mecanique/">Mécanique</a>
-    <a href="/Program%20Files/Git/FlashMatik/electronique/">Électronique</a>
-    <a href="/Program%20Files/Git/FlashMatik/logiciel/">Logiciel</a>
-    <a href="/Program%20Files/Git/FlashMatik/chimie/">Chimie</a>
-    <a href="/Program%20Files/Git/FlashMatik/modeles/">Modèles 3D</a>
-    <a href="/Program%20Files/Git/FlashMatik/questions/" class="q">❓ À compléter</a>
-  </nav>
+<div class="sheet">
+
+<header class="docbar">
+  <span>FLASHMATIK — DOSSIER DE FABRICATION</span>
+  <span>DOC-FAB-001 · RÉV A</span>
 </header>
+
+<nav>
+  <a href="/" >Accueil</a>
+  <a href="/FlashMatik/mecanique/" class="active">Mécanique</a>
+  <a href="/FlashMatik/electronique/" >Électronique</a>
+  <a href="/FlashMatik/logiciel/" >Logiciel</a>
+  <a href="/FlashMatik/chimie/" >Chimie</a>
+  <a href="/FlashMatik/modeles/" >Modèles 3D</a>
+  <a href="/FlashMatik/questions/" >Questions</a>
+</nav>
+
 <main>
 
-
+<article class="page">
+<h1><span class="hno">01</span>Mécanique</h1>
+<p>La caméra (35 mm) expose le <strong>papier photo</strong> en contact sur le rouleau
+continu — pas de pellicule. Le circuit chimie développe l&rsquo;image sur place —
+<strong>7 bras S, 14 bacs</strong>, principe de la tireuse automatique en circuit fermé —
+le cutter découpe, la trémie livre le tirage.</p>
 <h2 id="axes-et-entraînements">Axes et entraînements</h2>
 <table>
 	<thead>
@@ -51,7 +62,7 @@
 			</tr>
 			<tr>
 					<td><strong>PAPER</strong></td>
-					<td>Avance pellicule, synchronisée par courroie avec la caméra</td>
+					<td>Avance du papier photo, synchronisée par courroie avec la caméra</td>
 					<td>NEMA17</td>
 					<td>Opto papier (pin 18)</td>
 					<td>Train 20T/60T (×3/2) ; 1797/3651/5361 pas (bande 20,0 cm)</td>
@@ -88,9 +99,11 @@
 </table>
 <h2 id="carrousel-de-chimie">Carrousel de chimie</h2>
 <ul>
-<li>7 bras / 14 cuves (machine actuelle ; le manuel V1.0 décrit encore 6/12).</li>
-<li><strong>3 bacs chauffés à 35 °C</strong> (résistances type aquarium, pilotées pin 12,
-impulsion 10 s) : développement, fixation, lavage.</li>
+<li><strong>7 bras / 14 cuves</strong> (machine actuelle ; le manuel V1.0 décrit encore
+6/12). Le papier descend dans le bac bas, est agité (175 pas), remonte,
+de station en station — carrousel chimique.</li>
+<li>Cuves révélateur <strong>chauffées à 35 °C</strong> (résistances type aquarium, pin 12,
+impulsion 10 s).</li>
 <li>Séjours cuve : 25 s (position paire) / 20 s (impaire), goutte à goutte 5 s —
 valeurs dans l&rsquo;EEPROM.</li>
 <li>Roulements <strong>LM6UU ×8</strong> et roulements à billes McMaster <strong>5972K91 ×3</strong>.</li>
@@ -140,25 +153,34 @@ McMaster déjà référencées dans le design.</li>
 « PulleyGT2NoTeeth » (×5) sont imprimées, les poulies GT2 <strong>achetées</strong>
 (3764N107/N114/N118).</li>
 </ul>
-<div class="warn">⚠️ À compléter : longueurs de courroies GT2, références des
-NEMA17/NEMA34, longueurs de visserie. Voir la page <a
-href="../questions/">À compléter</a>.</div>
+<div class="note">Longueurs de courroies GT2, références exactes des
+NEMA17/NEMA34 et visserie : voir le <a href="../questions/">questionnaire</a>
+— réponses en cours.</div>
 
 
 <h2>Pages de cette section</h2>
 <ul>
 
-  <li><a href="/Program%20Files/Git/FlashMatik/mecanique/bom/">BOM — design Fusion v286</a></li>
+  <li><a href="/FlashMatik/mecanique/bom/">BOM — design Fusion v286</a></li>
 
-  <li><a href="/Program%20Files/Git/FlashMatik/mecanique/bom-camera/">BOM caméra — design « camera v195 »</a></li>
+  <li><a href="/FlashMatik/mecanique/bom-camera/">BOM caméra — design « camera v195 »</a></li>
 
 </ul>
 
+</article>
 
 </main>
-<footer>
-  FlashMatik / Selfimatik — V1, en cours d'ouverture open source.
-  Source : dépôt git <code>FlashMatik</code> + design Fusion 360 « SelfimatikV2 v286 ».
+
+<footer class="titleblock">
+  <div class="tb"><span>PROJET</span>FlashMatik</div>
+  <div class="tb"><span>DOCUMENT</span>Dossier de fabrication</div>
+  <div class="tb"><span>FEUILLE</span>Mécanique</div>
+  <div class="tb"><span>ÉCHELLE</span>N.T.S.</div>
+  <div class="tb"><span>DATE</span>2026-12</div>
+  <div class="tb"><span>RÉV</span>A</div>
+  <div class="tb"><span>SOURCE</span>github.com/rataflo/FlashMatik</div>
 </footer>
+
+</div>
 </body>
 </html>

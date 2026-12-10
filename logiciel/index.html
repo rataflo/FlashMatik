@@ -3,26 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Logiciel · FlashMatik — Documentation technique</title>
-<meta name="description" content="Cabine photo automatique self-service : mécanique, électronique, logiciel, chimie">
-<link rel="stylesheet" href="/Program%20Files/Git/FlashMatik/style.css">
+<title>Logiciel — FlashMatik</title>
+<meta name="description" content="Dossier de fabrication du FlashMatik — cabine photo argentique automatique : mécanique, électronique, logiciel, chimie papier, modèles 3D.">
+<link rel="stylesheet" href="/FlashMatik/style.css">
+<link rel="alternate" type="application/rss+xml" title="FlashMatik" href="/FlashMatik/index.xml">
 </head>
 <body>
-<header>
-  <div class="brand">FlashMatik <span class="sub">· documentation technique</span></div>
-  <nav>
-    <a href="/">Accueil</a>
-    <a href="/Program%20Files/Git/FlashMatik/mecanique/">Mécanique</a>
-    <a href="/Program%20Files/Git/FlashMatik/electronique/">Électronique</a>
-    <a href="/Program%20Files/Git/FlashMatik/logiciel/">Logiciel</a>
-    <a href="/Program%20Files/Git/FlashMatik/chimie/">Chimie</a>
-    <a href="/Program%20Files/Git/FlashMatik/modeles/">Modèles 3D</a>
-    <a href="/Program%20Files/Git/FlashMatik/questions/" class="q">❓ À compléter</a>
-  </nav>
+<div class="sheet">
+
+<header class="docbar">
+  <span>FLASHMATIK — DOSSIER DE FABRICATION</span>
+  <span>DOC-FAB-001 · RÉV A</span>
 </header>
+
+<nav>
+  <a href="/" >Accueil</a>
+  <a href="/FlashMatik/mecanique/" >Mécanique</a>
+  <a href="/FlashMatik/electronique/" >Électronique</a>
+  <a href="/FlashMatik/logiciel/" class="active">Logiciel</a>
+  <a href="/FlashMatik/chimie/" >Chimie</a>
+  <a href="/FlashMatik/modeles/" >Modèles 3D</a>
+  <a href="/FlashMatik/questions/" >Questions</a>
+</nav>
+
 <main>
 
-
+<article class="page">
+<h1><span class="hno">03</span>Logiciel</h1>
 <p>Trois firmwares + supervision, tous dans <code>src/</code> :</p>
 <h2 id="1-firmware-principal--srcselfimatikv2-mega-2560-c-platformio">1. Firmware principal — <code>src/SelfimatikV2/</code> (Mega 2560, C++, PlatformIO)</h2>
 <table>
@@ -62,7 +69,7 @@
 			<tr>
 					<td><code>paper.cpp</code></td>
 					<td style="text-align: right">177</td>
-					<td>Avance / coupe / sortie pellicule</td>
+					<td>Avance / coupe / sortie du papier photo</td>
 			</tr>
 			<tr>
 					<td><code>scissor.cpp</code></td>
@@ -146,11 +153,20 @@ la carte principale (24 V + 5 V). Séparé électriquement du reste.</p>
 </ul>
 
 
+</article>
 
 </main>
-<footer>
-  FlashMatik / Selfimatik — V1, en cours d'ouverture open source.
-  Source : dépôt git <code>FlashMatik</code> + design Fusion 360 « SelfimatikV2 v286 ».
+
+<footer class="titleblock">
+  <div class="tb"><span>PROJET</span>FlashMatik</div>
+  <div class="tb"><span>DOCUMENT</span>Dossier de fabrication</div>
+  <div class="tb"><span>FEUILLE</span>Logiciel</div>
+  <div class="tb"><span>ÉCHELLE</span>N.T.S.</div>
+  <div class="tb"><span>DATE</span>2026-12</div>
+  <div class="tb"><span>RÉV</span>A</div>
+  <div class="tb"><span>SOURCE</span>github.com/rataflo/FlashMatik</div>
 </footer>
+
+</div>
 </body>
 </html>
