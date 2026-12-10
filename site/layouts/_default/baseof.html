@@ -3,29 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ .Title }} · {{ site.Title }}</title>
-<meta name="description" content="{{ site.Params.description }}">
+<title>{{ .Title }} — FlashMatik</title>
+<meta name="description" content="Dossier de fabrication du FlashMatik — cabine photo argentique automatique : mécanique, électronique, logiciel, chimie papier, modèles 3D.">
 <link rel="stylesheet" href="{{ "style.css" | relURL }}">
+<link rel="alternate" type="application/rss+xml" title="FlashMatik" href="{{ "index.xml" | relURL }}">
 </head>
 <body>
-<header>
-  <div class="brand">FlashMatik <span class="sub">· documentation technique</span></div>
-  <nav>
-    <a href="{{ "/" | relURL }}">Accueil</a>
-    <a href="{{ "mecanique/" | relURL }}">Mécanique</a>
-    <a href="{{ "electronique/" | relURL }}">Électronique</a>
-    <a href="{{ "logiciel/" | relURL }}">Logiciel</a>
-    <a href="{{ "chimie/" | relURL }}">Chimie</a>
-    <a href="{{ "modeles/" | relURL }}">Modèles 3D</a>
-    <a href="{{ "questions/" | relURL }}" class="q">❓ À compléter</a>
-  </nav>
+<div class="sheet">
+
+<header class="docbar">
+  <span>FLASHMATIK — DOSSIER DE FABRICATION</span>
+  <span>DOC-FAB-001 · RÉV A</span>
 </header>
+
+<nav>
+  <a href="{{ "/" | relURL }}" {{ if or (eq .Kind "home") (eq .Section "") }}class="active"{{ end }}>Accueil</a>
+  <a href="{{ "mecanique/" | relURL }}" {{ if eq .Section "mecanique" }}class="active"{{ end }}>Mécanique</a>
+  <a href="{{ "electronique/" | relURL }}" {{ if eq .Section "electronique" }}class="active"{{ end }}>Électronique</a>
+  <a href="{{ "logiciel/" | relURL }}" {{ if eq .Section "logiciel" }}class="active"{{ end }}>Logiciel</a>
+  <a href="{{ "chimie/" | relURL }}" {{ if eq .Section "chimie" }}class="active"{{ end }}>Chimie</a>
+  <a href="{{ "modeles/" | relURL }}" {{ if eq .Section "modeles" }}class="active"{{ end }}>Modèles 3D</a>
+  <a href="{{ "questions/" | relURL }}" {{ if eq .Section "questions" }}class="active"{{ end }}>Questions</a>
+</nav>
+
 <main>
 {{ block "main" . }}{{ end }}
 </main>
-<footer>
-  FlashMatik / Selfimatik — V1, en cours d'ouverture open source.
-  Source : dépôt git <code>FlashMatik</code> + design Fusion 360 « SelfimatikV2 v286 ».
+
+<footer class="titleblock">
+  <div class="tb"><span>PROJET</span>FlashMatik</div>
+  <div class="tb"><span>DOCUMENT</span>Dossier de fabrication</div>
+  <div class="tb"><span>FEUILLE</span>{{ .Title }}</div>
+  <div class="tb"><span>ÉCHELLE</span>N.T.S.</div>
+  <div class="tb"><span>DATE</span>2026-12</div>
+  <div class="tb"><span>RÉV</span>A</div>
+  <div class="tb"><span>SOURCE</span>github.com/rataflo/FlashMatik</div>
 </footer>
+
+</div>
 </body>
 </html>
