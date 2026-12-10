@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta name="generator" content="Hugo 0.166.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlashMatik — cabine photo automatique · FlashMatik — Documentation technique</title>
+<meta name="description" content="Cabine photo automatique self-service : mécanique, électronique, logiciel, chimie">
+<link rel="stylesheet" href="/Program%20Files/Git/FlashMatik/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">FlashMatik <span class="sub">· documentation technique</span></div>
+  <nav>
+    <a href="/">Accueil</a>
+    <a href="/Program%20Files/Git/FlashMatik/mecanique/">Mécanique</a>
+    <a href="/Program%20Files/Git/FlashMatik/electronique/">Électronique</a>
+    <a href="/Program%20Files/Git/FlashMatik/logiciel/">Logiciel</a>
+    <a href="/Program%20Files/Git/FlashMatik/chimie/">Chimie</a>
+    <a href="/Program%20Files/Git/FlashMatik/modeles/">Modèles 3D</a>
+    <a href="/Program%20Files/Git/FlashMatik/questions/" class="q">❓ À compléter</a>
+  </nav>
+</header>
+<main>
+
+<h1>FlashMatik — cabine photo automatique</h1>
+<p><strong>FlashMatik</strong> (machine « Selfimatik ») est une cabine photo <strong>autoportrée et
+autonome</strong> : le client se place, paie (cashless MDB ou pièces), la machine
+expose, <strong>développe la pellicule 35 mm sur place</strong> (chimie chaude), coupe,
+sèche et restitue la photo.</p>
+<h2 id="architecture-globale">Architecture globale</h2>
+<pre tabindex="0"><code>┌────────────────────────────┐   USB 115200            ┌──────────────────────────────┐
+│   RASPBERRY PI (supervision)│ ◄──────────────────────► │  CARTE PRINCIPALE MKS GEN_L V2.1 │
+│  main.py   : orchestration │   /dev/flashmatik (CH340)│  (Arduino MEGA 2560 intégré)     │
+│  camera.py : prises de vue │   + connecteur optique   │  firmware SelfimatikV2           │
+│  cashless  : paiement MDB  │     d&#39;isolement          │  axes : ROT, Y, PAPER,           │
+│  pièces    : GPIO 14       │                          │  SCISSOR, SHUTTER + servo         │
+└────────────────────────────┘                          └───────┬──────────────────────────┘
+                                          UART 115200 (SW)      │             │ 24V DC
+                                                                 ▼             ▼
+                                                    TMC2226 ×5        alimentations 24/12/5 V DC
+
++ carte secondaire « exit board » (Arduino UNO, firmware DeliveryUnit) :
+  sortie papier fin de développement (stepper UNO D4)
+</code></pre><table>
+	<thead>
+			<tr>
+					<th>Bloc</th>
+					<th>Contenu</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="mecanique/">Mécanique</a></td>
+					<td>Les 7 axes, carrousel de cuves, BOM, pièces imprimées</td>
+			</tr>
+			<tr>
+					<td><a href="electronique/">Électronique</a></td>
+					<td>MKS GEN_L, TMC2226, pins, capteurs, alimentation, flashs</td>
+			</tr>
+			<tr>
+					<td><a href="logiciel/">Logiciel</a></td>
+					<td>Firmware Mega (C++), Raspberry Pi (Python), UNO, déploiement</td>
+			</tr>
+			<tr>
+					<td><a href="chimie/">Chimie</a></td>
+					<td>Process RA4 et noir et blanc, bacs chauffés</td>
+			</tr>
+			<tr>
+					<td><a href="modeles/">Modèles 3D</a></td>
+					<td>STEP, STL, DXF, bibliothèque Fusion 360</td>
+			</tr>
+			<tr>
+					<td><a href="questions/">À compléter</a></td>
+					<td>❓ Questions ouvertes — <strong>réponds ici</strong>, réponses exportables</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="statut">Statut</h2>
+<ul>
+<li><strong>V1</strong> de la documentation publique, générée depuis le dépôt git et le design
+Fusion 360 « SelfimatikV2 v286 » (183 composants).</li>
+<li>Objectif : <strong>tout open source</strong> (mécanique, électronique, logiciel, chimie).</li>
+<li>Les valeurs « machine » (EEPROM) priment sur les défauts du code ; en cas de
+divergence, le code et les mesures au banc gagnent.</li>
+</ul>
+
+
+
+</main>
+<footer>
+  FlashMatik / Selfimatik — V1, en cours d'ouverture open source.
+  Source : dépôt git <code>FlashMatik</code> + design Fusion 360 « SelfimatikV2 v286 ».
+</footer>
+</body>
+</html>

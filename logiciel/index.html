@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logiciel · FlashMatik — Documentation technique</title>
+<meta name="description" content="Cabine photo automatique self-service : mécanique, électronique, logiciel, chimie">
+<link rel="stylesheet" href="/Program%20Files/Git/FlashMatik/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">FlashMatik <span class="sub">· documentation technique</span></div>
+  <nav>
+    <a href="/">Accueil</a>
+    <a href="/Program%20Files/Git/FlashMatik/mecanique/">Mécanique</a>
+    <a href="/Program%20Files/Git/FlashMatik/electronique/">Électronique</a>
+    <a href="/Program%20Files/Git/FlashMatik/logiciel/">Logiciel</a>
+    <a href="/Program%20Files/Git/FlashMatik/chimie/">Chimie</a>
+    <a href="/Program%20Files/Git/FlashMatik/modeles/">Modèles 3D</a>
+    <a href="/Program%20Files/Git/FlashMatik/questions/" class="q">❓ À compléter</a>
+  </nav>
+</header>
+<main>
+
+
+<p>Trois firmwares + supervision, tous dans <code>src/</code> :</p>
+<h2 id="1-firmware-principal--srcselfimatikv2-mega-2560-c-platformio">1. Firmware principal — <code>src/SelfimatikV2/</code> (Mega 2560, C++, PlatformIO)</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Fichier</th>
+					<th style="text-align: right">Lignes</th>
+					<th>Rôle</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>main.cpp</code></td>
+					<td style="text-align: right">561</td>
+					<td>Séquence de démarrage (LCD → drivers TMC → home des axes), boucle principale, dialogue série avec le Pi</td>
+			</tr>
+			<tr>
+					<td><code>dev.cpp</code></td>
+					<td style="text-align: right">514</td>
+					<td>Axes ROT/Y (+ frein, séchoir) : init TMC, home, déplacements</td>
+			</tr>
+			<tr>
+					<td><code>lcd.cpp</code></td>
+					<td style="text-align: right">390</td>
+					<td>LCD 20×4 + encodeur rotatif, menus de calibration</td>
+			</tr>
+			<tr>
+					<td><code>shutter.cpp</code></td>
+					<td style="text-align: right">255</td>
+					<td>Obturateur</td>
+			</tr>
+			<tr>
+					<td><code>parameters.cpp</code></td>
+					<td style="text-align: right">236</td>
+					<td>EEPROM : structure <code>storage</code> (≈ 50 paramètres), migrations <code>checkCode</code> v6→v10, <code>dumpParameters()</code> au boot</td>
+			</tr>
+			<tr>
+					<td><code>paper.cpp</code></td>
+					<td style="text-align: right">177</td>
+					<td>Avance / coupe / sortie pellicule</td>
+			</tr>
+			<tr>
+					<td><code>scissor.cpp</code></td>
+					<td style="text-align: right">85</td>
+					<td>Cisaille : pas complets, 1900 mA RMS (plafonné 1,77 A), course 220 pas</td>
+			</tr>
+			<tr>
+					<td><code>constants.h</code></td>
+					<td style="text-align: right">278</td>
+					<td><strong>Tous</strong> les pins, vitesses, courses, structure <code>storage</code>, enums d&rsquo;états</td>
+			</tr>
+			<tr>
+					<td><code>tests.cpp</code></td>
+					<td style="text-align: right">33</td>
+					<td>Mode test interne</td>
+			</tr>
+	</tbody>
+</table>
+<p>Deux machines à états pilotent la machine (définies dans <code>constants.h</code>) :</p>
+<ul>
+<li><code>PhotoState</code> : compteur → prise de vue → avance papier → coupe → sortie…</li>
+<li><code>DevState</code> : rotation cuve → descente → agitation → sortie → séchage…</li>
+</ul>
+<h2 id="2-supervision--srcraspi-raspberry-pi-python">2. Supervision — <code>src/raspi/</code> (Raspberry Pi, Python)</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Fichier</th>
+					<th>Rôle</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>main.py</code></td>
+					<td>Orchestration : ouvre <code>/dev/flashmatik</code> à 115200, dialogue <code>QUERY</code> → <code>START</code>/<code>NO_START</code>, paiement, GPIO</td>
+			</tr>
+			<tr>
+					<td><code>camera.py</code></td>
+					<td>Acquisition photo, effets</td>
+			</tr>
+			<tr>
+					<td><code>cashlessMDB.py</code></td>
+					<td>Bus MDB cashless</td>
+			</tr>
+			<tr>
+					<td><code>config.json</code></td>
+					<td>Prix (10 €), paiement MDB on / pièces off</td>
+			</tr>
+			<tr>
+					<td><code>boothlauncher.sh</code></td>
+					<td>Lancement en tâche de fond (nohup)</td>
+			</tr>
+			<tr>
+					<td><code>resetCB.py</code>, <code>stresstest.py</code>, <code>testgpio.py</code>, <code>activatevenv.sh</code></td>
+					<td>Outils</td>
+			</tr>
+	</tbody>
+</table>
+<p>Déploiement sur la machine : Pi sous <code>/home/minutepapillons/photomaiton/</code> ;
+firmware flashé <strong>depuis le Pi</strong> avec avrdude
+(<code>-c wiring -P /dev/flashmatik</code>, cf. <code>doc/Maj_firmware_arduino.txt</code>), puis
+<code>boothlauncher.sh</code> relancé.</p>
+<h2 id="3-sortie-papier--srcdeliveryunit-arduino-uno-c">3. Sortie papier — <code>src/DeliveryUnit/</code> (Arduino UNO, C++)</h2>
+<p>Firmware « exit board » : 1 stepper (D4) + LED (pins 8/9/7), alimenté depuis
+la carte principale (24 V + 5 V). Séparé électriquement du reste.</p>
+<h2 id="4-firmwares-de-banc--srcselfimatikv2tests">4. Firmwares de banc — <code>src/SelfimatikV2/tests/</code></h2>
+<p>Projet PlatformIO séparé par test, partageant <code>constants.h</code> du firmware
+(<code>-I../../src</code>) pour reproduire l&rsquo;init TMC à l&rsquo;identique :</p>
+<ul>
+<li><code>bench_runner/</code> : dispatch par série (<code>1</code> = SG2 axe Y, <code>2</code> = SG2 axe ROT, <code>s</code> = stop)</li>
+<li><code>scissor_diag/</code>, <code>scissor_bench/</code> : diagnostic et sweep cisaille</li>
+<li><code>test_rotation.cpp</code> : mesure du carrousel ROT (T = 4940 pas/tour)</li>
+</ul>
+<p>État : identification SG2 des TMC2226 (beads <code>FlashMatik-ahq</code>).</p>
+<h2 id="paramètres-eeprom-valeurs-machine">Paramètres EEPROM (valeurs machine)</h2>
+<ul>
+<li><code>checkCode</code> = <strong>10</strong> ; dump complet au boot (<code>dumpParameters()</code>, attend <code>TXC0</code>).</li>
+<li>Bande papier <code>1797/3651/5361</code> (série 20/20,3 cm), <code>scissorStepOpened=220</code>,
+<code>rotStepPair=353</code>, <code>rotStepImpair=360</code>, cisaille 8000/9000 (coupe ≈ 311 ms).</li>
+<li>Saisie/calibration via le menu LCD ; <code>constants.h</code> ne contient que les défauts.</li>
+</ul>
+
+
+
+</main>
+<footer>
+  FlashMatik / Selfimatik — V1, en cours d'ouverture open source.
+  Source : dépôt git <code>FlashMatik</code> + design Fusion 360 « SelfimatikV2 v286 ».
+</footer>
+</body>
+</html>

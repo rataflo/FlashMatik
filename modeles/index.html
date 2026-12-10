@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modèles 3D et fichiers · FlashMatik — Documentation technique</title>
+<meta name="description" content="Cabine photo automatique self-service : mécanique, électronique, logiciel, chimie">
+<link rel="stylesheet" href="/Program%20Files/Git/FlashMatik/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">FlashMatik <span class="sub">· documentation technique</span></div>
+  <nav>
+    <a href="/">Accueil</a>
+    <a href="/Program%20Files/Git/FlashMatik/mecanique/">Mécanique</a>
+    <a href="/Program%20Files/Git/FlashMatik/electronique/">Électronique</a>
+    <a href="/Program%20Files/Git/FlashMatik/logiciel/">Logiciel</a>
+    <a href="/Program%20Files/Git/FlashMatik/chimie/">Chimie</a>
+    <a href="/Program%20Files/Git/FlashMatik/modeles/">Modèles 3D</a>
+    <a href="/Program%20Files/Git/FlashMatik/questions/" class="q">❓ À compléter</a>
+  </nav>
+</header>
+<main>
+
+
+<h2 id="source-de-vérité">Source de vérité</h2>
+<ul>
+<li><strong>Fusion 360</strong> (cloud) : design principal « <strong>SelfimatikV2 v286</strong> »
+(183 composants, 564 corps) + design « <strong>camera v195</strong> » (module photo).</li>
+<li>Le dépôt git contient les <strong>exports</strong> : STEP, STL, DXF.</li>
+</ul>
+<h2 id="exports-step-dans-cette-doc">Exports STEP (dans cette doc)</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Fichier</th>
+					<th>Contenu</th>
+					<th>Taille</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="../models/SelfimatikV2_v286.step">SelfimatikV2_v286.step</a></td>
+					<td>Assemblage complet de la machine</td>
+					<td>34 Mo</td>
+			</tr>
+			<tr>
+					<td><a href="../models/camera_v2.step">camera_v2.step</a></td>
+					<td>Module photo « camera v195 » : caméra, obturateur, avance papier, cutter (66 composants)</td>
+					<td>3,5 Mo</td>
+			</tr>
+			<tr>
+					<td><a href="../models/camera.step">camera.step</a></td>
+					<td>⚠️ Export antérieur (oct.), remplacé par camera_v2</td>
+					<td>10 Mo</td>
+			</tr>
+			<tr>
+					<td><a href="../models/exit.step">exit.step</a></td>
+					<td>Sortie papier (exit board)</td>
+					<td>3 Mo</td>
+			</tr>
+			<tr>
+					<td><a href="../models/sptH2010.step">sptH2010.step</a></td>
+					<td>Support capteur optique H2010</td>
+					<td>42 Ko</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="pièces-imprimées--3dstl">Pièces imprimées — <code>3D/stl/</code></h2>
+<p>⚠️ Les fichiers racine de <code>3D/stl/</code> sont <strong>obsolètes</strong> (avant le redécoupage).
+Les dossiers de référence :</p>
+<table>
+	<thead>
+			<tr>
+					<th>Dossier</th>
+					<th>Contenu</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>spider/</code></td>
+					<td>Carrousel : bras (sptArms_7), supports roulements, support servo, <code>openCloseMechanism/</code> (engrenage, tige, cartWithGear)</td>
+			</tr>
+			<tr>
+					<td><code>camera/</code>, <code>camera/housing/</code></td>
+					<td>Boîtier, obturateur (plaque, bague, sptBearingShutter), support objectif, endstop, trappe</td>
+			</tr>
+			<tr>
+					<td><code>feedDown/</code></td>
+					<td>Mécanisme de coupe : cadres (capot1/3_Frame, frame1/2), porteLame, sliderLame, supports roulements</td>
+			</tr>
+			<tr>
+					<td><code>deliveryUnit/</code></td>
+					<td>Sortie papier : structureExit, rails 1-3, cale, basStructure</td>
+			</tr>
+			<tr>
+					<td><code>common/</code></td>
+					<td>gearRod8mm, rouleaux renforcés, support résistance</td>
+			</tr>
+			<tr>
+					<td><code>tests/</code>, <code>tools/</code></td>
+					<td>Pièces de test / outillage (cutToolForRod…)</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="dxf--3ddxf-et-design">DXF — <code>3D/dxf/</code> et <code>design/</code></h2>
+<p>Découpes laser/vinyl : stickers, marquee, étagères à bacs, cache LED matrix,
+cadre caméra, boîte papier, ringFlash… (<code>design/</code> contient les PDF/SVG finaux).</p>
+<h2 id="conventions">Conventions</h2>
+<ul>
+<li>Un composant Fusion ↔ un nom de fichier (sans les suffixes <code>(Symétrie miroir)</code>, <code>(n)</code>, <code>vN</code> qui sont des doublons d&rsquo;instanciation).</li>
+<li>Les pièces McMaster sont modélisées dans le design avec leur référence
+(voir <a href="mecanique/bom.md">BOM</a>) ; elles ne sont <strong>pas</strong> imprimées.</li>
+</ul>
+
+
+
+</main>
+<footer>
+  FlashMatik / Selfimatik — V1, en cours d'ouverture open source.
+  Source : dépôt git <code>FlashMatik</code> + design Fusion 360 « SelfimatikV2 v286 ».
+</footer>
+</body>
+</html>

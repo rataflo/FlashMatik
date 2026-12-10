@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mécanique · FlashMatik — Documentation technique</title>
+<meta name="description" content="Cabine photo automatique self-service : mécanique, électronique, logiciel, chimie">
+<link rel="stylesheet" href="/Program%20Files/Git/FlashMatik/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">FlashMatik <span class="sub">· documentation technique</span></div>
+  <nav>
+    <a href="/">Accueil</a>
+    <a href="/Program%20Files/Git/FlashMatik/mecanique/">Mécanique</a>
+    <a href="/Program%20Files/Git/FlashMatik/electronique/">Électronique</a>
+    <a href="/Program%20Files/Git/FlashMatik/logiciel/">Logiciel</a>
+    <a href="/Program%20Files/Git/FlashMatik/chimie/">Chimie</a>
+    <a href="/Program%20Files/Git/FlashMatik/modeles/">Modèles 3D</a>
+    <a href="/Program%20Files/Git/FlashMatik/questions/" class="q">❓ À compléter</a>
+  </nav>
+</header>
+<main>
+
+
+<h2 id="axes-et-entraînements">Axes et entraînements</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Axe</th>
+					<th>Rôle</th>
+					<th>Moteur</th>
+					<th>Recadrage (home)</th>
+					<th>Valeurs clés</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>ROT</strong></td>
+					<td>Carrousel de cuves (<strong>7 bras / 14 cuves</strong> machine actuelle)</td>
+					<td>NEMA17</td>
+					<td>Opto (pin 6) à chaque tour impair</td>
+					<td>4940 pas/tour ; 353/360 pas/position (pair/impair)</td>
+			</tr>
+			<tr>
+					<td><strong>Y</strong></td>
+					<td>Carrier : descente sous bac, agitation, remontage</td>
+					<td>NEMA17</td>
+					<td>Butée (pin 3) + frein électromécanique (pin 7)</td>
+					<td>1555 pas pleine course ; 175 pas d&rsquo;agitation</td>
+			</tr>
+			<tr>
+					<td><strong>PAPER</strong></td>
+					<td>Avance pellicule, synchronisée par courroie avec la caméra</td>
+					<td>NEMA17</td>
+					<td>Opto papier (pin 18)</td>
+					<td>Train 20T/60T (×3/2) ; 1797/3651/5361 pas (bande 20,0 cm)</td>
+			</tr>
+			<tr>
+					<td><strong>SCISSOR</strong></td>
+					<td>Lame cutter actionnée par stepper</td>
+					<td><strong>NEMA34 2,1 A / 65 Ncm</strong></td>
+					<td>Butée (pin 15)</td>
+					<td>Courroie 40T→20T (×2) ; 220 pas complets = course ; MRES=8</td>
+			</tr>
+			<tr>
+					<td><strong>SHUTTER</strong></td>
+					<td>Obturateur (temps d&rsquo;exposition)</td>
+					<td>NEMA17</td>
+					<td>Microswitch (pin 14)</td>
+					<td>215 pas/tour</td>
+			</tr>
+			<tr>
+					<td><strong>EXIT</strong></td>
+					<td>Sortie papier fin de développement — <strong>Arduino UNO</strong></td>
+					<td>NEMA17 (UNO D4)</td>
+					<td>—</td>
+					<td>Firmware DeliveryUnit</td>
+			</tr>
+			<tr>
+					<td><strong>SERVO</strong></td>
+					<td>Ouverture / fermeture des bras (pin 11)</td>
+					<td>Servo (MG996R)</td>
+					<td>Positions EEPROM</td>
+					<td>idle/open/close ≈ 10…140</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="carrousel-de-chimie">Carrousel de chimie</h2>
+<ul>
+<li>7 bras / 14 cuves (machine actuelle ; le manuel V1.0 décrit encore 6/12).</li>
+<li><strong>3 bacs chauffés à 35 °C</strong> (résistances type aquarium, pilotées pin 12,
+impulsion 10 s) : développement, fixation, lavage.</li>
+<li>Séjours cuve : 25 s (position paire) / 20 s (impaire), goutte à goutte 5 s —
+valeurs dans l&rsquo;EEPROM.</li>
+<li>Roulements <strong>LM6UU ×8</strong> et roulements à billes McMaster <strong>5972K91 ×3</strong>.</li>
+</ul>
+<h2 id="pièces-imprimées-arborescence-actuelle-3dstl">Pièces imprimées (arborescence actuelle <code>3D/stl/</code>)</h2>
+<p>Les fichiers racine de <code>3D/stl/</code> sont <strong>obsolètes</strong> ; la référence sont les
+sous-dossiers :</p>
+<table>
+	<thead>
+			<tr>
+					<th>Dossier</th>
+					<th>Rôle</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>spider/</code></td>
+					<td>Carrousel : bras, support roulement, support servo, openCloseMechanism/ (engrenage, tige, cartWithGear)</td>
+			</tr>
+			<tr>
+					<td><code>camera/</code> (+<code>housing/</code>)</td>
+					<td>Boîtier caméra, obturateur, support objectif, endstop</td>
+			</tr>
+			<tr>
+					<td><code>feedDown/</code></td>
+					<td>Mécanisme de coupe : cadres, porte-lame, slider, supports roulements</td>
+			</tr>
+			<tr>
+					<td><code>deliveryUnit/</code></td>
+					<td>Sortie papier : structure, rails</td>
+			</tr>
+			<tr>
+					<td><code>common/</code></td>
+					<td>Tiges d&rsquo;engrenage, rouleaux renforcés, support résistance</td>
+			</tr>
+			<tr>
+					<td><code>tests/</code>, <code>tools/</code></td>
+					<td>Pièces de test et outillage</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="bill-of-materials">Bill of materials</h2>
+<ul>
+<li><a href="bom/">BOM extraite du design Fusion (91 composants uniques)</a> — pièces
+McMaster déjà référencées dans le design.</li>
+<li>Pièces <strong>imprimées</strong> : voir la table des dossiers ci-dessus ; les poulies
+« PulleyGT2NoTeeth » (×5) sont imprimées, les poulies GT2 <strong>achetées</strong>
+(3764N107/N114/N118).</li>
+</ul>
+<div class="warn">⚠️ À compléter : longueurs de courroies GT2, références des
+NEMA17/NEMA34, longueurs de visserie. Voir la page <a
+href="../questions/">À compléter</a>.</div>
+
+
+<h2>Pages de cette section</h2>
+<ul>
+
+  <li><a href="/Program%20Files/Git/FlashMatik/mecanique/bom/">BOM — design Fusion v286</a></li>
+
+  <li><a href="/Program%20Files/Git/FlashMatik/mecanique/bom-camera/">BOM caméra — design « camera v195 »</a></li>
+
+</ul>
+
+
+</main>
+<footer>
+  FlashMatik / Selfimatik — V1, en cours d'ouverture open source.
+  Source : dépôt git <code>FlashMatik</code> + design Fusion 360 « SelfimatikV2 v286 ».
+</footer>
+</body>
+</html>

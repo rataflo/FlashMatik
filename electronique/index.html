@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Électronique · FlashMatik — Documentation technique</title>
+<meta name="description" content="Cabine photo automatique self-service : mécanique, électronique, logiciel, chimie">
+<link rel="stylesheet" href="/Program%20Files/Git/FlashMatik/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">FlashMatik <span class="sub">· documentation technique</span></div>
+  <nav>
+    <a href="/">Accueil</a>
+    <a href="/Program%20Files/Git/FlashMatik/mecanique/">Mécanique</a>
+    <a href="/Program%20Files/Git/FlashMatik/electronique/">Électronique</a>
+    <a href="/Program%20Files/Git/FlashMatik/logiciel/">Logiciel</a>
+    <a href="/Program%20Files/Git/FlashMatik/chimie/">Chimie</a>
+    <a href="/Program%20Files/Git/FlashMatik/modeles/">Modèles 3D</a>
+    <a href="/Program%20Files/Git/FlashMatik/questions/" class="q">❓ À compléter</a>
+  </nav>
+</header>
+<main>
+
+
+<h2 id="cartes">Cartes</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Carte</th>
+					<th>Rôle</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>MKS GEN_L V2.1</strong> (intègre un Arduino Mega 2560)</td>
+					<td>Carte principale : 5 drivers TMC2226 (ports X/Y/Z/E0/E1), USB CH340. Alimentée <strong>24 V DC</strong>. Schémas PDF dans <code>doc/</code>.</td>
+			</tr>
+			<tr>
+					<td><strong>Arduino UNO</strong> « exit board »</td>
+					<td>Sortie papier fin de développement (firmware DeliveryUnit), stepper sur D4, alimentée 24 V + 5 V depuis la carte principale. Électriquement séparée du reste.</td>
+			</tr>
+			<tr>
+					<td><strong>Raspberry Pi</strong></td>
+					<td>Supervision : paiement (cashless MDB / pièces GPIO 14), caméra, séquence client. Connecté à la MKS en <strong>USB</strong> via <code>/dev/flashmatik</code> (symlink udev, 115200), avec <strong>connecteur optique d&rsquo;isolement</strong> entre les deux cartes.</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="drivers-stepper-tmc2226">Drivers stepper TMC2226</h2>
+<ul>
+<li>DIP-8, <strong>R_SENSE 110 mΩ</strong>, mode <strong>UART</strong>, cœur de registres TMC2208.</li>
+<li>IRUN = 31 → <strong>1,77 A RMS / 2,5 A peak</strong> par driver.</li>
+<li>Init identique pour tous au boot (fire-and-forget) : <code>rms_current</code>,
+<code>microsteps</code>, <code>pwm_autoscale</code>, <code>en_spreadCycle</code>, <code>tbl/hend/hstrt</code>.</li>
+<li>Cisaille : <strong>pas complets</strong> (<code>microsteps(0)</code>) et <strong>MRES=8</strong> forcé.</li>
+<li>La voie lecture UART n&rsquo;est exploitée <strong>qu&rsquo;au banc</strong> (diagnostics SG2).</li>
+</ul>
+<h3 id="câblage-uart-mega--drivers">Câblage UART Mega ↔ drivers</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Axe</th>
+					<th>TX→DI</th>
+					<th>RX←DO</th>
+					<th>STEP</th>
+					<th>DIR</th>
+					<th>ENABLE</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>ROT</td>
+					<td>A5</td>
+					<td>A10</td>
+					<td>A6</td>
+					<td>A7</td>
+					<td>A2</td>
+			</tr>
+			<tr>
+					<td>Y</td>
+					<td>40</td>
+					<td>A9</td>
+					<td>A0</td>
+					<td>A1</td>
+					<td>38 (+ frein 7)</td>
+			</tr>
+			<tr>
+					<td>PAPER</td>
+					<td>20</td>
+					<td>12</td>
+					<td>36</td>
+					<td>34</td>
+					<td>30</td>
+			</tr>
+			<tr>
+					<td>SCISSOR</td>
+					<td>42</td>
+					<td>A11</td>
+					<td>46</td>
+					<td>48</td>
+					<td>A8</td>
+			</tr>
+			<tr>
+					<td>SHUTTER</td>
+					<td>44</td>
+					<td>A12</td>
+					<td>26</td>
+					<td>28</td>
+					<td>24</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="capteurs-et-sorties">Capteurs et sorties</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Signal</th>
+					<th>Pin Mega</th>
+					<th>Note</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Butée Y</td>
+					<td>3</td>
+					<td>+ frein électromécanique pin 7</td>
+			</tr>
+			<tr>
+					<td>Opto ROT (fin de course carrousel)</td>
+					<td>6</td>
+					<td>Tour impair</td>
+			</tr>
+			<tr>
+					<td>Microswitch obturateur</td>
+					<td>14</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td>Butée cisaille</td>
+					<td>15</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td>Opto papier</td>
+					<td>18</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td>Bouton start</td>
+					<td>19</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td>Servo bras</td>
+					<td>11</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td>Résistances bacs</td>
+					<td>12</td>
+					<td>35 °C, impulsion 10 s</td>
+			</tr>
+			<tr>
+					<td>Déclenchement flash</td>
+					<td>45</td>
+					<td>Via petit circuit transistor</td>
+			</tr>
+			<tr>
+					<td>Flash principal / pré-éclairage</td>
+					<td>—</td>
+					<td>RGB 100/25/12 ms</td>
+			</tr>
+			<tr>
+					<td>Matrice 6 pixels</td>
+					<td>SPI</td>
+					<td>Pré-éclairage</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="alimentation">Alimentation</h2>
+<ul>
+<li>Convertisseur <strong>110/220 V</strong> en entrée.</li>
+<li>110 V AC → <strong>24 V DC</strong> (moteurs, drivers, exit board).</li>
+<li>110 V AC → <strong>12 V + 5 V DC</strong> (logique, capteurs, Pi selon câblage).</li>
+<li><em>(Références et puissances exactes : à préciser — voir page À compléter.)</em></li>
+</ul>
+<h2 id="éclairage-photo">Éclairage photo</h2>
+<ul>
+<li><strong>3 flashs</strong> : 2 haut + 1 bas.</li>
+<li>Pré-éclairage RGB (durées 100/25/12 ms) + matrice 6 pixels (SPI).</li>
+<li>Affichage local : <strong>LCD 20×4</strong> + encodeur rotatif (menus de calibration).</li>
+</ul>
+<h2 id="documents-de-référence">Documents de référence</h2>
+<ul>
+<li><code>doc/MKS GEN_L V2.1_*.pdf</code> — schémas, pinout, gabarit de perçage.</li>
+<li><code>doc/WiringDetails.ods</code> — liste des câbles 0-20.</li>
+<li><code>doc/Flashmatik_schematic.odg</code> — schéma global.</li>
+<li><code>doc/TMC2226_datasheet_rev1.10.pdf</code> + notes locales.</li>
+<li><code>doc/Raspi_udev_arduino.odt</code> — création du symlink <code>/dev/flashmatik</code>.</li>
+</ul>
+
+
+
+</main>
+<footer>
+  FlashMatik / Selfimatik — V1, en cours d'ouverture open source.
+  Source : dépôt git <code>FlashMatik</code> + design Fusion 360 « SelfimatikV2 v286 ».
+</footer>
+</body>
+</html>
