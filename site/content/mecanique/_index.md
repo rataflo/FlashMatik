@@ -28,18 +28,20 @@ le tirage.
   encore 6/12). À chaque position, la bande descend dans le bac, est agitée
   (allers-retours de 175 pas), remonte et s'égoutte, puis le carrousel tourne
   d'une position.
-- **3 bacs chauffés à 35 °C** par des résistances d'aquarium, sans pilotage
+- **Bacs** achetés chez **Autofoto Barcelona** ; les 3 bacs chauffés à 35 °C le sont par une **ceinture chauffante** (la meilleure solution, achetée chez Autofoto Barcelona) ou par des résistances d'aquarium. Le chauffage n'est pas piloté
   par le firmware. Pas de séchoir.
-- **Bras** (×7, un seul modélisé dans Fusion) : chaque bras (rotArm) porte
-  2 **barres inox Ø 6 mm**, enchâssées après découpe au profil avec
-  l'outil `tools/cutToolForRod`. Un **cart** glisse sur ces barres grâce à
+- **Bras** (×7, un seul modélisé dans Fusion) : chaque bras a 2 **tubes inox
+  Ø 6 mm** enchâssés dans le moyeu unique **rotArm (`sptArms_7`)**, après
+  découpe au profil avec l'outil `tools/cutToolForRod` (lame de cutter
+  standard trapézoïdale). Un **cart** glisse sur ces barres grâce à
   2 **LM6UU** pris en sandwich (`sptLM6U_Upper/Lower`), et il porte le
   **carrier** qui tient la bande.
 - **Ouverture / fermeture** : le servo MG996R entraîne un engrenage qui
   actionne un bras d'ouverture (`armOpener`), lequel ouvre et ferme chaque
   bras du carrousel.
 - **Toute la visserie est en inox** : la chimie RA-4 est très corrosive,
-  même pour l'aluminium.
+  même pour l'aluminium. Le profilé alu de l'axe X/Y (500 mm) est recouvert
+  d'un vernis.
 - Affectation des bains : voir [Chimie](../chimie/).
 - Séjours cuve : 25 s (position paire) / 20 s (impaire), goutte à goutte 5 s —
   valeurs dans l'EEPROM.

@@ -24,8 +24,9 @@ en bac dans le carrousel.
 - Durée de bain par défaut : **25 s** (bacs 1/3/5/…/13) et **20 s**
   (bacs 2/4/…/14). Ces valeurs sont stockées en EEPROM et se règlent dans le
   menu LCD.
-- **3 bacs sont chauffés à 35 °C** par des résistances d'aquarium (manuel
-  V1.0). Ce chauffage n'est pas piloté par le firmware.
+- Les bacs viennent de chez **Autofoto Barcelona**.
+- Les 3 bacs chauffés à 35 °C le sont par une **ceinture chauffante** (la meilleure solution, achetée chez Autofoto Barcelona) ou par des résistances d'aquarium. Ce chauffage n'est pas piloté par le
+  firmware.
 
 ## Couleur : RA-4 par inversion
 

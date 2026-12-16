@@ -40,15 +40,16 @@ sont obsolètes, tout comme `tests/` (essais) et `tools/` (outillage).
 | Sous-ensemble | Pièces |
 |---|---|
 | **Carrousel** `spider/` | `tankDisc`, `sptArms_7` (moyeu à 7 bras), `sptStructSpider`, `fix_bearing_sptArm`, `spacerForTankDisc`, `carriageSlider`, `sptNemaRot`, `sptStepperY`, `sptMSwitchSpider`, `sptH2010`, `stopper_new`, `riser`, `bulbcase`, `posPen_vertical` |
-| **Bras ×7** `spider/` | Par bras : 1 bras (rotArm ; fichier `arm_short` ≈) dans lequel s'enchâssent 2 barres inox, 1 cart qui glisse sur ces barres = `sptLM6U_Upper_tight_1mm` + `sptLM6U_Lower_tight_1mm` (2 LM6UU pris en sandwich), 1 `carrier` qui porte la bande (variante `carrier_gap` / `_Min1mm` / `_Min1mm_gap1mm` ?). Le design Fusion n'en modélise qu'**un seul** : il faut tout imprimer **×7**. ✔ |
+| **Moyeu des bras** `spider/` | **rotArm = `sptArms_7`**, pièce **unique** : les 14 tubes inox (2 par bras) s'y enchâssent, et tout le reste du bras vient dessus. ✔ |
+| **Bras ×7** `spider/` | Par bras : 2 tubes inox enchâssés dans `sptArms_7`, 1 cart qui glisse sur ces barres = `sptLM6U_Upper_tight_1mm` + `sptLM6U_Lower_tight_1mm` (2 LM6UU pris en sandwich), 1 `carrier` qui porte la bande (variante `carrier_gap` / `_Min1mm` / `_Min1mm_gap1mm` ?). Le design Fusion n'en modélise qu'**un seul** : il faut tout imprimer **×7**. ✔ |
 | **Ouverture des bras** `spider/openCloseMechanism/` | `cartWithGear`, `gear`, `sptRod`, `sptServo`. Le servo entraîne un engrenage qui actionne un bras d'ouverture (`armOpener`) : il ouvre et ferme chaque bras quand celui-ci passe devant. |
-| **Outillage** `tools/` | `cutToolForRod` : gabarit pour couper chaque tube inox au bon profil afin qu'il s'enchâsse dans le bras (≈ ; tu le situais dans `common/`, mais il est dans `tools/`) |
+| **Outillage** `tools/` | `cutToolForRod` : gabarit pour couper chaque tube inox au profil d'enchâssement dans `sptArms_7`. Il utilise une **lame de cutter standard trapézoïdale**. ✔ |
 | **Caméra** `camera/` | `upFront`, `downFront`, `backUp`, `backDown`, `plaqueObturateur`, `bagueObturateur`, `obturator`, `sptBearingShutter`, `endstopShutter`, `sptZZ6008`, `sptMirror`, `sptObjectif1`, `paperBoxSpt`, `structPaperFeeder`, `trappePaperFeeder`, `knobPaper` |
 | **Boîtier caméra** `camera/housing/` | `lidFix1`, `lidFix2`, `lidFix3`, `contreCadre`, `paperDoor` |
 | **Coupe** `feedDown/` | `frame1`, `frame2`, `capot1_Frame`, `capot3_Frame`, `backDown`, `downFront`, `porteLame`, `sliderLame`, `sptBearing1`, `sptBearing2` |
 | **Sortie papier** `deliveryUnit/` | `structureExit`, `basStructureExit`, `caleStructure`, `exit_bottom_autophotoNYC`, `railExit1`, `railExit2`, `railExit3` |
 | **Commun** `common/` | `gearRod8mm`, `rollerSptSmallReinforced`, `rollerSptWideReinforced`, `sptHeater` (×3 ≈, un par bac chauffé) |
-| **Bacs** | 14 bacs de 2,25 L. Imprimés (`TANK_2,5L` à la racine) ou achetés (« Boîte plastique » dans Fusion) ? **?** |
+| **Bacs** | Non imprimés : achetés chez **Autofoto Barcelona** (voir section 7) ✔ |
 
 ## 2. Moteurs
 
@@ -76,11 +77,12 @@ la pin 7. Sur la MKS GEN_L, c'est a priori la sortie MOSFET **HE1** en 24 V
 | Poulies lisses | `PulleyGT2NoTeeth` ×5, imprimées | ✔ |
 | Douilles à billes | **LM6UU** : 2 par cart × 7 bras = **14**, plus celles du chariot Y / du rail (≈ 8 dans le design pour un seul bras + le reste) | ✔ 14 pour les bras, total ≈ |
 | Roulements | McMaster 5972K91 ×3 ; roulement **6008 ZZ** de l'obturateur (`sptZZ6008`) | ≈ |
-| Barres des bras | **Inox Ø 6 mm**, 2 par bras = **14 barres** ≈ 314 mm (longueur mesurée dans le design), enchâssées dans le bras après découpe au profil avec `cutToolForRod` | ✔ qté, ≈ longueur |
+| Barres des bras | **Inox Ø 6 mm**, 2 par bras = **14 barres** ≈ 314 mm (longueur mesurée dans le design), enchâssées dans `sptArms_7` après découpe au profil avec `cutToolForRod` | ✔ qté, ≈ longueur |
 | Autres tiges Ø 6 mm | 2 × 173 mm (coupe), 2 × 157 mm (rail), mesurées dans le design. **En inox** | ≈ |
 | Tige Ø 8 mm | `gearRod8mm` | longueur **?** |
-| Profilé alu | McMaster 5537T911, ≈ 502 mm dans le design | ≈ (section ?) |
-| Lame | Lame de cutter McMaster 38755A32 | ✔ (design) |
+| Profilé alu de l'axe X/Y | **500 mm**, **recouvert d'un vernis** pour le protéger de la chimie (McMaster 5537T911 dans le design) | ✔ longueur, section ? |
+| Lame de la cisaille | Lame de cutter McMaster 38755A32 | ✔ (design) |
+| Lame de l'outil `cutToolForRod` | Lame de cutter standard trapézoïdale | ✔ |
 
 ## 4. Visserie (non modélisée)
 
@@ -144,8 +146,8 @@ Le design Fusion contient aussi quelques vis McMaster déjà modélisées
 
 | Élément | Détail | Statut |
 |---|---|---|
-| Bacs | 14 × **2,25 L** (≈ 31,5 L de chimie) | ✔ |
-| Chauffage | 3 résistances d'aquarium, 35 °C | ✔ (modèle ?) |
+| Bacs | 14 × **2,25 L** (≈ 31,5 L de chimie), achetés chez **Autofoto Barcelona** | ✔ (référence ?) |
+| Chauffage (35 °C, 3 bacs) | **Ceinture chauffante** Autofoto Barcelona (recommandée) **ou** résistances d'aquarium | ✔ (référence ?) |
 | Révélateur N&B | Type **Ilford PQ** ou **Multigrade** | ✔ |
 | Couleur | Révélateur RA-4 + blix (procédé par inversion, voir [Chimie](../chimie/)) | produits **?** |
 | N&B | Recette **Slavich** | détails **?** |

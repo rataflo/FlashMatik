@@ -126,12 +126,13 @@ chimie (7 bras, 14 bacs de 2,25 L), puis l'unité de sortie la restitue.
 | **SERVO** | **Ouverture / fermeture des bras** (pin 11) | Servo MG996R | Positions EEPROM | idle/open/close (10…140) |
 
 Autres éléments :
-- **Bras** (×7, un seul modélisé dans Fusion) : 2 barres inox Ø 6 enchâssées dans le bras
-  (découpe au profil avec `3D/stl/tools/cutToolForRod`), cart à 2 LM6UU pris en sandwich
+- **Bras** (×7, un seul modélisé dans Fusion) : 2 tubes inox Ø 6 par bras, enchâssés dans le
+  moyeu unique rotArm = `sptArms_7` (découpe au profil avec `3D/stl/tools/cutToolForRod`, lame de cutter trapézoïdale), cart à 2 LM6UU pris en sandwich
   qui glisse sur les barres et porte le carrier. Ouverture / fermeture : servo → engrenage →
-  bras d'ouverture (`armOpener`). **Toute la visserie est en inox** (RA-4 corrosive, même pour l'alu).
-- **Bacs de chimie** : 14 bacs de **2,25 L** ; 3 bacs chauffés à 35 °C par des résistances
-  d'aquarium (non pilotées par le firmware) ; bain pair/impair (25/20 s), goutte à goutte
+  bras d'ouverture (`armOpener`). **Toute la visserie est en inox** (RA-4 corrosive, même pour l'alu) ; profilé alu X/Y de 500 mm verni.
+- **Bacs de chimie** : 14 bacs de **2,25 L** achetés chez Autofoto Barcelona ; 3 bacs chauffés
+  à 35 °C par une ceinture chauffante Autofoto (recommandée) ou des résistances d'aquarium
+  (non pilotées par le firmware) ; bain pair/impair (25/20 s), goutte à goutte
   (5 s) — EEPROM. **Pas de séchoir.**
 - **Chimie couleur — RA-4 par inversion** (`dev.cpp`) : bacs 1–2 révélateur **N&B** (type
   Ilford PQ ou Multigrade), 3–5 eau, 6 eau + **2e exposition** (lumière, pin 8),
