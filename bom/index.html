@@ -112,8 +112,12 @@ sont obsolètes, tout comme <code>tests/</code> (essais) et <code>tools/</code> 
 					<td><code>tankDisc</code>, <code>sptArms_7</code> (moyeu à 7 bras), <code>sptStructSpider</code>, <code>fix_bearing_sptArm</code>, <code>spacerForTankDisc</code>, <code>carriageSlider</code>, <code>sptNemaRot</code>, <code>sptStepperY</code>, <code>sptMSwitchSpider</code>, <code>sptH2010</code>, <code>stopper_new</code>, <code>riser</code>, <code>bulbcase</code>, <code>posPen_vertical</code></td>
 			</tr>
 			<tr>
+					<td><strong>Moyeu des bras</strong> <code>spider/</code></td>
+					<td><strong>rotArm = <code>sptArms_7</code></strong>, pièce <strong>unique</strong> : les 14 tubes inox (2 par bras) s&rsquo;y enchâssent, et tout le reste du bras vient dessus. ✔</td>
+			</tr>
+			<tr>
 					<td><strong>Bras ×7</strong> <code>spider/</code></td>
-					<td>Par bras : 1 bras (rotArm ; fichier <code>arm_short</code> ≈) dans lequel s&rsquo;enchâssent 2 barres inox, 1 cart qui glisse sur ces barres = <code>sptLM6U_Upper_tight_1mm</code> + <code>sptLM6U_Lower_tight_1mm</code> (2 LM6UU pris en sandwich), 1 <code>carrier</code> qui porte la bande (variante <code>carrier_gap</code> / <code>_Min1mm</code> / <code>_Min1mm_gap1mm</code> ?). Le design Fusion n&rsquo;en modélise qu&rsquo;<strong>un seul</strong> : il faut tout imprimer <strong>×7</strong>. ✔</td>
+					<td>Par bras : 2 tubes inox enchâssés dans <code>sptArms_7</code>, 1 cart qui glisse sur ces barres = <code>sptLM6U_Upper_tight_1mm</code> + <code>sptLM6U_Lower_tight_1mm</code> (2 LM6UU pris en sandwich), 1 <code>carrier</code> qui porte la bande (variante <code>carrier_gap</code> / <code>_Min1mm</code> / <code>_Min1mm_gap1mm</code> ?). Le design Fusion n&rsquo;en modélise qu&rsquo;<strong>un seul</strong> : il faut tout imprimer <strong>×7</strong>. ✔</td>
 			</tr>
 			<tr>
 					<td><strong>Ouverture des bras</strong> <code>spider/openCloseMechanism/</code></td>
@@ -121,7 +125,7 @@ sont obsolètes, tout comme <code>tests/</code> (essais) et <code>tools/</code> 
 			</tr>
 			<tr>
 					<td><strong>Outillage</strong> <code>tools/</code></td>
-					<td><code>cutToolForRod</code> : gabarit pour couper chaque tube inox au bon profil afin qu&rsquo;il s&rsquo;enchâsse dans le bras (≈ ; tu le situais dans <code>common/</code>, mais il est dans <code>tools/</code>)</td>
+					<td><code>cutToolForRod</code> : gabarit pour couper chaque tube inox au profil d&rsquo;enchâssement dans <code>sptArms_7</code>. Il utilise une <strong>lame de cutter standard trapézoïdale</strong>. ✔</td>
 			</tr>
 			<tr>
 					<td><strong>Caméra</strong> <code>camera/</code></td>
@@ -145,7 +149,7 @@ sont obsolètes, tout comme <code>tests/</code> (essais) et <code>tools/</code> 
 			</tr>
 			<tr>
 					<td><strong>Bacs</strong></td>
-					<td>14 bacs de 2,25 L. Imprimés (<code>TANK_2,5L</code> à la racine) ou achetés (« Boîte plastique » dans Fusion) ? <strong>?</strong></td>
+					<td>Non imprimés : achetés chez <strong>Autofoto Barcelona</strong> (voir section 7) ✔</td>
 			</tr>
 	</tbody>
 </table>
@@ -243,7 +247,7 @@ la pin 7. Sur la MKS GEN_L, c&rsquo;est a priori la sortie MOSFET <strong>HE1</s
 			</tr>
 			<tr>
 					<td>Barres des bras</td>
-					<td><strong>Inox Ø 6 mm</strong>, 2 par bras = <strong>14 barres</strong> ≈ 314 mm (longueur mesurée dans le design), enchâssées dans le bras après découpe au profil avec <code>cutToolForRod</code></td>
+					<td><strong>Inox Ø 6 mm</strong>, 2 par bras = <strong>14 barres</strong> ≈ 314 mm (longueur mesurée dans le design), enchâssées dans <code>sptArms_7</code> après découpe au profil avec <code>cutToolForRod</code></td>
 					<td>✔ qté, ≈ longueur</td>
 			</tr>
 			<tr>
@@ -257,14 +261,19 @@ la pin 7. Sur la MKS GEN_L, c&rsquo;est a priori la sortie MOSFET <strong>HE1</s
 					<td>longueur <strong>?</strong></td>
 			</tr>
 			<tr>
-					<td>Profilé alu</td>
-					<td>McMaster 5537T911, ≈ 502 mm dans le design</td>
-					<td>≈ (section ?)</td>
+					<td>Profilé alu de l&rsquo;axe X/Y</td>
+					<td><strong>500 mm</strong>, <strong>recouvert d&rsquo;un vernis</strong> pour le protéger de la chimie (McMaster 5537T911 dans le design)</td>
+					<td>✔ longueur, section ?</td>
 			</tr>
 			<tr>
-					<td>Lame</td>
+					<td>Lame de la cisaille</td>
 					<td>Lame de cutter McMaster 38755A32</td>
 					<td>✔ (design)</td>
+			</tr>
+			<tr>
+					<td>Lame de l&rsquo;outil <code>cutToolForRod</code></td>
+					<td>Lame de cutter standard trapézoïdale</td>
+					<td>✔</td>
 			</tr>
 	</tbody>
 </table>
@@ -460,13 +469,13 @@ ci-dessus. Le comptage automatique en rate une partie, donc ce sont des
 	<tbody>
 			<tr>
 					<td>Bacs</td>
-					<td>14 × <strong>2,25 L</strong> (≈ 31,5 L de chimie)</td>
-					<td>✔</td>
+					<td>14 × <strong>2,25 L</strong> (≈ 31,5 L de chimie), achetés chez <strong>Autofoto Barcelona</strong></td>
+					<td>✔ (référence ?)</td>
 			</tr>
 			<tr>
-					<td>Chauffage</td>
-					<td>3 résistances d&rsquo;aquarium, 35 °C</td>
-					<td>✔ (modèle ?)</td>
+					<td>Chauffage (35 °C, 3 bacs)</td>
+					<td><strong>Ceinture chauffante</strong> Autofoto Barcelona (recommandée) <strong>ou</strong> résistances d&rsquo;aquarium</td>
+					<td>✔ (référence ?)</td>
 			</tr>
 			<tr>
 					<td>Révélateur N&amp;B</td>
