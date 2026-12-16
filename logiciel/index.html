@@ -23,7 +23,6 @@
   <a href="/FlashMatik/logiciel/" class="active">Logiciel</a>
   <a href="/FlashMatik/chimie/" >Chimie</a>
   <a href="/FlashMatik/modeles/" >Modèles 3D</a>
-  <a href="/FlashMatik/questions/" >Questions</a>
 </nav>
 
 <main>
@@ -145,6 +144,330 @@ la carte principale (24 V + 5 V), électriquement séparé du reste.</p>
 <li><code>test_rotation.cpp</code> : mesure du carrousel ROT (T = 4940 pas/tour)</li>
 </ul>
 <p>État : identification SG2 des TMC2226 (beads <code>FlashMatik-ahq</code>).</p>
+<h2 id="menus-de-lécran-lcd-lcdcpp">Menus de l&rsquo;écran LCD (<code>lcd.cpp</code>)</h2>
+<p>Écran <strong>LCD 20×4</strong> piloté par un <strong>encodeur rotatif</strong> : on tourne pour
+naviguer ou changer une valeur, on clique pour entrer ou valider. Le menu
+n&rsquo;est utilisable que lorsque la machine est <strong>au repos</strong> : aucune photo en
+cours et développement arrêté ou en pause. Chaque valeur modifiée est
+<strong>enregistrée tout de suite en EEPROM</strong>. Au démarrage, l&rsquo;écran affiche
+<code>FlashMatik V0.3 — Startup…</code>, puis les étapes d&rsquo;initialisation.</p>
+<pre tabindex="0"><code>Main menu
+├── Manual Control   actions manuelles
+├── Setup            réglages mécaniques
+│   ├── Paper
+│   ├── Rotation
+│   ├── Y axis
+│   ├── Shutter
+│   ├── Scissor
+│   └── Servo
+├── Times            durées des bains et du pré-éclairage
+└── Data             compteurs (lecture seule)
+</code></pre><h3 id="manual-control">Manual Control</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Entrée</th>
+					<th>Action</th>
+					<th>Condition</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Move UP</td>
+					<td>Remonte le chariot Y de la distance « Dist pair »</td>
+					<td>Machine au repos</td>
+			</tr>
+			<tr>
+					<td>Move DOWN</td>
+					<td>Descend le chariot Y de la distance « Dist pair »</td>
+					<td>Machine au repos</td>
+			</tr>
+			<tr>
+					<td>Unpause DEV</td>
+					<td>Reprend un développement en pause, par exemple quand l&rsquo;opto ROT n&rsquo;a pas été trouvé (le Pi peut aussi envoyer <code>UNPAUSE</code>)</td>
+					<td>Développement en pause</td>
+			</tr>
+			<tr>
+					<td>Activate exit</td>
+					<td>Envoie une impulsion de 100 ms sur la pin 2 : départ de l&rsquo;unité de sortie (UNO)</td>
+					<td>Toujours</td>
+			</tr>
+			<tr>
+					<td>Rotate</td>
+					<td>Fait faire au carrousel les 14 rotations unitaires d&rsquo;un tour complet, comme pendant le développement</td>
+					<td>Machine au repos, un bras aligné sur le bac 1</td>
+			</tr>
+			<tr>
+					<td>Spit strip</td>
+					<td>Produit une bande sans prise de vue : 3 avances « One shot », mise en position de coupe, coupe, sortie du papier, puis rembobinage</td>
+					<td>Machine au repos</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Calibrer la rotation avec <code>Rotate</code></strong> : on part d&rsquo;un bras aligné sur le
+premier bac. Après les 14 rotations, le même bras doit être revenu sur le
+premier bac. Sinon, il faut corriger « Step pair » et « Step impair » dans
+Setup → Rotation.</p>
+<h3 id="setup">Setup</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Sous-menu</th>
+					<th>Champ</th>
+					<th>Rôle</th>
+					<th>Plage</th>
+					<th>Défaut</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>Paper</strong></td>
+					<td>One shot</td>
+					<td>Pas entre deux poses</td>
+					<td>0–5000</td>
+					<td>1240</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Paper cut</td>
+					<td>Pas jusqu&rsquo;à la position de coupe</td>
+					<td>0–6000</td>
+					<td>2520</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Paper out</td>
+					<td>Pas pour sortir la bande</td>
+					<td>0–6000</td>
+					<td>3700</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Delta first</td>
+					<td>Pas après détection par l&rsquo;opto papier, avant la 1re pose</td>
+					<td>0–2000</td>
+					<td>960</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Speed / Accel feed</td>
+					<td>Vitesse et accélération de l&rsquo;avance</td>
+					<td>100–5000</td>
+					<td>1000 / 800</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Speed / Accel out</td>
+					<td>Vitesse et accélération de la sortie</td>
+					<td>100–5000</td>
+					<td>1000 / 1500</td>
+			</tr>
+			<tr>
+					<td><strong>Rotation</strong></td>
+					<td>Stp center</td>
+					<td>Décalage pour centrer le bras après l&rsquo;opto</td>
+					<td>−5000–5000</td>
+					<td>25</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Stp exit</td>
+					<td>Pas de rotation pour la position de sortie</td>
+					<td>0–5000</td>
+					<td>20</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Step pair / Step impair</td>
+					<td>Pas de rotation entre deux positions</td>
+					<td>100–2000</td>
+					<td>353 / 400 (machine : 353 / 360)</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Speed / Accel rot</td>
+					<td>Vitesse et accélération de la rotation</td>
+					<td>50–2000</td>
+					<td>300 / 300</td>
+			</tr>
+			<tr>
+					<td><strong>Y axis</strong></td>
+					<td>Speed / Accel Y</td>
+					<td>Remontée</td>
+					<td>100–10000</td>
+					<td>2800 / 800</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Speed / Accel down</td>
+					<td>Descente dans le bac</td>
+					<td>100–10000</td>
+					<td>3000 / 1500</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Agit speed / accel</td>
+					<td>Agitation</td>
+					<td>100–10000</td>
+					<td>3000 / 1000</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Agit steps</td>
+					<td>Amplitude de l&rsquo;agitation</td>
+					<td>10–1000</td>
+					<td>175</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Dist Y</td>
+					<td>Course complète</td>
+					<td>0–10000</td>
+					<td>1555</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Dist pair / Dist impair</td>
+					<td>Profondeur de descente selon le bac</td>
+					<td>0–10000</td>
+					<td>1537 / 1450</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Dist exit</td>
+					<td>Course à la sortie</td>
+					<td>0–1000</td>
+					<td>102</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Speed / Accel init</td>
+					<td>Mise à l&rsquo;origine au démarrage</td>
+					<td>100–5000</td>
+					<td>1000 / 400</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Manual speed / accel</td>
+					<td>Mouvements de Manual Control</td>
+					<td>10–1000</td>
+					<td>500 / 100</td>
+			</tr>
+			<tr>
+					<td><strong>Shutter</strong></td>
+					<td>Speed / Accel</td>
+					<td>Rotation de l&rsquo;obturateur</td>
+					<td>100–5000</td>
+					<td>800 / 400</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Step rev</td>
+					<td>Pas par tour d&rsquo;obturateur</td>
+					<td>100–1000</td>
+					<td>215</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Flash ms</td>
+					<td>Durée de l&rsquo;impulsion flash (pin 45)</td>
+					<td>1–200 ms</td>
+					<td>20 ms</td>
+			</tr>
+			<tr>
+					<td><strong>Scissor</strong></td>
+					<td>Speed / Accel</td>
+					<td>Cisaille, en pas complets</td>
+					<td>1000–20000</td>
+					<td>8000 / 9000</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Step open</td>
+					<td>Course d&rsquo;ouverture</td>
+					<td>50–2000</td>
+					<td>220</td>
+			</tr>
+			<tr>
+					<td><strong>Servo</strong></td>
+					<td>Pos idle</td>
+					<td>Position de repos</td>
+					<td>0–180°</td>
+					<td>10</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Open begin / end</td>
+					<td>Ouverture des bras</td>
+					<td>0–180°</td>
+					<td>10 / 125</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Close begin / end</td>
+					<td>Fermeture des bras</td>
+					<td>0–180°</td>
+					<td>140 / 35</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Time ms</td>
+					<td>Temps laissé au servo</td>
+					<td>0–10000</td>
+					<td>1500</td>
+			</tr>
+	</tbody>
+</table>
+<p>Les défauts sont ceux de <code>constants.h</code>. Une fois la machine calibrée, ce
+sont les valeurs en EEPROM qui comptent (voir plus bas).</p>
+<h3 id="times">Times</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Champ</th>
+					<th>Rôle</th>
+					<th>Plage</th>
+					<th>Défaut</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Tank 1/3/5/../13</td>
+					<td>Durée de bain des bacs impairs</td>
+					<td>1–480 s</td>
+					<td>25 s</td>
+			</tr>
+			<tr>
+					<td>Tank 2/4/../14</td>
+					<td>Durée de bain des bacs pairs</td>
+					<td>1–480 s</td>
+					<td>20 s</td>
+			</tr>
+			<tr>
+					<td>Drip time</td>
+					<td>Égouttage après chaque bain</td>
+					<td>5–480 s</td>
+					<td>5 s</td>
+			</tr>
+			<tr>
+					<td>Red / Green / Blue time</td>
+					<td>Durées du pré-éclairage RGB (NeoPixel, pin 4)</td>
+					<td>0–1000 ms</td>
+					<td>100 / 25 / 12 ms</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="data">Data</h3>
+<p>En lecture seule : <strong>Total</strong> (nombre de bandes produites depuis toujours),
+<strong>Counter 1</strong> et <strong>Counter 2</strong>. Ces trois compteurs augmentent de 1 à chaque
+bande. Les entrées « Erase counter 1 » et « Erase counter 2 » remettent un
+compteur à zéro.</p>
+<div class="note">Le code définit aussi un menu <strong>Shot</strong> : temps
+de pose 1/4, 1/2, 1 s ou Bulb, nombre d'expositions, flashs on/off, réglage
+pose par pose (Shot 1–4) et mode double exposition. Ce menu n'est
+<strong>pas branché sur le Main menu</strong>, il est donc inaccessible depuis
+l'écran. C'est cohérent avec le ticket <code>FlashMatik-y7s</code> sur les
+paramètres d'exposition inutilisés.</div>
 <h2 id="paramètres-eeprom-valeurs-machine">Paramètres EEPROM (valeurs machine)</h2>
 <ul>
 <li><code>checkCode</code> = <strong>10</strong> ; dump complet au boot (<code>dumpParameters()</code>, attend <code>TXC0</code>).</li>
