@@ -81,8 +81,6 @@
 #define BTN_ENC            35
 
 
-#define DRYER_PIN 12
-
 #define SERVO_POS_IDLE 10
 #define SERVO_POS_OPEN_BEGIN 10
 #define SERVO_POS_OPEN_END 125
@@ -139,8 +137,6 @@
 
 #define INIT_SPEED 1000 //4000
 #define INIT_ACCEL 400 //5000
-
-#define DRYER_TIME 10000
 
 #define TANK_TIME 25 //250000 // Default time in ms in tank.
 #define TANK_TIME_IMPAIR 20 //20000 // Default time in ms in tank.

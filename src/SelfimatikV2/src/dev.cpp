@@ -3,8 +3,7 @@
 Dev dev;
 
 Dev::Dev()
-    : startDryer(0),
-    tmcY(Y_RX, Y_TX, R_SENSE),
+    : tmcY(Y_RX, Y_TX, R_SENSE),
     tmcRot(ROT_RX, ROT_TX, R_SENSE),
     stepperRot(1, ROT_PIN_STP, ROT_PIN_DIR),
     stepperY(1, Y_PIN_STP, Y_PIN_DIR){  
@@ -19,7 +18,6 @@ Dev::Dev()
 }
 
 void Dev::init() {
-    pinMode(DRYER_PIN, OUTPUT);
     pinMode(EXIT_PIN, OUTPUT);
     servoArm.attach(SERVO_PIN);
     servoArm.write(parameters.params.servoPosIdle);
@@ -378,14 +376,6 @@ void Dev::closeCarrier(){
         if(carriers[i].tankPos == 0){
             carriers[i].bOpen = 0;
         }
-    }
-}
-
-void Dev::manageDryer() {
-    unsigned long currentMillis = millis();
-    if(startDryer != 0 && currentMillis - startDryer > DRYER_TIME){
-        digitalWriteFast(DRYER_PIN, HIGH);
-        startDryer = 0;
     }
 }
 

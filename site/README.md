@@ -50,9 +50,9 @@ Notes :
 site/
 ├── hugo.toml               # config (title, language, pagination)
 ├── layouts/
-│   ├── _baseof.html        # squelette commun (nav, footer, feed)
+│   ├── _default/baseof.html  # squelette commun (nav, footer, feed)
+│   ├── _default/page.html    # page simple (leaf bundle)
 │   ├── index.html          # home (héros + grille de cartes)
-│   ├── page.html           # page simple (leaf bundle)
 │   └── section/section.html  # page de section avec sommaire des enfants
 ├── content/
 │   ├── _index.md           # accueil

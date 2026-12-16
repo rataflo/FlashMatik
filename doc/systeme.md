@@ -19,14 +19,15 @@ FlashMatik/
 │   │                          scissor_bench, test_rotation) — README local
 │   ├── raspi/                 CÔTÉ RASPBERRY PI (Python)
 │   │   ├── main.py            orchestration machine (QUERY/START, paiement, GPIO)
-│   │   ├── camera.py          prises de vue / effets
+│   │   ├── camera.py          stream MJPEG de la caméra de nuit (développement)
 │   │   ├── cashlessMDB.py     bus MDB cashless
 │   │   ├── config.json        prix, paiement (mdb on / pièces off)
 │   │   ├── boothlauncher.sh   lancement en tâche de fond (nohup)
 │   │   ├── resetCB.py, stresstest.py, testgpio.py, activatevenv.sh
 │   │   └── old/               anciens main.py
 │   └── DeliveryUnit/          firmware de l'unité de SORTIE PAPIER (Arduino UNO
-│                              "exit board" : 1 stepper + LED, pins 8/9/7)
+│                              "exit board" : stepper STEP 8/DIR 9/EN 7,
+│                              départ sur D4, LED D13)
 ├── 3D/                        pièces 3D (dxf, models, stl)
 ├── design/                    graphisme (stickers, découpes DXF, PDF/SVG)
 ├── doc/                       présent document + schémas, manuel, PDF MKS
@@ -38,19 +39,19 @@ FlashMatik/
 
 | Fichier | Lignes | Rôle |
 |---|---|---|
-| `main.cpp` | 561 | Séquence de démarrage (LCD → drivers TMC → home des axes), boucle principale, dialogue série avec le Pi |
-| `dev.cpp` | 514 | Axes ROT/Y (+ frein, séchoir) : init TMC **identique pour tous les drivers** (`rms_current`, `microsteps`, `pwm_autoscale`, `en_spreadCycle`, `tbl/hend/hstrt`), home, déplacements |
-| `lcd.cpp` | 390 | LCD 20×4 + encodeur rotatif, menus de calibration |
-| `shutter.cpp` | 255 | Obturateur |
+| `main.cpp` | 620 | Séquence de démarrage (LCD → drivers TMC → home des axes), boucle principale, dialogue série avec le Pi |
+| `dev.cpp` | 510 | Axes ROT/Y (+ frein), affectation des 14 bacs, 2e exposition, signal de sortie : init TMC **identique pour tous les drivers** (`rms_current`, `microsteps`, `pwm_autoscale`, `en_spreadCycle`, `tbl/hend/hstrt`), home, déplacements |
+| `lcd.cpp` | 435 | LCD 20×4 + encodeur rotatif, menus de calibration |
+| `shutter.cpp` | 260 | Obturateur |
 | `parameters.cpp` | 236 | **EEPROM** : structure `storage` (≈ 50 paramètres), migrations `checkCode` (v6→v10), `dumpParameters()` au boot (attend `TXC0`, pas de `delay`) |
-| `paper.cpp` | 177 | Avance / coupe / sortie pellicule |
+| `paper.cpp` | 177 | Avance du papier depuis le rouleau (4 poses), mise en position de coupe |
 | `scissor.cpp` | 85 | Cisaille : **pas complets** (`microsteps(0)`), `rms_current(1900)` (plafonné 1,77 A), course 220 pas |
-| `constants.h` | 278 | **Tous** les pins, vitesses, courses, structure `storage`, enums d'états |
+| `constants.h` | 286 | **Tous** les pins, vitesses, courses, structure `storage`, enums d'états |
 | `tests.cpp` | 33 | Mode test interne |
 
 Deux machines à états pilotent la machine (définies dans `constants.h`) :
-- `PhotoState` : compteur → prise de vue → avance papier → coupe → sortie…
-- `DevState` : rotation cuve → descente → agitation → sortie → séchage…
+- `PhotoState` : 4 prises de vue avec avance du papier entre chaque → coupe de la bande → transfert vers le développement.
+- `DevState` : rotation → descente → agitation → remontée → égouttage → sortie au bac 14.
 
 ### 1.3 Côté Pi — `src/raspi/`
 
@@ -58,7 +59,8 @@ Deux machines à états pilotent la machine (définies dans `constants.h`) :
   doc `doc/Raspi_udev_arduino.odt`), dialogue `QUERY` → `START`/`NO_START`,
   gère cashless MDB (`cashlessMDB.py`) et/ou pièces (impulsions GPIO 14),
   log dans `log.txt`.
-- **`camera.py`** : acquisition photo.
+- **`camera.py`** : stream MJPEG (picamera2) de la **caméra de nuit** qui filme le
+  développement. Ce n'est pas la prise de vue : la photo est argentique.
 - **`config.json`** : `price: 1000` (10 €), `cashless_mdb: true`, `coin_acceptor: false`.
 - **Déploiement sur la machine** (cf. `doc/Maj_firmware_arduino.txt`) :
   le Pi vit dans `/home/minutepapillons/photomaiton/` ; le firmware est flashé
@@ -77,8 +79,11 @@ Projet PlatformIO séparé par test, qui **partagent `constants.h` du firmware**
 
 ## 2. Vue globale
 
-FlashMatik est une **cabine photo automatique** (self-service) : le client se place,
-la machine expose, tire la pellicule photo, la coupe, la sèche et la restitue.
+FlashMatik est une **cabine photo argentique automatique** (self-service) : le client
+se place, la caméra (objectif + miroir) expose directement le **papier photo** — pas
+de pellicule. Le papier vient d'un **rouleau**, reçoit 4 poses, puis est **coupé en
+bande de 20 × 4,x cm avant le développement**. La bande traverse le carrousel de
+chimie (7 bras, 14 bacs de 2,25 L), puis l'unité de sortie la restitue.
 
 ```
 ┌────────────────────────────┐   USB 115200            ┌─────────────────────────────┐
@@ -97,11 +102,12 @@ la machine expose, tire la pellicule photo, la coupe, la sèche et la restitue.
                                                         moteurs + capteurs
 
 + carte secondaire "exit board" (ARDUINO UNO, firmware DeliveryUnit) :
-  sortie papier fin de développement (stepper UNO D4), alimentée depuis la
-  carte principale (24V + 5V). Séparée électriquement du reste.
+  sortie papier fin de développement (stepper STEP 8 / DIR 9, départ sur D4 donné
+  par la pin 2 de la Mega), alimentée depuis la carte principale (24V + 5V).
+  Séparée électriquement du reste.
 ```
 
-- **Pi** : caméra, paiement, séquence photo, dialogue client.
+- **Pi** : paiement, séquence client, caméra de nuit du développement.
 - **Mega** : toute la mécanique en temps réel.
 - **Drivers** : 5 × TMC2226 en UART ; le firmware n'en **écrit** qu'au boot
   (fire-and-forget) et **ne les lit pas** en production — la voie lecture
@@ -111,21 +117,28 @@ la machine expose, tire la pellicule photo, la coupe, la sèche et la restitue.
 
 | Axe | Rôle | Moteur | Recadrage (home) | Valeurs clés |
 |---|---|---|---|---|
-| **ROT** | Carrousel de cuves (**7 bras / 14 cuves** machine actuelle ; manuel V1.0 = 6 bras / 12 bacs) | NEMA17 | Opto (pin 6) à chaque tour impair | 4940 pas/tour ; 353 (pair) / 360 (impair, valeur machine) pas/position |
+| **ROT** | Carrousel de cuves (**7 bras / 14 cuves** machine actuelle ; manuel V1.0 = 6 bras / 12 bacs) | NEMA17 | Opto H2010 (pin 6) | 4940 pas/tour ; 353 (pair) / 360 (impair, valeur machine) pas/position |
 | **Y** | Carrier : descente sous bac, agitation, remontage | NEMA17 | Butée (pin 3) + frein électromécanique (pin 7) | 1555 pas pleine course ; 175 pas d'agitation ; 102 pas en sortie |
-| **PAPER** | Avance pellicule (boîte papier), train 20T/60T (×3/2), synchronisée par courroie avec la caméra | NEMA17 | Opto papier (pin 18) | 1797 / 3651 / 5361 pas (bande 20,0 cm, série 20/20,3 — EEPROM) |
-| **SCISSOR** | **Lame de cutter** actionnée par stepper (feed down) | **NEMA34 2,1 A / 65 Ncm**, courroie 40T→20T (×2) | Butée (pin 15) | **220 pas complets** = course machine ; MRES=8 forcé |
+| **PAPER** | Avance du papier depuis le rouleau (boîte papier), train 20T/60T (×3/2), synchronisée par courroie avec le feed down | NEMA17 | Opto papier (pin 18) | 1797 / 3651 / 5361 pas (bande 20,0 cm, série 20/20,3 — EEPROM) |
+| **SCISSOR** | **Lame de cutter** actionnée par stepper (feed down) : coupe la bande avant le développement | **NEMA34 2,1 A / 65 Ncm**, courroie 40T→20T (×2) | Butée (pin 15) | **220 pas complets** = course machine ; MRES=8 forcé |
 | **SHUTTER** | Obturateur (temps d'exposition) | NEMA17 | Microswitch (pin 14) | 215 pas/tour |
-| **EXIT** | Sortie papier fin de développement — **Arduino UNO** (DeliveryUnit) | NEMA17 (UNO D4) | — | cf. `src/DeliveryUnit/` |
-| **SERVO** | **Ouverture / fermeture des bras** (pin 11) | Servo | Positions EEPROM | idle/open/close (10…140) |
+| **EXIT** | Sortie papier fin de développement — **Arduino UNO** (DeliveryUnit) | NEMA17 (UNO, STEP 8 / DIR 9) | — | cf. `src/DeliveryUnit/` ; départ par la pin 2 de la Mega |
+| **SERVO** | **Ouverture / fermeture des bras** (pin 11) | Servo MG996R | Positions EEPROM | idle/open/close (10…140) |
 
 Autres éléments :
-- **Bacs de chimie** : 3 bacs chauffés à 35 °C (résistances aquarium, pin 12, 10 s),
-  séjour en cuve pair/impair (25/20 s), goutte à goutte (5 s) — EEPROM.
+- **Bacs de chimie** : 14 bacs de **2,25 L** ; 3 bacs chauffés à 35 °C par des résistances
+  d'aquarium (non pilotées par le firmware) ; bain pair/impair (25/20 s), goutte à goutte
+  (5 s) — EEPROM. **Pas de séchoir.**
+- **Chimie couleur — RA-4 par inversion** (`dev.cpp`) : bacs 1–2 révélateur **N&B** (type
+  Ilford PQ ou Multigrade), 3–5 eau, 6 eau + **2e exposition** (lumière, pin 8),
+  7–8 révélateur couleur, 9 eau, 10–11 blix, 12–14 eau → sortie.
+- **Chimie N&B** : recette **Slavich**, même révélateur N&B (affectation des bacs à préciser).
 - **Capteurs** : butée Y (3), butée shutter (14), butée cisaille (15), opto ROT (6),
-  opto papier (18), capteur sortie (2), bouton start (19).
-- **Éclairage photo** : **3 flashs** (2 haut + 1 bas) — flash principal (pin 45, via
-  petit circuit transistor) + pré-éclairage RGB (100/25/12 ms) + matrice 6 pixels (SPI).
+  opto papier (18), bouton start (19).
+- **Sorties** : départ sortie papier vers l'UNO (2), 2e exposition (8).
+- **Éclairage photo** : **3 flashs** (2 haut + 1 bas) — déclenchement pin 45 (via petit
+  circuit transistor) + pré-éclairage RGB NeoPixel 6 LED (pin 4, 100/25/12 ms) + matrice
+  LED (LedControl, pins 5/51/52).
 
 ## 4. Matériel — modèles
 
@@ -140,8 +153,9 @@ Autres éléments :
 | Moteur cisaille (cutter) | **NEMA34, 2,1 A / 65 Ncm** |
 | Affichage local | LCD **20×4** + encodeur rotatif |
 | Paiement | Cashless **MDB** (Pi) ; accepte-pièces impulsions (GPIO 14, option) |
-| Caméras | Prise de vue (`camera.py`) + **caméra de nuit** sur le développement (affichable en HDMI à l'arrière) — modèles : à préciser |
-| Alimentation | Convertisseur 110/220 V ; 110 V AC → **24 V DC** ; 110 V AC → **12 V + 5 V DC** |
+| Caméras | Prise de vue **argentique** (objectif + miroir sur le papier) + **caméra de nuit** sur le développement (Pi, `camera.py`, affichable en HDMI à l'arrière) — modèles : à préciser |
+| Papier | Rouleau, coupé en bandes de **20 × 4,x cm** (4 poses) avant le développement |
+| Alimentation | Convertisseur 110/220 V ; 110 V AC → **24 V DC** (MKS GEN_L : 24 V confirmé) ; 110 V AC → **12 V + 5 V DC** |
 | Câblage / schémas | `doc/WiringDetails.ods` (câbles 0-20), `doc/Flashmatik_schematic.odg`, manuel `doc/FlashMatik_Manuel.odt` V1.0 |
 
 **UART TMC2226 (Mega ↔ driver)**
@@ -174,4 +188,5 @@ Autres éléments :
   `Maj_firmware_arduino.txt` (maj firmware depuis le Pi : avrdude `-c wiring`),
   `Raspi_udev_arduino.odt` (symlink `/dev/flashmatik`).
 - **Conventions** : `AGENTS.md` / `CLAUDE.md`.
-- **À préciser** : modèle de Pi, modèle(s) caméra, modèle du mécanisme de paiement MDB.
+- **À préciser** : modèle de Pi, objectif et caméra de nuit, mécanisme de paiement MDB,
+  recette Slavich (affectation des bacs, dilutions), liste des 3 bacs chauffés.

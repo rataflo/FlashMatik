@@ -44,4 +44,4 @@ cadre caméra, boîte papier, ringFlash… (`design/` contient les PDF/SVG finau
 - Un composant Fusion ↔ un nom de fichier (sans les suffixes `(Symétrie
   miroir)`, `(n)`, `vN` qui sont des doublons d'instanciation).
 - Les pièces McMaster sont modélisées dans le design avec leur référence
-  (voir [BOM](mecanique/bom.md)) ; elles ne sont **pas** imprimées.
+  (voir [BOM](../mecanique/bom/)) ; elles ne sont **pas** imprimées.

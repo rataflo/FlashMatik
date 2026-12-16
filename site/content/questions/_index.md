@@ -11,4 +11,4 @@ enregistrées dans ton navigateur (localStorage) et l'export copie tout dans
 le presse-papier pour renvoyer au mainteneur.
 
 <div id="qroot"></div>
-<script src="/app-questions.js"></script>
+<script src="../app-questions.js"></script>

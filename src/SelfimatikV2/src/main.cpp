@@ -146,7 +146,6 @@ void loop() {
     if(photoState == IDLE_PHOTO && (devState == IDLE_DEV || devState == PAUSE)){
         checkMenu();
     }
-    //dev.manageDryer();
 }
 
 void handlePhotoState() {

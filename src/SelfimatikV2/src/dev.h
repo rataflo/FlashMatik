@@ -17,7 +17,6 @@ public:
     Dev();
     void init();
     void process();
-    void manageDryer();
     void paperDelivered();
     void steppersTask();
     void openCarrier();
@@ -58,7 +57,6 @@ private:
     TMC2208Stepper tmcRot;
     AccelStepper stepperY;
     AccelStepper stepperRot;
-    unsigned long startDryer = 0;
     unsigned long agitateStart = 0;
     unsigned long servoStart = 0;
     unsigned long dripStart = 0;

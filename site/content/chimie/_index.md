@@ -1,48 +1,52 @@
 ---
-title: "Chimie — papier N&B et RA4"
+title: "Chimie — RA-4 et N&B"
 weight: 40
 ref: "04"
 ---
 
 ## Principe : du papier, pas de pellicule
 
-Le FlashMatik n'utilise **pas de pellicule** : la caméra (35 mm) expose le
-**papier photo** directement, en contact, sur un rouleau continu. Le papier
-exposé est ensuite développé sur place dans le circuit chimique — c'est le
-principe des anciens photomatons argentiques et des **tireuses
-automatiques** (print washers) : le papier passe d'un bain à l'autre par une
-suite de bras S, émerge développé, fixé et séché.
+Le FlashMatik n'utilise **pas de pellicule** : la caméra (objectif + miroir)
+expose directement le **papier photo**. Le papier vient d'un **rouleau**,
+reçoit 4 poses, puis est **coupé en bande de 20 × 4,x cm avant le
+développement**. La bande est prise par le carrier d'un bras et passe de bac
+en bac dans le carrousel.
 
-## Le circuit : 7 bras S, 14 bacs
+## Le circuit : 7 bras, 14 bacs de 2,25 L
 
-- **7 stations**, chacune traversée en « S » : le papier **descend** dans le
-  bac bas (immersion), est **agitée** par la course Y (175 pas), **remonte**
-  vers le bac haut, puis passe à la station suivante.
-- **14 bacs** au total (2 par station) sur le carrousel ROT.
-- Cuves révélateur **chauffées à 35 °C** (résistances type aquarium, pin 12,
-  impulsion 10 s) — la température est le paramètre n°1 de la vitesse de
-  développement.
-- Séjours : 25 s (position paire) / 20 s (impaire), goutte à goutte 5 s
-  (EEPROM).
+- **14 bacs de 2,25 L** (≈ 31,5 L de chimie au total), disposés sur le
+  carrousel ROT.
+- **7 bras** : chaque bras avance d'une position à chaque rotation. Une
+  bande entre au bac 1 et sort au bac 14.
+- À chaque position, le chariot Y **descend** la bande dans le bac, l'**agite**
+  par allers-retours de 175 pas pendant toute la durée du bain, la
+  **remonte**, puis la laisse **s'égoutter** 5 s.
+- Durée de bain par défaut : **25 s** (bacs 1/3/5/…/13) et **20 s**
+  (bacs 2/4/…/14). Ces valeurs sont stockées en EEPROM et se règlent dans le
+  menu LCD.
+- **3 bacs sont chauffés à 35 °C** par des résistances d'aquarium (manuel
+  V1.0). Ce chauffage n'est pas piloté par le firmware.
 
-## Deux recettes possibles
+## Couleur : RA-4 par inversion
 
-| | **Noir et blanc (papier)** | **Couleur (RA4)** |
-|---|---|---|
-| Principe | Développement argentique du papier | Développement coloré 3 couches |
-| Bains | Révélateur → arrêt → fixateur → eau | Dév. → (blanding) → stop/fix → eau |
-| Recette | **Recette slavich** (révélateur papier N&B, en possession du concepteur) | Chimie RA4 standard (type Cofro/Ilford) |
-| Température | ~20–25 °C (selon recette) | **38 °C** impératif (dérive = teintes) |
-| Contraintes | Tolérant ; agitation par passage Y | Très sensible : température, temps, contamination |
+C'est l'affectation des bacs codée dans le firmware (`dev.cpp`) :
 
-> **N&B (recette slavich)** : révélateur papier concentré à diluer, bain
-> d'arrêt acide, fixateur — la recette exacte (diluutions, temps) est celle du
-> site *slavich*, fournie avec le projet.
->
-> **RA4** : si la machine tourne en couleur, chaque bain doit rester propre
-> (les contaminations croisées tuent les teintes) et les temps de séjour
-> sont courts et critiques.
+| Bacs | Bain |
+|---|---|
+| 1–2 | Révélateur **noir et blanc** (type Ilford PQ ou Multigrade) |
+| 3–5 | Eau |
+| 6 | Eau + **2e exposition** (lumière, pin 8 de la Mega) |
+| 7–8 | Révélateur couleur RA-4 |
+| 9 | Eau |
+| 10–11 | Blix |
+| 12–14 | Eau, puis sortie au bac 14 |
 
-<div class="note">La machine est documentée ici en **mode N&B papier**
-(recette slavich) ; le mode couleur RA4 utilise les mêmes bacs, avec la
-chimie RA4 et la consigne de température 38 °C.</div>
+## Noir et blanc : recette Slavich
+
+La cabine peut aussi tourner en **noir et blanc** avec la recette de
+**Slavich**, sur les mêmes 14 bacs. Le révélateur N&B reste du type Ilford
+PQ ou Multigrade.
+
+<div class="note">À compléter : l'affectation des bacs, les dilutions et les
+températures de la recette Slavich, ainsi que la liste des 3 bacs
+chauffés.</div>
