@@ -14,8 +14,8 @@
   {
     "id": "photo-cam",
     "cat": "Électronique",
-    "q": "Quel modèle de caméra de prise de vue ? (et le modèle de la caméra de nuit du développement ?)",
-    "ctx": "camera.py gère l'acquisition ; la caméra de nuit est affichable en HDMI à l'arrière."
+    "q": "Quel objectif équipe la caméra papier (focale, ouverture) ? Et quel modèle de caméra de nuit filme le développement ?",
+    "ctx": "La prise de vue est argentique : objectif + miroir sur le papier. camera.py ne fait que streamer (MJPEG) la caméra de nuit, affichable en HDMI à l'arrière."
   },
   {
     "id": "nema17",
@@ -39,25 +39,25 @@
     "id": "psu",
     "cat": "Électronique",
     "q": "Références des alimentations : 110VAC→24VDC, 110VAC→12VDC/5VDC, et convertisseur 110/220V (puissances en W) ?",
-    "ctx": "La machine est alimentée 110VAC (boîte aux lettres / fairground ?) d'après le manuel V1.0."
+    "ctx": "Manuel V1.0 : convertisseur 110 V → 110/220 V, 110 V AC → 24 V DC (MKS GEN_L confirmée en 24 V), 110 V AC → 12 V / 5 V DC."
   },
   {
     "id": "chem-ra4",
     "cat": "Chimie",
-    "q": "Recettes exactes des bacs RA4 : produits, dilutions, volumes, et températures (35 °C confirmés ?)",
-    "ctx": "Machine actuelle : 7 bras / 14 cuves, 3 bacs chauffés (résistances aquarium, pin 12), séjours 25/20 s (pair/impair), goutte-à-goutte 5 s (valeurs EEPROM)."
+    "q": "RA-4 par inversion : quels produits et dilutions pour le révélateur couleur et le blix ? Quels sont les 3 bacs chauffés à 35 °C ?",
+    "ctx": "Bacs de 2,25 L. Firmware : 1–2 révélateur N&B (type Ilford PQ / Multigrade), 3–5 eau, 6 eau + 2e exposition, 7–8 révélateur couleur, 9 eau, 10–11 blix, 12–14 eau. Bains de 25/20 s, égouttage 5 s (EEPROM)."
   },
   {
     "id": "chem-bw",
     "cat": "Chimie",
-    "q": "Processus noir et blanc : quelle(s) recette(s) exactement ? (le doc contient un PDF « 150 DIY BW formulas » de référence)",
-    "ctx": "Tu as demandé une partie chimie RA4 ET noir et blanc : je documente ce qui est confirmé et je marque le reste à préciser."
+    "q": "Mode noir et blanc (recette Slavich) : quelle affectation des 14 bacs, quelles dilutions et quelles durées de bain ?",
+    "ctx": "Confirmé : la cabine fait aussi du N&B avec la recette Slavich, et le révélateur N&B est du type Ilford PQ ou Multigrade."
   },
   {
     "id": "flash-circuit",
     "cat": "Électronique",
     "q": "Détail du circuit flash : condensateur (V, µF), transistor de puissance, enclencheur ?",
-    "ctx": "3 flashs (2 haut + 1 bas), trigger pin 45, pré-éclairage RGB 100/25/12 ms, matrice 6 pixels SPI."
+    "ctx": "3 flashs (2 haut + 1 bas), déclenchement pin 45, pré-éclairage RGB NeoPixel 6 LED (pin 4, 100/25/12 ms), matrice LED (LedControl, pins 5/51/52)."
   },
   {
     "id": "mcmaster",

@@ -30,10 +30,11 @@
 
 <article class="page">
 <h1><span class="hno">01</span>Mécanique</h1>
-<p>La caméra (35 mm) expose le <strong>papier photo</strong> en contact sur le rouleau
-continu — pas de pellicule. Le circuit chimie développe l&rsquo;image sur place —
-<strong>7 bras S, 14 bacs</strong>, principe de la tireuse automatique en circuit fermé —
-le cutter découpe, la trémie livre le tirage.</p>
+<p>La caméra (objectif + miroir) expose directement le <strong>papier photo</strong>, sans
+pellicule. Le papier vient d&rsquo;un <strong>rouleau</strong>, reçoit 4 poses, puis le cutter le
+<strong>coupe en bande de 20 × 4,x cm avant le développement</strong>. La bande traverse le
+carrousel de chimie (<strong>7 bras, 14 bacs de 2,25 L</strong>), et l&rsquo;unité de sortie livre
+le tirage.</p>
 <h2 id="axes-et-entraînements">Axes et entraînements</h2>
 <table>
 	<thead>
@@ -50,7 +51,7 @@ le cutter découpe, la trémie livre le tirage.</p>
 					<td><strong>ROT</strong></td>
 					<td>Carrousel de cuves (<strong>7 bras / 14 cuves</strong> machine actuelle)</td>
 					<td>NEMA17</td>
-					<td>Opto (pin 6) à chaque tour impair</td>
+					<td>Opto H2010 (pin 6)</td>
 					<td>4940 pas/tour ; 353/360 pas/position (pair/impair)</td>
 			</tr>
 			<tr>
@@ -62,14 +63,14 @@ le cutter découpe, la trémie livre le tirage.</p>
 			</tr>
 			<tr>
 					<td><strong>PAPER</strong></td>
-					<td>Avance du papier photo, synchronisée par courroie avec la caméra</td>
+					<td>Avance du papier depuis le rouleau (boîte papier), synchronisée par courroie avec le feed down</td>
 					<td>NEMA17</td>
 					<td>Opto papier (pin 18)</td>
 					<td>Train 20T/60T (×3/2) ; 1797/3651/5361 pas (bande 20,0 cm)</td>
 			</tr>
 			<tr>
 					<td><strong>SCISSOR</strong></td>
-					<td>Lame cutter actionnée par stepper</td>
+					<td>Lame de cutter actionnée par stepper : coupe la bande avant le développement</td>
 					<td><strong>NEMA34 2,1 A / 65 Ncm</strong></td>
 					<td>Butée (pin 15)</td>
 					<td>Courroie 40T→20T (×2) ; 220 pas complets = course ; MRES=8</td>
@@ -83,10 +84,10 @@ le cutter découpe, la trémie livre le tirage.</p>
 			</tr>
 			<tr>
 					<td><strong>EXIT</strong></td>
-					<td>Sortie papier fin de développement — <strong>Arduino UNO</strong></td>
-					<td>NEMA17 (UNO D4)</td>
+					<td>Sortie papier en fin de développement — <strong>Arduino UNO</strong></td>
+					<td>NEMA17 (UNO, STEP 8 / DIR 9)</td>
 					<td>—</td>
-					<td>Firmware DeliveryUnit</td>
+					<td>Firmware DeliveryUnit, départ par la pin 2 de la Mega</td>
 			</tr>
 			<tr>
 					<td><strong>SERVO</strong></td>
@@ -99,11 +100,13 @@ le cutter découpe, la trémie livre le tirage.</p>
 </table>
 <h2 id="carrousel-de-chimie">Carrousel de chimie</h2>
 <ul>
-<li><strong>7 bras / 14 cuves</strong> (machine actuelle ; le manuel V1.0 décrit encore
-6/12). Le papier descend dans le bac bas, est agité (175 pas), remonte,
-de station en station — carrousel chimique.</li>
-<li>Cuves révélateur <strong>chauffées à 35 °C</strong> (résistances type aquarium, pin 12,
-impulsion 10 s).</li>
+<li><strong>7 bras / 14 bacs de 2,25 L</strong> (machine actuelle ; le manuel V1.0 décrit
+encore 6/12). À chaque position, la bande descend dans le bac, est agitée
+(allers-retours de 175 pas), remonte et s&rsquo;égoutte, puis le carrousel tourne
+d&rsquo;une position.</li>
+<li><strong>3 bacs chauffés à 35 °C</strong> par des résistances d&rsquo;aquarium, sans pilotage
+par le firmware. Pas de séchoir.</li>
+<li>Affectation des bains : voir <a href="../chimie/">Chimie</a>.</li>
 <li>Séjours cuve : 25 s (position paire) / 20 s (impaire), goutte à goutte 5 s —
 valeurs dans l&rsquo;EEPROM.</li>
 <li>Roulements <strong>LM6UU ×8</strong> et roulements à billes McMaster <strong>5972K91 ×3</strong>.</li>

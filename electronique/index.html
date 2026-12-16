@@ -41,15 +41,15 @@
 	<tbody>
 			<tr>
 					<td><strong>MKS GEN_L V2.1</strong> (intègre un Arduino Mega 2560)</td>
-					<td>Carte principale : 5 drivers TMC2226 (ports X/Y/Z/E0/E1), USB CH340. Alimentée <strong>24 V DC</strong>. Schémas PDF dans <code>doc/</code>.</td>
+					<td>Carte principale : 5 drivers TMC2226 (ports X/Y/Z/E0/E1), USB CH340. Alimentée par une <strong>alimentation 24 V DC</strong>. Schémas PDF dans <code>doc/</code>.</td>
 			</tr>
 			<tr>
 					<td><strong>Arduino UNO</strong> « exit board »</td>
-					<td>Sortie papier fin de développement (firmware DeliveryUnit), stepper sur D4, alimentée 24 V + 5 V depuis la carte principale. Électriquement séparée du reste.</td>
+					<td>Sortie papier en fin de développement (firmware DeliveryUnit). Stepper sur STEP 8 / DIR 9 / ENABLE 7 (microstepping M0 6 / M1 5), départ sur l&rsquo;entrée D4, LED D13. Alimentée en 24 V + 5 V depuis la carte principale, électriquement séparée du reste.</td>
 			</tr>
 			<tr>
 					<td><strong>Raspberry Pi</strong></td>
-					<td>Supervision : paiement (cashless MDB / pièces GPIO 14), caméra, séquence client. Connecté à la MKS en <strong>USB</strong> via <code>/dev/flashmatik</code> (symlink udev, 115200), avec <strong>connecteur optique d&rsquo;isolement</strong> entre les deux cartes.</td>
+					<td>Paiement (cashless MDB, ou pièces sur GPIO 14), séquence client, caméra de nuit qui filme le développement (stream MJPEG, sortie HDMI à l&rsquo;arrière). Relié à la MKS en <strong>USB</strong> via <code>/dev/flashmatik</code> (symlink udev, 115200), avec un <strong>connecteur optique d&rsquo;isolement</strong> entre les deux cartes.</td>
 			</tr>
 	</tbody>
 </table>
@@ -57,10 +57,10 @@
 <ul>
 <li>DIP-8, <strong>R_SENSE 110 mΩ</strong>, mode <strong>UART</strong>, cœur de registres TMC2208.</li>
 <li>IRUN = 31 → <strong>1,77 A RMS / 2,5 A peak</strong> par driver.</li>
-<li>Init identique pour tous au boot (fire-and-forget) : <code>rms_current</code>,
+<li>Même init pour tous les drivers au boot, sans relecture : <code>rms_current</code>,
 <code>microsteps</code>, <code>pwm_autoscale</code>, <code>en_spreadCycle</code>, <code>tbl/hend/hstrt</code>.</li>
 <li>Cisaille : <strong>pas complets</strong> (<code>microsteps(0)</code>) et <strong>MRES=8</strong> forcé.</li>
-<li>La voie lecture UART n&rsquo;est exploitée <strong>qu&rsquo;au banc</strong> (diagnostics SG2).</li>
+<li>La voie de lecture UART ne sert <strong>qu&rsquo;au banc</strong> (diagnostics SG2).</li>
 </ul>
 <h3 id="câblage-uart-mega--drivers">Câblage UART Mega ↔ drivers</h3>
 <table>
@@ -117,7 +117,7 @@
 			</tr>
 	</tbody>
 </table>
-<h2 id="capteurs-et-sorties">Capteurs et sorties</h2>
+<h2 id="capteurs-et-sorties-mega">Capteurs et sorties (Mega)</h2>
 <table>
 	<thead>
 			<tr>
@@ -133,9 +133,9 @@
 					<td>+ frein électromécanique pin 7</td>
 			</tr>
 			<tr>
-					<td>Opto ROT (fin de course carrousel)</td>
+					<td>Opto ROT (H2010)</td>
 					<td>6</td>
-					<td>Tour impair</td>
+					<td>Recalage du carrousel</td>
 			</tr>
 			<tr>
 					<td>Microswitch obturateur</td>
@@ -160,41 +160,56 @@
 			<tr>
 					<td>Servo bras</td>
 					<td>11</td>
-					<td></td>
+					<td>Ouverture / fermeture des bras</td>
 			</tr>
 			<tr>
-					<td>Résistances bacs</td>
-					<td>12</td>
-					<td>35 °C, impulsion 10 s</td>
+					<td>Départ sortie papier</td>
+					<td>2 (sortie)</td>
+					<td>Signal vers l&rsquo;entrée D4 de l&rsquo;UNO</td>
 			</tr>
 			<tr>
 					<td>Déclenchement flash</td>
 					<td>45</td>
-					<td>Via petit circuit transistor</td>
+					<td>Via un petit circuit à transistor</td>
 			</tr>
 			<tr>
-					<td>Flash principal / pré-éclairage</td>
-					<td>—</td>
-					<td>RGB 100/25/12 ms</td>
+					<td>2e exposition (bac 6, RA-4)</td>
+					<td>8</td>
+					<td>Lumière allumée pendant le bain</td>
 			</tr>
 			<tr>
-					<td>Matrice 6 pixels</td>
-					<td>SPI</td>
-					<td>Pré-éclairage</td>
+					<td>Pré-éclairage RGB</td>
+					<td>4</td>
+					<td>Bande NeoPixel de 6 LED, durées R/V/B 100/25/12 ms</td>
+			</tr>
+			<tr>
+					<td>Matrice LED</td>
+					<td>CS 5, DIN 51, CLK 52</td>
+					<td>Lib LedControl</td>
+			</tr>
+			<tr>
+					<td>LCD 20×4</td>
+					<td>RS 16, EN 17, D4–D7 23/25/27/29</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td>Encodeur</td>
+					<td>31, 33, bouton 35</td>
+					<td></td>
 			</tr>
 	</tbody>
 </table>
 <h2 id="alimentation">Alimentation</h2>
 <ul>
-<li>Convertisseur <strong>110/220 V</strong> en entrée.</li>
-<li>110 V AC → <strong>24 V DC</strong> (moteurs, drivers, exit board).</li>
-<li>110 V AC → <strong>12 V + 5 V DC</strong> (logique, capteurs, Pi selon câblage).</li>
-<li><em>(Références et puissances exactes : à préciser — voir page À compléter.)</em></li>
+<li>Convertisseur <strong>110 V → 110 V / 220 V</strong> en entrée.</li>
+<li>110 V AC → <strong>24 V DC</strong> : carte MKS (moteurs, drivers) et exit board.</li>
+<li>110 V AC → <strong>12 V + 5 V DC</strong>.</li>
+<li><em>(Références et puissances exactes : à préciser.)</em></li>
 </ul>
 <h2 id="éclairage-photo">Éclairage photo</h2>
 <ul>
-<li><strong>3 flashs</strong> : 2 haut + 1 bas.</li>
-<li>Pré-éclairage RGB (durées 100/25/12 ms) + matrice 6 pixels (SPI).</li>
+<li><strong>3 flashs</strong> : 2 en haut + 1 en bas, déclenchés par la pin 45.</li>
+<li>Pré-éclairage RGB (NeoPixel, pin 4) et matrice LED.</li>
 <li>Affichage local : <strong>LCD 20×4</strong> + encodeur rotatif (menus de calibration).</li>
 </ul>
 <h2 id="documents-de-référence">Documents de référence</h2>

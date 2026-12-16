@@ -43,22 +43,22 @@
 	<tbody>
 			<tr>
 					<td><code>main.cpp</code></td>
-					<td style="text-align: right">561</td>
+					<td style="text-align: right">620</td>
 					<td>Séquence de démarrage (LCD → drivers TMC → home des axes), boucle principale, dialogue série avec le Pi</td>
 			</tr>
 			<tr>
 					<td><code>dev.cpp</code></td>
-					<td style="text-align: right">514</td>
-					<td>Axes ROT/Y (+ frein, séchoir) : init TMC, home, déplacements</td>
+					<td style="text-align: right">510</td>
+					<td>Axes ROT/Y (+ frein), affectation des 14 bacs, 2e exposition, signal de sortie : init TMC, home, déplacements</td>
 			</tr>
 			<tr>
 					<td><code>lcd.cpp</code></td>
-					<td style="text-align: right">390</td>
+					<td style="text-align: right">435</td>
 					<td>LCD 20×4 + encodeur rotatif, menus de calibration</td>
 			</tr>
 			<tr>
 					<td><code>shutter.cpp</code></td>
-					<td style="text-align: right">255</td>
+					<td style="text-align: right">260</td>
 					<td>Obturateur</td>
 			</tr>
 			<tr>
@@ -69,7 +69,7 @@
 			<tr>
 					<td><code>paper.cpp</code></td>
 					<td style="text-align: right">177</td>
-					<td>Avance / coupe / sortie du papier photo</td>
+					<td>Avance du papier depuis le rouleau (4 poses), mise en position de coupe</td>
 			</tr>
 			<tr>
 					<td><code>scissor.cpp</code></td>
@@ -78,7 +78,7 @@
 			</tr>
 			<tr>
 					<td><code>constants.h</code></td>
-					<td style="text-align: right">278</td>
+					<td style="text-align: right">286</td>
 					<td><strong>Tous</strong> les pins, vitesses, courses, structure <code>storage</code>, enums d&rsquo;états</td>
 			</tr>
 			<tr>
@@ -90,8 +90,8 @@
 </table>
 <p>Deux machines à états pilotent la machine (définies dans <code>constants.h</code>) :</p>
 <ul>
-<li><code>PhotoState</code> : compteur → prise de vue → avance papier → coupe → sortie…</li>
-<li><code>DevState</code> : rotation cuve → descente → agitation → sortie → séchage…</li>
+<li><code>PhotoState</code> : 4 prises de vue avec avance du papier entre chaque → coupe de la bande → transfert vers le développement.</li>
+<li><code>DevState</code> : rotation → descente → agitation → remontée → égouttage → sortie au bac 14.</li>
 </ul>
 <h2 id="2-supervision--srcraspi-raspberry-pi-python">2. Supervision — <code>src/raspi/</code> (Raspberry Pi, Python)</h2>
 <table>
@@ -104,11 +104,11 @@
 	<tbody>
 			<tr>
 					<td><code>main.py</code></td>
-					<td>Orchestration : ouvre <code>/dev/flashmatik</code> à 115200, dialogue <code>QUERY</code> → <code>START</code>/<code>NO_START</code>, paiement, GPIO</td>
+					<td>Orchestration : ouvre <code>/dev/flashmatik</code> à 115200, dialogue <code>QUERY</code> → <code>START</code>/<code>NO_START</code>, paiement (MDB ou pièces GPIO 14)</td>
 			</tr>
 			<tr>
 					<td><code>camera.py</code></td>
-					<td>Acquisition photo, effets</td>
+					<td>Stream MJPEG (picamera2) de la <strong>caméra de nuit</strong> qui filme le développement. Ce n&rsquo;est pas la prise de vue : la photo est argentique.</td>
 			</tr>
 			<tr>
 					<td><code>cashlessMDB.py</code></td>
@@ -133,8 +133,9 @@ firmware flashé <strong>depuis le Pi</strong> avec avrdude
 (<code>-c wiring -P /dev/flashmatik</code>, cf. <code>doc/Maj_firmware_arduino.txt</code>), puis
 <code>boothlauncher.sh</code> relancé.</p>
 <h2 id="3-sortie-papier--srcdeliveryunit-arduino-uno-c">3. Sortie papier — <code>src/DeliveryUnit/</code> (Arduino UNO, C++)</h2>
-<p>Firmware « exit board » : 1 stepper (D4) + LED (pins 8/9/7), alimenté depuis
-la carte principale (24 V + 5 V). Séparé électriquement du reste.</p>
+<p>Firmware « exit board » : 1 stepper (STEP 8 / DIR 9 / ENABLE 7), départ sur
+l&rsquo;entrée D4 (signal envoyé par la pin 2 de la Mega), LED D13. Alimenté depuis
+la carte principale (24 V + 5 V), électriquement séparé du reste.</p>
 <h2 id="4-firmwares-de-banc--srcselfimatikv2tests">4. Firmwares de banc — <code>src/SelfimatikV2/tests/</code></h2>
 <p>Projet PlatformIO séparé par test, partageant <code>constants.h</code> du firmware
 (<code>-I../../src</code>) pour reproduire l&rsquo;init TMC à l&rsquo;identique :</p>
@@ -147,7 +148,7 @@ la carte principale (24 V + 5 V). Séparé électriquement du reste.</p>
 <h2 id="paramètres-eeprom-valeurs-machine">Paramètres EEPROM (valeurs machine)</h2>
 <ul>
 <li><code>checkCode</code> = <strong>10</strong> ; dump complet au boot (<code>dumpParameters()</code>, attend <code>TXC0</code>).</li>
-<li>Bande papier <code>1797/3651/5361</code> (série 20/20,3 cm), <code>scissorStepOpened=220</code>,
+<li>Bande papier (20 × 4,x cm) : <code>1797/3651/5361</code> pas (série 20/20,3 cm), <code>scissorStepOpened=220</code>,
 <code>rotStepPair=353</code>, <code>rotStepImpair=360</code>, cisaille 8000/9000 (coupe ≈ 311 ms).</li>
 <li>Saisie/calibration via le menu LCD ; <code>constants.h</code> ne contient que les défauts.</li>
 </ul>
