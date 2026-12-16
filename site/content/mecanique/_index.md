@@ -14,11 +14,11 @@ le tirage.
 
 | Axe | Rôle | Moteur | Recadrage (home) | Valeurs clés |
 |---|---|---|---|---|
-| **ROT** | Carrousel de cuves (**7 bras / 14 cuves** machine actuelle) | NEMA17 | Opto H2010 (pin 6) | 4940 pas/tour ; 353/360 pas/position (pair/impair) |
-| **Y** | Carrier : descente sous bac, agitation, remontage | NEMA17 | Butée (pin 3) + frein électromécanique (pin 7) | 1555 pas pleine course ; 175 pas d'agitation |
-| **PAPER** | Avance du papier depuis le rouleau (boîte papier), synchronisée par courroie avec le feed down | NEMA17 | Opto papier (pin 18) | Train 20T/60T (×3/2) ; 1797/3651/5361 pas (bande 20,0 cm) |
-| **SCISSOR** | Lame de cutter actionnée par stepper : coupe la bande avant le développement | **NEMA34 2,1 A / 65 Ncm** | Butée (pin 15) | Courroie 40T→20T (×2) ; 220 pas complets = course ; MRES=8 |
-| **SHUTTER** | Obturateur (temps d'exposition) | NEMA17 | Microswitch (pin 14) | 215 pas/tour |
+| **ROT** | Carrousel de cuves (**7 bras / 14 cuves** machine actuelle) | NEMA17 standard (récupéré sur une Tevo Tarantula) | Opto H2010 (pin 6) | 4940 pas/tour ; 353/360 pas/position (pair/impair) |
+| **Y** | Carrier : descente sous bac, agitation, remontage | NEMA17 65 Ncm **avec frein** (StepperOnline) ; courroie ouverte tenue par des colliers | Butée (pin 3) + frein électromécanique (pin 7) | 1555 pas pleine course ; 175 pas d'agitation |
+| **PAPER** | Avance du papier depuis le rouleau (boîte papier), synchronisée par courroie avec le feed down | NEMA17 65 Ncm (StepperOnline) | Opto papier (pin 18) | Train 20T/60T (×3/2) ; 1797/3651/5361 pas (bande 20,0 cm) |
+| **SCISSOR** | Lame de cutter actionnée par stepper : coupe la bande avant le développement | **NEMA17 65 Ncm / 2,1 A** (StepperOnline, 60 mm) | Butée (pin 15) | Courroie 40T→20T (×2) ; 220 pas complets = course ; MRES=8 |
+| **SHUTTER** | Obturateur (temps d'exposition) | NEMA17 65 Ncm (StepperOnline) | Microswitch (pin 14) | 215 pas/tour |
 | **EXIT** | Sortie papier en fin de développement — **Arduino UNO** | NEMA17 (UNO, STEP 8 / DIR 9) | — | Firmware DeliveryUnit, départ par la pin 2 de la Mega |
 | **SERVO** | Ouverture / fermeture des bras (pin 11) | Servo (MG996R) | Positions EEPROM | idle/open/close ≈ 10…140 |
 
@@ -30,6 +30,16 @@ le tirage.
   d'une position.
 - **3 bacs chauffés à 35 °C** par des résistances d'aquarium, sans pilotage
   par le firmware. Pas de séchoir.
+- **Bras** (×7, un seul modélisé dans Fusion) : chaque bras (rotArm) porte
+  2 **barres inox Ø 6 mm**, enchâssées après découpe au profil avec
+  l'outil `tools/cutToolForRod`. Un **cart** glisse sur ces barres grâce à
+  2 **LM6UU** pris en sandwich (`sptLM6U_Upper/Lower`), et il porte le
+  **carrier** qui tient la bande.
+- **Ouverture / fermeture** : le servo MG996R entraîne un engrenage qui
+  actionne un bras d'ouverture (`armOpener`), lequel ouvre et ferme chaque
+  bras du carrousel.
+- **Toute la visserie est en inox** : la chimie RA-4 est très corrosive,
+  même pour l'aluminium.
 - Affectation des bains : voir [Chimie](../chimie/).
 - Séjours cuve : 25 s (position paire) / 20 s (impaire), goutte à goutte 5 s —
   valeurs dans l'EEPROM.
@@ -58,4 +68,4 @@ sous-dossiers :
   (3764N107/N114/N118).
 
 <div class="note">À compléter : longueurs des courroies GT2, références
-exactes des NEMA17 / NEMA34 et visserie.</div>
+exactes des moteurs. Nomenclature complète : <a href="../bom/">BOM</a>.</div>

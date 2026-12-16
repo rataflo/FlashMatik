@@ -8,7 +8,7 @@ ref: "02"
 
 | Carte | Rôle |
 |---|---|
-| **MKS GEN_L V2.1** (intègre un Arduino Mega 2560) | Carte principale : 5 drivers TMC2226 (ports X/Y/Z/E0/E1), USB CH340. Alimentée par une **alimentation 24 V DC**. Schémas PDF dans `doc/`. |
+| **MKS GEN_L V2.1** (intègre un Arduino Mega 2560) | Carte principale : 5 drivers TMC2226 (ports X/Y/Z/E0/E1), USB CH340. Alimentée par une **alimentation 24 V DC**. Schémas PDF dans `doc/electronique/mks-gen-l/`. |
 | **Arduino UNO** « exit board » | Sortie papier en fin de développement (firmware DeliveryUnit). Stepper sur STEP 8 / DIR 9 / ENABLE 7 (microstepping M0 6 / M1 5), départ sur l'entrée D4, LED D13. Alimentée en 24 V + 5 V depuis la carte principale, électriquement séparée du reste. |
 | **Raspberry Pi** | Paiement (cashless MDB, ou pièces sur GPIO 14), séquence client, caméra de nuit qui filme le développement (stream MJPEG, sortie HDMI à l'arrière). Relié à la MKS en **USB** via `/dev/flashmatik` (symlink udev, 115200), avec un **connecteur optique d'isolement** entre les deux cartes. |
 
@@ -59,14 +59,15 @@ ref: "02"
 
 ## Éclairage photo
 
-- **3 flashs** : 2 en haut + 1 en bas, déclenchés par la pin 45.
+- **3 flashs Godox** : 2 en haut (800 Ws chez le concepteur, 2 × 400 Ws suffisent) + 1 en bas, un **Godox MS200** de 200 Ws (optionnel, mais il donne de plus jolies photos). Déclenchement par la pin 45.
 - Pré-éclairage RGB (NeoPixel, pin 4) et matrice LED.
 - Affichage local : **LCD 20×4** + encodeur rotatif (menus de calibration).
 
 ## Documents de référence
 
-- `doc/MKS GEN_L V2.1_*.pdf` — schémas, pinout, gabarit de perçage.
-- `doc/WiringDetails.ods` — liste des câbles 0-20.
-- `doc/Flashmatik_schematic.odg` — schéma global.
-- `doc/TMC2226_datasheet_rev1.10.pdf` + notes locales.
-- `doc/Raspi_udev_arduino.odt` — création du symlink `/dev/flashmatik`.
+- MKS GEN_L V2.1 : [schéma](https://github.com/rataflo/FlashMatik/blob/main/doc/electronique/mks-gen-l/MKS%20GEN_L%20V2.1_001%20SCH.pdf), [brochage](https://github.com/rataflo/FlashMatik/blob/main/doc/electronique/mks-gen-l/MKS%20GEN_L%20V2.1_001%20PIN.pdf), [gabarit de perçage](https://github.com/rataflo/FlashMatik/blob/main/doc/electronique/mks-gen-l/MKS%20GEN_L%20V2.1_001%20BOTTOM.pdf).
+- [WiringDetails.ods](https://github.com/rataflo/FlashMatik/blob/main/doc/electronique/WiringDetails.ods) : liste des câbles 0-20.
+- [Flashmatik_schematic.odg](https://github.com/rataflo/FlashMatik/blob/main/doc/electronique/Flashmatik_schematic.odg) : schéma global.
+- [Datasheet TMC2226 rev 1.10](https://github.com/rataflo/FlashMatik/blob/main/doc/electronique/tmc2226/TMC2226_datasheet_rev1.10.pdf).
+- [Raspi_udev_arduino.odt](https://github.com/rataflo/FlashMatik/blob/main/doc/logiciel/Raspi_udev_arduino.odt) : création du symlink `/dev/flashmatik`.
+- Tous les documents : [Documents techniques](../documents/).

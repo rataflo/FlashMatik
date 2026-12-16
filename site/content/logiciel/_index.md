@@ -38,7 +38,7 @@ Deux machines à états pilotent la machine (définies dans `constants.h`) :
 
 Déploiement sur la machine : Pi sous `/home/minutepapillons/photomaiton/` ;
 firmware flashé **depuis le Pi** avec avrdude
-(`-c wiring -P /dev/flashmatik`, cf. `doc/Maj_firmware_arduino.txt`), puis
+(`-c wiring -P /dev/flashmatik`, cf. [Maj_firmware_arduino.txt](https://github.com/rataflo/FlashMatik/blob/main/doc/logiciel/Maj_firmware_arduino.txt)), puis
 `boothlauncher.sh` relancé.
 
 ## 3. Sortie papier — `src/DeliveryUnit/` (Arduino UNO, C++)

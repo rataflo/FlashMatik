@@ -30,7 +30,7 @@ FlashMatik/
 │                              départ sur D4, LED D13)
 ├── 3D/                        pièces 3D (dxf, models, stl)
 ├── design/                    graphisme (stickers, découpes DXF, PDF/SVG)
-├── doc/                       présent document + schémas, manuel, PDF MKS
+├── doc/                       présent document + docs par thème (cf. doc/README.md)
 ├── .beads/                    suivi des travaux (bd)
 └── AGENTS.md / CLAUDE.md      conventions agent (mode conservateur)
 ```
@@ -56,13 +56,13 @@ Deux machines à états pilotent la machine (définies dans `constants.h`) :
 ### 1.3 Côté Pi — `src/raspi/`
 
 - **`main.py`** : point d'entrée. Ouvre `/dev/flashmatik` à 115200 (symlink udev,
-  doc `doc/Raspi_udev_arduino.odt`), dialogue `QUERY` → `START`/`NO_START`,
+  doc `doc/logiciel/Raspi_udev_arduino.odt`), dialogue `QUERY` → `START`/`NO_START`,
   gère cashless MDB (`cashlessMDB.py`) et/ou pièces (impulsions GPIO 14),
   log dans `log.txt`.
 - **`camera.py`** : stream MJPEG (picamera2) de la **caméra de nuit** qui filme le
   développement. Ce n'est pas la prise de vue : la photo est argentique.
 - **`config.json`** : `price: 1000` (10 €), `cashless_mdb: true`, `coin_acceptor: false`.
-- **Déploiement sur la machine** (cf. `doc/Maj_firmware_arduino.txt`) :
+- **Déploiement sur la machine** (cf. `doc/logiciel/Maj_firmware_arduino.txt`) :
   le Pi vit dans `/home/minutepapillons/photomaiton/` ; le firmware est flashé
   **depuis le Pi** avec avrdude (`-c wiring -P /dev/flashmatik`), puis
   `boothlauncher.sh` relancé en `nohup`.
@@ -120,12 +120,16 @@ chimie (7 bras, 14 bacs de 2,25 L), puis l'unité de sortie la restitue.
 | **ROT** | Carrousel de cuves (**7 bras / 14 cuves** machine actuelle ; manuel V1.0 = 6 bras / 12 bacs) | NEMA17 | Opto H2010 (pin 6) | 4940 pas/tour ; 353 (pair) / 360 (impair, valeur machine) pas/position |
 | **Y** | Carrier : descente sous bac, agitation, remontage | NEMA17 | Butée (pin 3) + frein électromécanique (pin 7) | 1555 pas pleine course ; 175 pas d'agitation ; 102 pas en sortie |
 | **PAPER** | Avance du papier depuis le rouleau (boîte papier), train 20T/60T (×3/2), synchronisée par courroie avec le feed down | NEMA17 | Opto papier (pin 18) | 1797 / 3651 / 5361 pas (bande 20,0 cm, série 20/20,3 — EEPROM) |
-| **SCISSOR** | **Lame de cutter** actionnée par stepper (feed down) : coupe la bande avant le développement | **NEMA34 2,1 A / 65 Ncm**, courroie 40T→20T (×2) | Butée (pin 15) | **220 pas complets** = course machine ; MRES=8 forcé |
+| **SCISSOR** | **Lame de cutter** actionnée par stepper (feed down) : coupe la bande avant le développement | **NEMA17 65 Ncm / 2,1 A** (StepperOnline, 60 mm), courroie 40T→20T (×2) | Butée (pin 15) | **220 pas complets** = course machine ; MRES=8 forcé |
 | **SHUTTER** | Obturateur (temps d'exposition) | NEMA17 | Microswitch (pin 14) | 215 pas/tour |
 | **EXIT** | Sortie papier fin de développement — **Arduino UNO** (DeliveryUnit) | NEMA17 (UNO, STEP 8 / DIR 9) | — | cf. `src/DeliveryUnit/` ; départ par la pin 2 de la Mega |
 | **SERVO** | **Ouverture / fermeture des bras** (pin 11) | Servo MG996R | Positions EEPROM | idle/open/close (10…140) |
 
 Autres éléments :
+- **Bras** (×7, un seul modélisé dans Fusion) : 2 barres inox Ø 6 enchâssées dans le bras
+  (découpe au profil avec `3D/stl/tools/cutToolForRod`), cart à 2 LM6UU pris en sandwich
+  qui glisse sur les barres et porte le carrier. Ouverture / fermeture : servo → engrenage →
+  bras d'ouverture (`armOpener`). **Toute la visserie est en inox** (RA-4 corrosive, même pour l'alu).
 - **Bacs de chimie** : 14 bacs de **2,25 L** ; 3 bacs chauffés à 35 °C par des résistances
   d'aquarium (non pilotées par le firmware) ; bain pair/impair (25/20 s), goutte à goutte
   (5 s) — EEPROM. **Pas de séchoir.**
@@ -136,7 +140,7 @@ Autres éléments :
 - **Capteurs** : butée Y (3), butée shutter (14), butée cisaille (15), opto ROT (6),
   opto papier (18), bouton start (19).
 - **Sorties** : départ sortie papier vers l'UNO (2), 2e exposition (8).
-- **Éclairage photo** : **3 flashs** (2 haut + 1 bas) — déclenchement pin 45 (via petit
+- **Éclairage photo** : **3 flashs Godox** (2 en haut, 800 Ws chez le concepteur mais 2 × 400 Ws suffisent ; 1 en bas, un Godox MS200 de 200 Ws, optionnel) — déclenchement pin 45 (via petit
   circuit transistor) + pré-éclairage RGB NeoPixel 6 LED (pin 4, 100/25/12 ms) + matrice
   LED (LedControl, pins 5/51/52).
 
@@ -144,19 +148,21 @@ Autres éléments :
 
 | Composant | Modèle / référence |
 |---|---|
-| Carte principale | **MKS GEN_L V2.1** (schémas PDF dans `doc/`) : intègre le Mega 2560 (USB CH340, COM14), les 5 drivers et les sorties steppers X/Y/Z/E0/E1 — alimentée en **24 V DC** |
+| Carte principale | **MKS GEN_L V2.1** (schémas PDF dans `doc/electronique/mks-gen-l/`) : intègre le Mega 2560 (USB CH340, COM14), les 5 drivers et les sorties steppers X/Y/Z/E0/E1 — alimentée en **24 V DC** |
 | Unité sortie papier | **Arduino UNO** ("exit board", firmware DeliveryUnit) |
 | Supervision | **Raspberry Pi** (modèle : à préciser), câblé en USB à la carte principale via connecteur optique d'isolement |
 | Drivers stepper | **TMC2226** DIP-8, R_SENSE 110 mΩ, UART (cœur de registres TMC2208) |
 | Courant max / driver | IRUN=31 → **1,77 A RMS / 2,5 A peak** (R_SENSE 0,11) |
-| Moteurs axes | **NEMA17** (`doc/nema17.jpg`) sauf cisaille |
-| Moteur cisaille (cutter) | **NEMA34, 2,1 A / 65 Ncm** |
+| Moteurs | **NEMA17** partout : SHUTTER, PAPER et SCISSOR = plus gros NEMA17 StepperOnline (65 Ncm, 2,1 A, ≈ 17HS24-2104S) ; Y = même moteur **avec frein** (≈ 17HS24-2104D-B025, frein 24 V sur la pin 7) ; ROT = NEMA17 standard récupéré sur une Tevo Tarantula |
+| Courroies | GT2 6 mm ; axe Y en courroie ouverte tenue par des colliers sur le chariot, les autres en boucles fermées |
+| Visserie | M3 six pans creux (trous Ø 3,2) dans des inserts à chaud (trous Ø 4,2) ; M5 pour les grosses pièces sur la structure (à confirmer) |
+| Impression 3D | Creality K2 Plus, PETG noir, profil « Strength », couche 0,2 mm, buse 0,4 mm |
 | Affichage local | LCD **20×4** + encodeur rotatif |
 | Paiement | Cashless **MDB** (Pi) ; accepte-pièces impulsions (GPIO 14, option) |
 | Caméras | Prise de vue **argentique** (objectif + miroir sur le papier) + **caméra de nuit** sur le développement (Pi, `camera.py`, affichable en HDMI à l'arrière) — modèles : à préciser |
 | Papier | Rouleau, coupé en bandes de **20 × 4,x cm** (4 poses) avant le développement |
 | Alimentation | Convertisseur 110/220 V ; 110 V AC → **24 V DC** (MKS GEN_L : 24 V confirmé) ; 110 V AC → **12 V + 5 V DC** |
-| Câblage / schémas | `doc/WiringDetails.ods` (câbles 0-20), `doc/Flashmatik_schematic.odg`, manuel `doc/FlashMatik_Manuel.odt` V1.0 |
+| Câblage / schémas | `doc/electronique/WiringDetails.ods` (câbles 0-20), `doc/electronique/Flashmatik_schematic.odg`, manuel `doc/manuel/FlashMatik_Manuel.odt` V1.0 |
 
 **UART TMC2226 (Mega ↔ driver)**
 
@@ -182,11 +188,11 @@ Autres éléments :
   des TMC2226 (beads `FlashMatik-ahq` + bug `FlashMatik-ahq.1` : lectures DRV_STATUS
   mortes au mouvement — sondes instrumentées prêtes à flasher).
 - **3D / graphisme** : `3D/` (pièces imprimées), `design/` (stickers, DXF, PDF).
-- **Docs de référence** : `doc/` — manuel `FlashMatik_Manuel.odt` **V1.0** (description,
+- **Docs de référence** : `doc/` rangé par thème (index : `doc/README.md`) — manuel `manuel/FlashMatik_Manuel.odt` **V1.0** (description,
   mise en service ; ⚠️ daté : décrit 6 bras / 12 bacs, la machine actuelle en a 7/14),
-  schéma ODG, PDF MKS, `WiringDetails.ods` (câbles 0-20),
-  `Maj_firmware_arduino.txt` (maj firmware depuis le Pi : avrdude `-c wiring`),
-  `Raspi_udev_arduino.odt` (symlink `/dev/flashmatik`).
+  `electronique/` (schéma ODG, `WiringDetails.ods` câbles 0-20, PDF MKS, datasheets TMC2226),
+  `logiciel/Maj_firmware_arduino.txt` (maj firmware depuis le Pi : avrdude `-c wiring`),
+  `logiciel/Raspi_udev_arduino.odt` (symlink `/dev/flashmatik`).
 - **Conventions** : `AGENTS.md` / `CLAUDE.md`.
 - **À préciser** : modèle de Pi, objectif et caméra de nuit, mécanisme de paiement MDB,
   recette Slavich (affectation des bacs, dilutions), liste des 3 bacs chauffés.

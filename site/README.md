@@ -60,7 +60,9 @@ site/
 │   ├── electronique/
 │   ├── logiciel/
 │   ├── chimie/
-│   └── modeles/            # page + liens vers les STEP
+│   ├── modeles/            # page + liens vers les STEP
+│   ├── bom/                # nomenclature complète du projet
+│   └── documents/          # liens vers doc/ (GitHub), par thème
 └── static/
     ├── style.css           # thème
     └── models/             # STEP téléchargeables (v286, camera v2, camera v1, exit, sptH2010)

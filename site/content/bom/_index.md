@@ -1,0 +1,157 @@
+---
+title: "BOM — nomenclature du projet"
+weight: 55
+ref: "06"
+---
+
+Nomenclature de tout ce qu'il faut pour construire un FlashMatik : pièces
+imprimées, moteurs, transmission, visserie, électronique, éclairage et
+consommables. Le statut **✔** signifie que l'élément est confirmé par le
+concepteur ou par le code. **≈** signifie estimé ou probable, à vérifier
+avant de commander. **?** signifie inconnu.
+
+Annexes : [BOM extraite de Fusion « SelfimatikV2 v286 »](../mecanique/bom/)
+et [BOM du module caméra](../mecanique/bom-camera/).
+
+## 1. Impression 3D
+
+| Réglage | Valeur |
+|---|---|
+| Imprimante | **Creality K2 Plus** (volume 350 × 350 × 350 mm), nécessaire pour les grandes pièces |
+| Matière | **PETG noir** pour toutes les pièces : opaque à la lumière, résistant aux produits chimiques, recyclable |
+| Profil | Mode **« Strength »** de Creality Print |
+| Couche / buse | **0,2 mm**, buse **0,4 mm** |
+
+Pièces qui ne tiennent pas sur un plateau de 256 mm :
+
+| Pièce | Dimensions (mm) |
+|---|---|
+| `camera/housing/lidFix3` | 325 × 60 × 15 |
+| `spider/tankDisc` | 276 × 281 × 30 |
+| `deliveryUnit/structureExit` | 277 × 193 × 175 |
+| `deliveryUnit/exit_bottom_autophotoNYC` | 55 × 138 × 275 |
+| `feedDown/frame2` | 66 × 255 × 135 |
+
+### Pièces à imprimer (sous-dossiers de `3D/stl/`)
+
+Quantité 1 sauf mention contraire. Les fichiers à la racine de `3D/stl/`
+sont obsolètes, tout comme `tests/` (essais) et `tools/` (outillage).
+
+| Sous-ensemble | Pièces |
+|---|---|
+| **Carrousel** `spider/` | `tankDisc`, `sptArms_7` (moyeu à 7 bras), `sptStructSpider`, `fix_bearing_sptArm`, `spacerForTankDisc`, `carriageSlider`, `sptNemaRot`, `sptStepperY`, `sptMSwitchSpider`, `sptH2010`, `stopper_new`, `riser`, `bulbcase`, `posPen_vertical` |
+| **Bras ×7** `spider/` | Par bras : 1 bras (rotArm ; fichier `arm_short` ≈) dans lequel s'enchâssent 2 barres inox, 1 cart qui glisse sur ces barres = `sptLM6U_Upper_tight_1mm` + `sptLM6U_Lower_tight_1mm` (2 LM6UU pris en sandwich), 1 `carrier` qui porte la bande (variante `carrier_gap` / `_Min1mm` / `_Min1mm_gap1mm` ?). Le design Fusion n'en modélise qu'**un seul** : il faut tout imprimer **×7**. ✔ |
+| **Ouverture des bras** `spider/openCloseMechanism/` | `cartWithGear`, `gear`, `sptRod`, `sptServo`. Le servo entraîne un engrenage qui actionne un bras d'ouverture (`armOpener`) : il ouvre et ferme chaque bras quand celui-ci passe devant. |
+| **Outillage** `tools/` | `cutToolForRod` : gabarit pour couper chaque tube inox au bon profil afin qu'il s'enchâsse dans le bras (≈ ; tu le situais dans `common/`, mais il est dans `tools/`) |
+| **Caméra** `camera/` | `upFront`, `downFront`, `backUp`, `backDown`, `plaqueObturateur`, `bagueObturateur`, `obturator`, `sptBearingShutter`, `endstopShutter`, `sptZZ6008`, `sptMirror`, `sptObjectif1`, `paperBoxSpt`, `structPaperFeeder`, `trappePaperFeeder`, `knobPaper` |
+| **Boîtier caméra** `camera/housing/` | `lidFix1`, `lidFix2`, `lidFix3`, `contreCadre`, `paperDoor` |
+| **Coupe** `feedDown/` | `frame1`, `frame2`, `capot1_Frame`, `capot3_Frame`, `backDown`, `downFront`, `porteLame`, `sliderLame`, `sptBearing1`, `sptBearing2` |
+| **Sortie papier** `deliveryUnit/` | `structureExit`, `basStructureExit`, `caleStructure`, `exit_bottom_autophotoNYC`, `railExit1`, `railExit2`, `railExit3` |
+| **Commun** `common/` | `gearRod8mm`, `rollerSptSmallReinforced`, `rollerSptWideReinforced`, `sptHeater` (×3 ≈, un par bac chauffé) |
+| **Bacs** | 14 bacs de 2,25 L. Imprimés (`TANK_2,5L` à la racine) ou achetés (« Boîte plastique » dans Fusion) ? **?** |
+
+## 2. Moteurs
+
+| Axe | Moteur | Qté | Statut |
+|---|---|---:|---|
+| SHUTTER, PAPER, SCISSOR (cutter) | NEMA17 « grand modèle » StepperOnline **17HS24-2104S** : 65 Ncm, 2,1 A, 42 × 42 × 60 mm | 3 | ✔ modèle (le plus gros NEMA17 StepperOnline), ≈ référence |
+| Y (chariot) | Le même moteur **avec frein** : StepperOnline **17HS24-2104D-B025** (0,65 Nm, frein à manque de courant 0,25 Nm, 24 V 5 W) | 1 | ✔ frein, ≈ référence |
+| ROT (carrousel) | NEMA17 standard récupéré sur une Tevo Tarantula : **17HD40005-22B** (Busheng, 40 mm) d'après la communauté | 1 | ≈ référence (lire l'étiquette du moteur) |
+| EXIT (UNO) | NEMA17 + driver piloté par STEP 8 / DIR 9 / EN 7 / M0-M1 | 1 | **?** références |
+| Bras | Servo **MG996R** | 1 | ✔ |
+
+Les TMC2226 sont limités à **1,77 A RMS** : les moteurs de 2,1 A tournent
+donc un peu sous leur courant nominal. Le frein de l'axe Y est commandé par
+la pin 7. Sur la MKS GEN_L, c'est a priori la sortie MOSFET **HE1** en 24 V
+(≈, à vérifier).
+
+## 3. Transmission et guidage
+
+| Élément | Détail | Statut |
+|---|---|---|
+| Courroies | **GT2 6 mm** | ✔ |
+| Courroie axe Y | Courroie **ouverte**, tenue par des colliers plastiques sur le chariot | ✔ (longueur ?) |
+| Autres courroies | Boucles fermées : PAPER (20T/60T), cutter (40T→20T), obturateur | longueurs **?** |
+| Poulies GT2 achetées | McMaster 3764N107 ×2, 3764N114 (40T), 3764N118 (60T) | ≈ (d'après le design) |
+| Poulies lisses | `PulleyGT2NoTeeth` ×5, imprimées | ✔ |
+| Douilles à billes | **LM6UU** : 2 par cart × 7 bras = **14**, plus celles du chariot Y / du rail (≈ 8 dans le design pour un seul bras + le reste) | ✔ 14 pour les bras, total ≈ |
+| Roulements | McMaster 5972K91 ×3 ; roulement **6008 ZZ** de l'obturateur (`sptZZ6008`) | ≈ |
+| Barres des bras | **Inox Ø 6 mm**, 2 par bras = **14 barres** ≈ 314 mm (longueur mesurée dans le design), enchâssées dans le bras après découpe au profil avec `cutToolForRod` | ✔ qté, ≈ longueur |
+| Autres tiges Ø 6 mm | 2 × 173 mm (coupe), 2 × 157 mm (rail), mesurées dans le design. **En inox** | ≈ |
+| Tige Ø 8 mm | `gearRod8mm` | longueur **?** |
+| Profilé alu | McMaster 5537T911, ≈ 502 mm dans le design | ≈ (section ?) |
+| Lame | Lame de cutter McMaster 38755A32 | ✔ (design) |
+
+## 4. Visserie (non modélisée)
+
+<div class="note"><strong>Toute la visserie doit être en inox</strong> (A2, ou
+mieux A4) : vis, écrous, rondelles, tiges et barres. La chimie RA-4 est très
+corrosive, y compris pour l'aluminium. À vérifier pour les inserts à chaud,
+généralement en laiton : il existe des modèles en inox.</div>
+
+Règle de conception : **vis M3 à tête cylindrique six pans creux** dans des
+trous de **Ø 3,2 mm**, vissées dans des **inserts M3 à chaud** placés dans des
+trous de **Ø 4,2 mm**. Les supports des grosses pièces sur la structure sont
+probablement en **M5** (trous de Ø 5,2 mm, à confirmer).
+
+J'ai compté les trous dans les STL des sous-dossiers, avec les quantités
+ci-dessus. Le comptage automatique en rate une partie, donc ce sont des
+**minimums** :
+
+| Article | Trous comptés | Longueurs relevées | À acheter (avec marge) |
+|---|---:|---|---|
+| Vis M3 six pans creux (ISO 4762) **inox** | ≥ 79 trous Ø 3,2–3,4 | Épaisseurs surtout 3–5 mm, quelques-unes 9–22 mm | Assortiment M3 de 6 à 30 mm, **≈ 150 vis** |
+| Inserts M3 à chaud (trou Ø 4,0–4,2) | ≥ 48 | Profondeurs de 5 à 21 mm | **≈ 100 inserts** (type M3 × 5 × Ø 4) |
+| Vis M5 **inox** + écrous / écrous en T | ≥ 21 trous Ø 5,2 | 5–15 mm | ≈ 30, longueurs **?** |
+| Vis M3 directement dans le plastique (trous Ø 3,0) | ≥ 15 | 4–10 mm | Fixations des moteurs NEMA17 (M3 × 8–10) comprises |
+
+Le design Fusion contient aussi quelques vis McMaster déjà modélisées
+(91290A194 ×6, 91290A119 ×4, 91290A171, 91310A124), des rondelles
+(93475A210 ×4, 98689A116) et des écrous Nylstop 97260A102 ×2.
+
+## 5. Électronique
+
+| Élément | Qté | Statut |
+|---|---:|---|
+| Carte **MKS GEN_L V2.1** (Mega 2560 intégré) | 1 | ✔ |
+| Drivers **TMC2226** en mode UART (1 jumper UART par driver, jumper « Drive IC Power 5V ») | 5 | ✔ |
+| **Arduino UNO** (exit board) + driver pas à pas | 1 | ✔ UNO, driver **?** |
+| **Raspberry Pi** | 1 | modèle **?** |
+| Écran **LCD 20×4 + encodeur**. Brochage identique au RepRapDiscount Smart Controller (EXP1/EXP2) | 1 | ≈ |
+| Capteurs optiques **H2010** (ROT, papier) | 2 | ✔ |
+| Micro-switchs : McMaster 7779K22 (chariot), 7779K42 (obturateur), 7658K11 (cisaille) | 3 | ≈ (design) |
+| Bouton start | 1 | ✔ |
+| Bande **NeoPixel** de 6 LED (pré-éclairage RGB) | 1 | ✔ |
+| Matrice LED **MAX7219** (bibliothèque LedControl) | 1 | ≈ |
+| Isolateur USB optique entre le Pi et la MKS | 1 | référence **?** |
+| Petit circuit à transistor pour déclencher les flashs | 1 | schéma **?** |
+| Alimentation **24 V DC** (MKS, moteurs, frein, exit board) | 1 | ✔ (puissance ?) |
+| Alimentation **12 V + 5 V DC** | 1 | ✔ (référence ?) |
+| Convertisseur 110 V → 110 / 220 V | 1 | ✔ (référence ?) |
+| Paiement : lecteur cashless **MDB** ; monnayeur à impulsions (optionnel) | 1 | modèle **?** |
+| Caméra de nuit du développement (Pi, picamera2) | 1 | modèle **?** |
+
+## 6. Prise de vue et éclairage
+
+| Élément | Qté | Statut |
+|---|---:|---|
+| **Flashs du haut** : 2 × **800 Ws** chez le concepteur ; **2 × 400 Ws suffisent**. Matériel **Godox** | 2 | ✔ (modèle exact ?) |
+| **Flash du bas** : **Godox MS200** (200 Ws), **optionnel**, mais il donne de plus jolies photos | 1 | ✔ |
+| Objectif (`sptObjectif1`) et miroir (`sptMirror`) | 1 + 1 | références **?** |
+| Lampe G4 pour la 2e exposition RA-4 (`sptG4Bulb`, pin 8) | 1 | puissance et couleur **?** |
+
+## 7. Chimie et consommables
+
+| Élément | Détail | Statut |
+|---|---|---|
+| Bacs | 14 × **2,25 L** (≈ 31,5 L de chimie) | ✔ |
+| Chauffage | 3 résistances d'aquarium, 35 °C | ✔ (modèle ?) |
+| Révélateur N&B | Type **Ilford PQ** ou **Multigrade** | ✔ |
+| Couleur | Révélateur RA-4 + blix (procédé par inversion, voir [Chimie](../chimie/)) | produits **?** |
+| N&B | Recette **Slavich** | détails **?** |
+| Papier | Rouleau, coupé en bandes de **20 × 4,x cm** | référence et largeur exacte **?** |
+
+<div class="note">Inspiration et réalisations : Instagram
+<a href="https://www.instagram.com/no_filter_booth/">@no_filter_booth</a>,
+<a href="https://www.instagram.com/_minute.papillons_/">@_minute.papillons_</a>,
+site <a href="https://minutepapillons.org">minutepapillons.org</a>.</div>
