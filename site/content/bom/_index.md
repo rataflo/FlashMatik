@@ -61,6 +61,9 @@ sont obsolètes, tout comme `tests/` (essais) et `tools/` (outillage).
 | EXIT (UNO) | NEMA17 + driver piloté par STEP 8 / DIR 9 / EN 7 / M0-M1 | 1 | **?** références |
 | Bras | Servo **MG996R** | 1 | ✔ |
 
+**Protéger les moteurs** : passer une couche de **vernis en bombe** sur
+les moteurs pas à pas, sinon ils rouillent vite avec la chimie RA-4.
+
 Les TMC2226 sont limités à **1,77 A RMS** : les moteurs de 2,1 A tournent
 donc un peu sous leur courant nominal. Le frein de l'axe Y est commandé par
 la pin 7. Sur la MKS GEN_L, c'est a priori la sortie MOSFET **HE1** en 24 V

@@ -41,7 +41,8 @@ le tirage.
   bras du carrousel.
 - **Toute la visserie est en inox** : la chimie RA-4 est très corrosive,
   même pour l'aluminium. Le profilé alu de l'axe X/Y (500 mm) est recouvert
-  d'un vernis.
+  d'un vernis, et il vaut mieux passer aussi une couche de **vernis en bombe
+  sur les moteurs pas à pas** : sinon ils rouillent vite avec le RA-4.
 - Affectation des bains : voir [Chimie](../chimie/).
 - Séjours cuve : 25 s (position paire) / 20 s (impaire), goutte à goutte 5 s —
   valeurs dans l'EEPROM.
