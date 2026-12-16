@@ -3,7 +3,7 @@
 <h1>{{ with .Params.ref }}<span class="hno">{{ . }}</span>{{ end }}{{ .Title }}</h1>
 {{ .Content }}
 {{ if .RegularPages }}
-<h2>Pages de cette section</h2>
+<h2>{{ i18n "sectionPages" }}</h2>
 <ul>
 {{ range sort .RegularPages "Title" }}
   <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>

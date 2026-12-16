@@ -1,30 +1,29 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="{{ .Site.Language.Lang }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ .Title }} — FlashMatik</title>
-<meta name="description" content="Dossier de fabrication du FlashMatik — cabine photo argentique automatique : mécanique, électronique, logiciel, chimie papier, modèles 3D.">
+<meta name="description" content="{{ .Site.Params.description }}">
 <link rel="stylesheet" href="{{ "style.css" | relURL }}">
-<link rel="alternate" type="application/rss+xml" title="FlashMatik" href="{{ "index.xml" | relURL }}">
-</head>
+<link rel="alternate" type="application/rss+xml" title="FlashMatik" href="{{ "index.xml" | relLangURL }}">
+{{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .RelPermalink }}">
+{{ end }}</head>
 <body>
 <div class="sheet">
 
+<div class="disclaimer">{{ i18n "disclaimer" }} <a href="https://www.instagram.com/no_filter_booth/">@no_filter_booth</a></div>
+
 <header class="docbar">
-  <span>FLASHMATIK — DOSSIER DE FABRICATION</span>
-  <span>DOC-FAB-001 · RÉV A</span>
+  <span>{{ i18n "docbar" }}</span>
+  <span class="langs">{{ range .AllTranslations }}{{ if eq .Language.Lang $.Language.Lang }}<b>{{ .Language.Label }}</b>{{ else }}<a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}">{{ .Language.Label }}</a>{{ end }} {{ end }}· DOC-FAB-001 · {{ i18n "tbRev" }} A</span>
 </header>
 
 <nav>
-  <a href="{{ "/" | relURL }}" {{ if or (eq .Kind "home") (eq .Section "") }}class="active"{{ end }}>Accueil</a>
-  <a href="{{ "mecanique/" | relURL }}" {{ if eq .Section "mecanique" }}class="active"{{ end }}>Mécanique</a>
-  <a href="{{ "electronique/" | relURL }}" {{ if eq .Section "electronique" }}class="active"{{ end }}>Électronique</a>
-  <a href="{{ "logiciel/" | relURL }}" {{ if eq .Section "logiciel" }}class="active"{{ end }}>Logiciel</a>
-  <a href="{{ "chimie/" | relURL }}" {{ if eq .Section "chimie" }}class="active"{{ end }}>Chimie</a>
-  <a href="{{ "modeles/" | relURL }}" {{ if eq .Section "modeles" }}class="active"{{ end }}>Modèles 3D</a>
-  <a href="{{ "bom/" | relURL }}" {{ if eq .Section "bom" }}class="active"{{ end }}>BOM</a>
-  <a href="{{ "documents/" | relURL }}" {{ if eq .Section "documents" }}class="active"{{ end }}>Documents</a>
+  <a href="{{ "/" | relLangURL }}" {{ if or (eq .Kind "home") (eq .Section "") }}class="active"{{ end }}>{{ i18n "home" }}</a>
+  {{ range slice "mecanique" "electronique" "logiciel" "chimie" "modeles" "bom" "documents" }}
+  <a href="{{ printf "%s/" . | relLangURL }}" {{ if eq $.Section . }}class="active"{{ end }}>{{ i18n . }}</a>
+  {{ end }}
 </nav>
 
 <main>
@@ -32,12 +31,12 @@
 </main>
 
 <footer class="titleblock">
-  <div class="tb"><span>PROJET</span>FlashMatik</div>
-  <div class="tb"><span>DOCUMENT</span>Dossier de fabrication</div>
-  <div class="tb"><span>FEUILLE</span>{{ .Title }}</div>
-  <div class="tb"><span>ÉCHELLE</span>N.T.S.</div>
+  <div class="tb"><span>{{ i18n "tbProject" }}</span>FlashMatik</div>
+  <div class="tb"><span>{{ i18n "tbDocument" }}</span>{{ i18n "tbDocumentValue" }}</div>
+  <div class="tb"><span>{{ i18n "tbSheet" }}</span>{{ .Title }}</div>
+  <div class="tb"><span>{{ i18n "tbScale" }}</span>N.T.S.</div>
   <div class="tb"><span>DATE</span>2026-12</div>
-  <div class="tb"><span>RÉV</span>A</div>
+  <div class="tb"><span>{{ i18n "tbRev" }}</span>A</div>
   <div class="tb"><span>SOURCE</span>github.com/rataflo/FlashMatik</div>
 </footer>
 

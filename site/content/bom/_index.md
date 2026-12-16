@@ -35,7 +35,8 @@ Pièces qui ne tiennent pas sur un plateau de 256 mm :
 ### Pièces à imprimer (sous-dossiers de `3D/stl/`)
 
 Quantité 1 sauf mention contraire. Les fichiers à la racine de `3D/stl/`
-sont obsolètes, tout comme `tests/` (essais) et `tools/` (outillage).
+sont obsolètes, et `tests/` ne contient que des essais. `tools/` contient
+l'outillage de montage.
 
 | Sous-ensemble | Pièces |
 |---|---|
@@ -99,9 +100,9 @@ trous de **Ø 3,2 mm**, vissées dans des **inserts M3 à chaud** placés dans d
 trous de **Ø 4,2 mm**. Les supports des grosses pièces sur la structure sont
 probablement en **M5** (trous de Ø 5,2 mm, à confirmer).
 
-J'ai compté les trous dans les STL des sous-dossiers, avec les quantités
-ci-dessus. Le comptage automatique en rate une partie, donc ce sont des
-**minimums** :
+Les trous ont été comptés automatiquement dans les STL des sous-dossiers,
+avec les quantités ci-dessus. Le comptage en rate une partie : ce sont des
+**minimums**.
 
 | Article | Trous comptés | Longueurs relevées | À acheter (avec marge) |
 |---|---:|---|---|

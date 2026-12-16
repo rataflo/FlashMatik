@@ -41,6 +41,12 @@ Notes :
 - Les STEP de `static/models/` partent dans `gh-pages` (≈ 50 Mo) ;
   `gh-pages` est une branche « pub » indépendante de `main` : on n'y met que
   le contenu de `public/`.
+- **Bilingue FR / EN** : le français est à la racine, l'anglais sous `/en/`.
+  Chaque page `xxx.md` a sa traduction `xxx.en.md` à côté ; les textes du
+  gabarit (menu, cartouche, avertissement) sont dans `i18n/fr.toml` et
+  `i18n/en.toml`. **Toute modification d'une page doit être reportée dans
+  l'autre langue.** Les liens vers `static/` depuis une page EN prennent un
+  `../` de plus (ex. `../../models/…`).
 - Le contenu vit dans `content/` (une section par sous-dossier, `_index.md`
   pour les sections), les assets dans `static/`.
 

@@ -2,7 +2,7 @@
 {{ if eq .Kind "home" }}<h1>{{ .Title }}</h1>{{ end }}
 {{ .Content }}
 {{ if and (ne .Kind "home") .Pages }}
-<h2>Pages de cette section</h2>
+<h2>{{ i18n "sectionPages" }}</h2>
 <ul>
 {{ range .Pages.ByWeight }}
   <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>

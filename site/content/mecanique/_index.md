@@ -44,9 +44,10 @@ le tirage.
   d'un vernis, et il vaut mieux passer aussi une couche de **vernis en bombe
   sur les moteurs pas à pas** : sinon ils rouillent vite avec le RA-4.
 - Affectation des bains : voir [Chimie](../chimie/).
-- Séjours cuve : 25 s (position paire) / 20 s (impaire), goutte à goutte 5 s —
+- Durée de bain : 25 s (bacs 1/3/…/13) / 20 s (bacs 2/4/…/14), égouttage 5 s —
   valeurs dans l'EEPROM.
-- Roulements **LM6UU ×8** et roulements à billes McMaster **5972K91 ×3**.
+- Roulements : **LM6UU** (2 par cart, 14 pour les bras) et roulements à billes
+  McMaster **5972K91 ×3** — détail dans la [BOM](../bom/).
 
 ## Pièces imprimées (arborescence actuelle `3D/stl/`)
 

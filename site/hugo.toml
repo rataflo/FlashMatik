@@ -1,11 +1,24 @@
 baseURL = "/"
-locale = "fr"
-title = "FlashMatik — Documentation technique"
 timeZone = "Europe/Paris"
 disableKinds = ["taxonomy", "term"]
+defaultContentLanguage = "fr"
+defaultContentLanguageInSubdir = false
 
-[params]
-  description = "Cabine photo automatique self-service : mécanique, électronique, logiciel, chimie"
+[languages]
+  [languages.fr]
+    weight = 1
+    locale = "fr"
+    label = "FR"
+    title = "FlashMatik — Documentation technique"
+    [languages.fr.params]
+      description = "Dossier de fabrication du FlashMatik — cabine photo argentique automatique : mécanique, électronique, logiciel, chimie papier, modèles 3D."
+  [languages.en]
+    weight = 2
+    locale = "en"
+    label = "EN"
+    title = "FlashMatik — Technical documentation"
+    [languages.en.params]
+      description = "FlashMatik build file — automatic analog photo booth: mechanics, electronics, software, paper chemistry, 3D models."
 
 [markup]
   [markup.goldmark.renderer]
