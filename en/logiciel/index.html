@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software — FlashMatik</title>
+<meta name="description" content="FlashMatik build file — automatic analog photo booth: mechanics, electronics, software, paper chemistry, 3D models.">
+<link rel="stylesheet" href="/FlashMatik/style.css">
+<link rel="alternate" type="application/rss+xml" title="FlashMatik" href="/FlashMatik/en/index.xml">
+<link rel="alternate" hreflang="fr" href="/FlashMatik/logiciel/">
+<link rel="alternate" hreflang="en" href="/FlashMatik/en/logiciel/">
+</head>
+<body>
+<div class="sheet">
+
+<div class="disclaimer">⚠️ Warning: crappy AI-generated documentation (self-hosted server with open-source AI). Questions: <a href="https://www.instagram.com/no_filter_booth/">@no_filter_booth</a></div>
+
+<header class="docbar">
+  <span>FLASHMATIK — BUILD FILE</span>
+  <span class="langs"><a href="/FlashMatik/logiciel/" hreflang="fr">FR</a> <b>EN</b> · DOC-FAB-001 · REV A</span>
+</header>
+
+<nav>
+  <a href="/en/" >Home</a>
+  
+  <a href="/FlashMatik/en/mecanique/" >Mechanics</a>
+  
+  <a href="/FlashMatik/en/electronique/" >Electronics</a>
+  
+  <a href="/FlashMatik/en/logiciel/" class="active">Software</a>
+  
+  <a href="/FlashMatik/en/chimie/" >Chemistry</a>
+  
+  <a href="/FlashMatik/en/modeles/" >3D models</a>
+  
+  <a href="/FlashMatik/en/bom/" >BOM</a>
+  
+  <a href="/FlashMatik/en/documents/" >Documents</a>
+  
+</nav>
+
+<main>
+
+<article class="page">
+<h1><span class="hno">03</span>Software</h1>
+<p>Three firmwares + supervision, all in <code>src/</code>:</p>
+<h2 id="1-main-firmware--srcselfimatikv2-mega-2560-c-platformio">1. Main firmware — <code>src/SelfimatikV2/</code> (Mega 2560, C++, PlatformIO)</h2>
+<table>
+	<thead>
+			<tr>
+					<th>File</th>
+					<th style="text-align: right">Lines</th>
+					<th>Role</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>main.cpp</code></td>
+					<td style="text-align: right">620</td>
+					<td>Start-up sequence (LCD → TMC drivers → axis homing), main loop, serial dialogue with the Pi</td>
+			</tr>
+			<tr>
+					<td><code>dev.cpp</code></td>
+					<td style="text-align: right">510</td>
+					<td>ROT/Y axes (+ brake), assignment of the 14 tanks, second exposure, delivery signal: TMC init, homing, moves</td>
+			</tr>
+			<tr>
+					<td><code>lcd.cpp</code></td>
+					<td style="text-align: right">435</td>
+					<td>20×4 LCD + rotary encoder, calibration menus</td>
+			</tr>
+			<tr>
+					<td><code>shutter.cpp</code></td>
+					<td style="text-align: right">260</td>
+					<td>Shutter</td>
+			</tr>
+			<tr>
+					<td><code>parameters.cpp</code></td>
+					<td style="text-align: right">236</td>
+					<td>EEPROM: <code>storage</code> struct (≈ 50 parameters), <code>checkCode</code> migrations v6→v10, <code>dumpParameters()</code> at boot</td>
+			</tr>
+			<tr>
+					<td><code>paper.cpp</code></td>
+					<td style="text-align: right">177</td>
+					<td>Feeds paper from the roll (4 shots), moves it to the cutting position</td>
+			</tr>
+			<tr>
+					<td><code>scissor.cpp</code></td>
+					<td style="text-align: right">85</td>
+					<td>Scissor: full steps, 1900 mA RMS (capped at 1.77 A), 220-step travel</td>
+			</tr>
+			<tr>
+					<td><code>constants.h</code></td>
+					<td style="text-align: right">286</td>
+					<td><strong>All</strong> pins, speeds, travels, <code>storage</code> struct, state enums</td>
+			</tr>
+			<tr>
+					<td><code>tests.cpp</code></td>
+					<td style="text-align: right">33</td>
+					<td>Internal test mode</td>
+			</tr>
+	</tbody>
+</table>
+<p>Two state machines drive the machine (defined in <code>constants.h</code>):</p>
+<ul>
+<li><code>PhotoState</code>: 4 shots with a paper feed between each → strip cut → hand-over to development.</li>
+<li><code>DevState</code>: rotate → lower → agitate → lift → drip → delivery at tank 14.</li>
+</ul>
+<h2 id="2-supervision--srcraspi-raspberry-pi-python">2. Supervision — <code>src/raspi/</code> (Raspberry Pi, Python)</h2>
+<table>
+	<thead>
+			<tr>
+					<th>File</th>
+					<th>Role</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>main.py</code></td>
+					<td>Orchestration: opens <code>/dev/flashmatik</code> at 115200, <code>QUERY</code> → <code>START</code>/<code>NO_START</code> dialogue, payment (MDB or coins on GPIO 14)</td>
+			</tr>
+			<tr>
+					<td><code>camera.py</code></td>
+					<td>MJPEG stream (picamera2) of the <strong>night camera</strong> filming the development. It does not take the photo: the photo is analog.</td>
+			</tr>
+			<tr>
+					<td><code>cashlessMDB.py</code></td>
+					<td>MDB cashless bus</td>
+			</tr>
+			<tr>
+					<td><code>config.json</code></td>
+					<td>Price (€10), MDB payment on / coins off</td>
+			</tr>
+			<tr>
+					<td><code>boothlauncher.sh</code></td>
+					<td>Background launch (nohup)</td>
+			</tr>
+			<tr>
+					<td><code>resetCB.py</code>, <code>stresstest.py</code>, <code>testgpio.py</code>, <code>activatevenv.sh</code></td>
+					<td>Tools</td>
+			</tr>
+	</tbody>
+</table>
+<p>Deployment on the machine: the Pi code lives in <code>/home/minutepapillons/photomaiton/</code>;
+the firmware is flashed <strong>from the Pi</strong> with avrdude
+(<code>-c wiring -P /dev/flashmatik</code>, see <a href="https://github.com/rataflo/FlashMatik/blob/main/doc/logiciel/Maj_firmware_arduino.txt">Maj_firmware_arduino.txt</a>), then
+<code>boothlauncher.sh</code> is restarted.</p>
+<h2 id="3-paper-delivery--srcdeliveryunit-arduino-uno-c">3. Paper delivery — <code>src/DeliveryUnit/</code> (Arduino UNO, C++)</h2>
+<p>&ldquo;Exit board&rdquo; firmware: 1 stepper (STEP 8 / DIR 9 / ENABLE 7), started on
+input D4 (signal sent by Mega pin 2), LED D13. Powered from the main board
+(24 V + 5 V), electrically separate from the rest.</p>
+<h2 id="4-bench-firmwares--srcselfimatikv2tests">4. Bench firmwares — <code>src/SelfimatikV2/tests/</code></h2>
+<p>One PlatformIO project per test, sharing the firmware&rsquo;s <code>constants.h</code>
+(<code>-I../../src</code>) to reproduce the TMC init exactly:</p>
+<ul>
+<li><code>bench_runner/</code>: serial dispatch (<code>1</code> = SG2 Y axis, <code>2</code> = SG2 ROT axis, <code>s</code> = stop)</li>
+<li><code>scissor_diag/</code>, <code>scissor_bench/</code>: scissor diagnostics and sweep</li>
+<li><code>test_rotation.cpp</code>: ROT carousel measurement (T = 4940 steps/turn)</li>
+</ul>
+<p>Status: SG2 identification of the TMC2226 drivers (beads <code>FlashMatik-ahq</code>).</p>
+<h2 id="lcd-screen-menus-lcdcpp">LCD screen menus (<code>lcd.cpp</code>)</h2>
+<p><strong>20×4 LCD</strong> driven by a <strong>rotary encoder</strong>: turn to navigate or change a
+value, click to enter or confirm. The menu can only be used while the
+machine is <strong>idle</strong>: no photo in progress and development stopped or
+paused. Every changed value is <strong>saved to EEPROM immediately</strong>. At start-up
+the screen shows <code>FlashMatik V0.3 — Startup…</code>, then the initialisation steps.</p>
+<pre tabindex="0"><code>Main menu
+├── Manual Control   manual actions
+├── Setup            mechanical settings
+│   ├── Paper
+│   ├── Rotation
+│   ├── Y axis
+│   ├── Shutter
+│   ├── Scissor
+│   └── Servo
+├── Times            bath and pre-light durations
+└── Data             counters (read-only)
+</code></pre><h3 id="manual-control">Manual Control</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Entry</th>
+					<th>Action</th>
+					<th>Condition</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Move UP</td>
+					<td>Raises the Y carriage by the &ldquo;Dist pair&rdquo; distance</td>
+					<td>Machine idle</td>
+			</tr>
+			<tr>
+					<td>Move DOWN</td>
+					<td>Lowers the Y carriage by the &ldquo;Dist pair&rdquo; distance</td>
+					<td>Machine idle</td>
+			</tr>
+			<tr>
+					<td>Unpause DEV</td>
+					<td>Resumes a paused development, e.g. when the ROT opto was not found (the Pi can also send <code>UNPAUSE</code>)</td>
+					<td>Development paused</td>
+			</tr>
+			<tr>
+					<td>Activate exit</td>
+					<td>Sends a 100 ms pulse on pin 2: starts the delivery unit (UNO)</td>
+					<td>Always</td>
+			</tr>
+			<tr>
+					<td>Rotate</td>
+					<td>Makes the carousel do the 14 single-step rotations of a full turn, as during development</td>
+					<td>Machine idle, one arm aligned on tank 1</td>
+			</tr>
+			<tr>
+					<td>Spit strip</td>
+					<td>Produces a strip without taking photos: 3 &ldquo;One shot&rdquo; feeds, cutting position, cut, paper out, then rewind</td>
+					<td>Machine idle</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Calibrating the rotation with <code>Rotate</code></strong>: start with an arm aligned on the
+first tank. After the 14 rotations, the same arm must be back on the first
+tank. If not, adjust &ldquo;Step pair&rdquo; and &ldquo;Step impair&rdquo; in Setup → Rotation.</p>
+<h3 id="setup">Setup</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Submenu</th>
+					<th>Field</th>
+					<th>Role</th>
+					<th>Range</th>
+					<th>Default</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>Paper</strong></td>
+					<td>One shot</td>
+					<td>Steps between two shots</td>
+					<td>0–5000</td>
+					<td>1240</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Paper cut</td>
+					<td>Steps to the cutting position</td>
+					<td>0–6000</td>
+					<td>2520</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Paper out</td>
+					<td>Steps to push the strip out</td>
+					<td>0–6000</td>
+					<td>3700</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Delta first</td>
+					<td>Steps after the paper opto triggers, before the 1st shot</td>
+					<td>0–2000</td>
+					<td>960</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Speed / Accel feed</td>
+					<td>Feed speed and acceleration</td>
+					<td>100–5000</td>
+					<td>1000 / 800</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Speed / Accel out</td>
+					<td>Output speed and acceleration</td>
+					<td>100–5000</td>
+					<td>1000 / 1500</td>
+			</tr>
+			<tr>
+					<td><strong>Rotation</strong></td>
+					<td>Stp center</td>
+					<td>Offset to centre the arm after the opto</td>
+					<td>−5000–5000</td>
+					<td>25</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Stp exit</td>
+					<td>Rotation steps for the delivery position</td>
+					<td>0–5000</td>
+					<td>20</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Step pair / Step impair</td>
+					<td>Rotation steps between two positions</td>
+					<td>100–2000</td>
+					<td>353 / 400 (machine: 353 / 360)</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Speed / Accel rot</td>
+					<td>Rotation speed and acceleration</td>
+					<td>50–2000</td>
+					<td>300 / 300</td>
+			</tr>
+			<tr>
+					<td><strong>Y axis</strong></td>
+					<td>Speed / Accel Y</td>
+					<td>Lifting</td>
+					<td>100–10000</td>
+					<td>2800 / 800</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Speed / Accel down</td>
+					<td>Lowering into the tank</td>
+					<td>100–10000</td>
+					<td>3000 / 1500</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Agit speed / accel</td>
+					<td>Agitation</td>
+					<td>100–10000</td>
+					<td>3000 / 1000</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Agit steps</td>
+					<td>Agitation stroke</td>
+					<td>10–1000</td>
+					<td>175</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Dist Y</td>
+					<td>Full travel</td>
+					<td>0–10000</td>
+					<td>1555</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Dist pair / Dist impair</td>
+					<td>Lowering depth depending on the tank</td>
+					<td>0–10000</td>
+					<td>1537 / 1450</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Dist exit</td>
+					<td>Travel at delivery</td>
+					<td>0–1000</td>
+					<td>102</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Speed / Accel init</td>
+					<td>Homing at start-up</td>
+					<td>100–5000</td>
+					<td>1000 / 400</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Manual speed / accel</td>
+					<td>Manual Control moves</td>
+					<td>10–1000</td>
+					<td>500 / 100</td>
+			</tr>
+			<tr>
+					<td><strong>Shutter</strong></td>
+					<td>Speed / Accel</td>
+					<td>Shutter rotation</td>
+					<td>100–5000</td>
+					<td>800 / 400</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Step rev</td>
+					<td>Steps per shutter turn</td>
+					<td>100–1000</td>
+					<td>215</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Flash ms</td>
+					<td>Flash pulse length (pin 45)</td>
+					<td>1–200 ms</td>
+					<td>20 ms</td>
+			</tr>
+			<tr>
+					<td><strong>Scissor</strong></td>
+					<td>Speed / Accel</td>
+					<td>Scissor, in full steps</td>
+					<td>1000–20000</td>
+					<td>8000 / 9000</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Step open</td>
+					<td>Opening travel</td>
+					<td>50–2000</td>
+					<td>220</td>
+			</tr>
+			<tr>
+					<td><strong>Servo</strong></td>
+					<td>Pos idle</td>
+					<td>Rest position</td>
+					<td>0–180°</td>
+					<td>10</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Open begin / end</td>
+					<td>Arm opening</td>
+					<td>0–180°</td>
+					<td>10 / 125</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Close begin / end</td>
+					<td>Arm closing</td>
+					<td>0–180°</td>
+					<td>140 / 35</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td>Time ms</td>
+					<td>Time allowed for the servo</td>
+					<td>0–10000</td>
+					<td>1500</td>
+			</tr>
+	</tbody>
+</table>
+<p>Defaults come from <code>constants.h</code>. Once the machine is calibrated, the EEPROM
+values are what counts (see below).</p>
+<h3 id="times">Times</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Role</th>
+					<th>Range</th>
+					<th>Default</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Tank 1/3/5/../13</td>
+					<td>Bath time of odd tanks</td>
+					<td>1–480 s</td>
+					<td>25 s</td>
+			</tr>
+			<tr>
+					<td>Tank 2/4/../14</td>
+					<td>Bath time of even tanks</td>
+					<td>1–480 s</td>
+					<td>20 s</td>
+			</tr>
+			<tr>
+					<td>Drip time</td>
+					<td>Drip after each bath</td>
+					<td>5–480 s</td>
+					<td>5 s</td>
+			</tr>
+			<tr>
+					<td>Red / Green / Blue time</td>
+					<td>RGB pre-light durations (NeoPixel, pin 4)</td>
+					<td>0–1000 ms</td>
+					<td>100 / 25 / 12 ms</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="data">Data</h3>
+<p>Read-only: <strong>Total</strong> (strips produced since the beginning), <strong>Counter 1</strong> and
+<strong>Counter 2</strong>. All three counters go up by 1 for each strip. The &ldquo;Erase
+counter 1&rdquo; and &ldquo;Erase counter 2&rdquo; entries reset a counter to zero.</p>
+<div class="note">The code also defines a <strong>Shot</strong> menu:
+exposure time 1/4, 1/2, 1 s or Bulb, number of exposures, flashes on/off,
+per-shot settings (Shot 1–4) and a double-exposure mode. This menu is
+<strong>not attached to the Main menu</strong>, so it cannot be reached from
+the screen. This matches ticket <code>FlashMatik-y7s</code> about unused
+exposure parameters.</div>
+<h2 id="eeprom-parameters-machine-values">EEPROM parameters (machine values)</h2>
+<ul>
+<li><code>checkCode</code> = <strong>10</strong>; full dump at boot (<code>dumpParameters()</code>, waits for <code>TXC0</code>).</li>
+<li>Paper strip (20 × 4.x cm): <code>1797/3651/5361</code> steps (20/20.3 cm series), <code>scissorStepOpened=220</code>,
+<code>rotStepPair=353</code>, <code>rotStepImpair=360</code>, scissor 8000/9000 (cut ≈ 311 ms).</li>
+<li>Entry/calibration through the LCD menu; <code>constants.h</code> only holds the defaults.</li>
+</ul>
+
+
+</article>
+
+</main>
+
+<footer class="titleblock">
+  <div class="tb"><span>PROJECT</span>FlashMatik</div>
+  <div class="tb"><span>DOCUMENT</span>Build file</div>
+  <div class="tb"><span>SHEET</span>Software</div>
+  <div class="tb"><span>SCALE</span>N.T.S.</div>
+  <div class="tb"><span>DATE</span>2026-12</div>
+  <div class="tb"><span>REV</span>A</div>
+  <div class="tb"><span>SOURCE</span>github.com/rataflo/FlashMatik</div>
+</footer>
+
+</div>
+</body>
+</html>

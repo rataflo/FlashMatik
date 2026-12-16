@@ -7,24 +7,36 @@
 <meta name="description" content="Dossier de fabrication du FlashMatik — cabine photo argentique automatique : mécanique, électronique, logiciel, chimie papier, modèles 3D.">
 <link rel="stylesheet" href="/FlashMatik/style.css">
 <link rel="alternate" type="application/rss+xml" title="FlashMatik" href="/FlashMatik/index.xml">
+<link rel="alternate" hreflang="fr" href="/FlashMatik/mecanique/">
+<link rel="alternate" hreflang="en" href="/FlashMatik/en/mecanique/">
 </head>
 <body>
 <div class="sheet">
 
+<div class="disclaimer">⚠️ Attention : documentation IA CACA (serveur auto-hébergé avec IA open source). Questions : <a href="https://www.instagram.com/no_filter_booth/">@no_filter_booth</a></div>
+
 <header class="docbar">
   <span>FLASHMATIK — DOSSIER DE FABRICATION</span>
-  <span>DOC-FAB-001 · RÉV A</span>
+  <span class="langs"><b>FR</b> <a href="/FlashMatik/en/mecanique/" hreflang="en">EN</a> · DOC-FAB-001 · RÉV A</span>
 </header>
 
 <nav>
   <a href="/" >Accueil</a>
+  
   <a href="/FlashMatik/mecanique/" class="active">Mécanique</a>
+  
   <a href="/FlashMatik/electronique/" >Électronique</a>
+  
   <a href="/FlashMatik/logiciel/" >Logiciel</a>
+  
   <a href="/FlashMatik/chimie/" >Chimie</a>
+  
   <a href="/FlashMatik/modeles/" >Modèles 3D</a>
+  
   <a href="/FlashMatik/bom/" >BOM</a>
+  
   <a href="/FlashMatik/documents/" >Documents</a>
+  
 </nav>
 
 <main>
@@ -120,10 +132,11 @@ bras du carrousel.</li>
 même pour l&rsquo;aluminium. Le profilé alu de l&rsquo;axe X/Y (500 mm) est recouvert
 d&rsquo;un vernis, et il vaut mieux passer aussi une couche de <strong>vernis en bombe
 sur les moteurs pas à pas</strong> : sinon ils rouillent vite avec le RA-4.</li>
-<li>Affectation des bains : voir <a href="../chimie/">Chimie</a>.</li>
-<li>Séjours cuve : 25 s (position paire) / 20 s (impaire), goutte à goutte 5 s —
+<li>Affectation des bains : voir <a href="/FlashMatik/chimie/">Chimie</a>.</li>
+<li>Durée de bain : 25 s (bacs 1/3/…/13) / 20 s (bacs 2/4/…/14), égouttage 5 s —
 valeurs dans l&rsquo;EEPROM.</li>
-<li>Roulements <strong>LM6UU ×8</strong> et roulements à billes McMaster <strong>5972K91 ×3</strong>.</li>
+<li>Roulements : <strong>LM6UU</strong> (2 par cart, 14 pour les bras) et roulements à billes
+McMaster <strong>5972K91 ×3</strong> — détail dans la <a href="/FlashMatik/bom/">BOM</a>.</li>
 </ul>
 <h2 id="pièces-imprimées-arborescence-actuelle-3dstl">Pièces imprimées (arborescence actuelle <code>3D/stl/</code>)</h2>
 <p>Les fichiers racine de <code>3D/stl/</code> sont <strong>obsolètes</strong> ; la référence sont les
@@ -164,7 +177,7 @@ sous-dossiers :</p>
 </table>
 <h2 id="bill-of-materials">Bill of materials</h2>
 <ul>
-<li><a href="bom/">BOM extraite du design Fusion (91 composants uniques)</a> — pièces
+<li><a href="/FlashMatik/mecanique/bom/">BOM extraite du design Fusion (91 composants uniques)</a> — pièces
 McMaster déjà référencées dans le design.</li>
 <li>Pièces <strong>imprimées</strong> : voir la table des dossiers ci-dessus ; les poulies
 « PulleyGT2NoTeeth » (×5) sont imprimées, les poulies GT2 <strong>achetées</strong>

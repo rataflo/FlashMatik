@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D models and files — FlashMatik</title>
+<meta name="description" content="FlashMatik build file — automatic analog photo booth: mechanics, electronics, software, paper chemistry, 3D models.">
+<link rel="stylesheet" href="/FlashMatik/style.css">
+<link rel="alternate" type="application/rss+xml" title="FlashMatik" href="/FlashMatik/en/index.xml">
+<link rel="alternate" hreflang="fr" href="/FlashMatik/modeles/">
+<link rel="alternate" hreflang="en" href="/FlashMatik/en/modeles/">
+</head>
+<body>
+<div class="sheet">
+
+<div class="disclaimer">⚠️ Warning: crappy AI-generated documentation (self-hosted server with open-source AI). Questions: <a href="https://www.instagram.com/no_filter_booth/">@no_filter_booth</a></div>
+
+<header class="docbar">
+  <span>FLASHMATIK — BUILD FILE</span>
+  <span class="langs"><a href="/FlashMatik/modeles/" hreflang="fr">FR</a> <b>EN</b> · DOC-FAB-001 · REV A</span>
+</header>
+
+<nav>
+  <a href="/en/" >Home</a>
+  
+  <a href="/FlashMatik/en/mecanique/" >Mechanics</a>
+  
+  <a href="/FlashMatik/en/electronique/" >Electronics</a>
+  
+  <a href="/FlashMatik/en/logiciel/" >Software</a>
+  
+  <a href="/FlashMatik/en/chimie/" >Chemistry</a>
+  
+  <a href="/FlashMatik/en/modeles/" class="active">3D models</a>
+  
+  <a href="/FlashMatik/en/bom/" >BOM</a>
+  
+  <a href="/FlashMatik/en/documents/" >Documents</a>
+  
+</nav>
+
+<main>
+
+<article class="page">
+<h1><span class="hno">05</span>3D models and files</h1>
+<h2 id="source-of-truth">Source of truth</h2>
+<ul>
+<li><strong>Fusion 360</strong> (cloud): main design &ldquo;<strong>SelfimatikV2 v286</strong>&rdquo;
+(183 components, 564 bodies) + &ldquo;<strong>camera v195</strong>&rdquo; design (photo module).</li>
+<li>The git repository holds the <strong>exports</strong>: STEP, STL, DXF.</li>
+</ul>
+<h2 id="step-exports-in-this-documentation">STEP exports (in this documentation)</h2>
+<table>
+	<thead>
+			<tr>
+					<th>File</th>
+					<th>Content</th>
+					<th>Size</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="../../models/SelfimatikV2_v286.step">SelfimatikV2_v286.step</a></td>
+					<td>Full machine assembly</td>
+					<td>34 MB</td>
+			</tr>
+			<tr>
+					<td><a href="../../models/camera_v2.step">camera_v2.step</a></td>
+					<td>&ldquo;camera v195&rdquo; photo module: camera, shutter, paper feed, cutter (66 components)</td>
+					<td>3.5 MB</td>
+			</tr>
+			<tr>
+					<td><a href="../../models/camera.step">camera.step</a></td>
+					<td>⚠️ Earlier export (Oct.), replaced by camera_v2</td>
+					<td>10 MB</td>
+			</tr>
+			<tr>
+					<td><a href="../../models/exit.step">exit.step</a></td>
+					<td>Paper delivery (exit board)</td>
+					<td>3 MB</td>
+			</tr>
+			<tr>
+					<td><a href="../../models/sptH2010.step">sptH2010.step</a></td>
+					<td>H2010 optical sensor mount</td>
+					<td>42 KB</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="printed-parts--3dstl">Printed parts — <code>3D/stl/</code></h2>
+<p>⚠️ The files at the root of <code>3D/stl/</code> are <strong>obsolete</strong> (from before the
+reorganisation). The reference folders:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Folder</th>
+					<th>Content</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>spider/</code></td>
+					<td>Carousel: arm hub (sptArms_7), bearing holders, servo mount, <code>openCloseMechanism/</code> (gear, rod, cartWithGear)</td>
+			</tr>
+			<tr>
+					<td><code>camera/</code>, <code>camera/housing/</code></td>
+					<td>Housing, shutter (plate, ring, sptBearingShutter), lens mount, endstop, hatch</td>
+			</tr>
+			<tr>
+					<td><code>feedDown/</code></td>
+					<td>Cutting mechanism: frames (capot1/3_Frame, frame1/2), porteLame, sliderLame, bearing holders</td>
+			</tr>
+			<tr>
+					<td><code>deliveryUnit/</code></td>
+					<td>Paper delivery: structureExit, rails 1-3, shim, basStructure</td>
+			</tr>
+			<tr>
+					<td><code>common/</code></td>
+					<td>gearRod8mm, reinforced rollers, heater holder</td>
+			</tr>
+			<tr>
+					<td><code>tests/</code>, <code>tools/</code></td>
+					<td>Test parts / tooling (cutToolForRod…)</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="dxf--3ddxf-and-design">DXF — <code>3D/dxf/</code> and <code>design/</code></h2>
+<p>Laser/vinyl cuts: stickers, marquee, tank shelves, LED matrix cover, camera
+frame, paper box, ringFlash… (<code>design/</code> holds the final PDF/SVG files).</p>
+<h2 id="conventions">Conventions</h2>
+<ul>
+<li>One Fusion component ↔ one file name (without the <code>(Symétrie miroir)</code>,
+<code>(n)</code>, <code>vN</code> suffixes, which are instancing duplicates).</li>
+<li>McMaster parts are modelled in the design with their reference
+(see <a href="/FlashMatik/en/mecanique/bom/">BOM</a>); they are <strong>not</strong> printed.</li>
+</ul>
+
+
+</article>
+
+</main>
+
+<footer class="titleblock">
+  <div class="tb"><span>PROJECT</span>FlashMatik</div>
+  <div class="tb"><span>DOCUMENT</span>Build file</div>
+  <div class="tb"><span>SHEET</span>3D models and files</div>
+  <div class="tb"><span>SCALE</span>N.T.S.</div>
+  <div class="tb"><span>DATE</span>2026-12</div>
+  <div class="tb"><span>REV</span>A</div>
+  <div class="tb"><span>SOURCE</span>github.com/rataflo/FlashMatik</div>
+</footer>
+
+</div>
+</body>
+</html>

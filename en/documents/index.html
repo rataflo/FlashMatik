@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical documents — FlashMatik</title>
+<meta name="description" content="FlashMatik build file — automatic analog photo booth: mechanics, electronics, software, paper chemistry, 3D models.">
+<link rel="stylesheet" href="/FlashMatik/style.css">
+<link rel="alternate" type="application/rss+xml" title="FlashMatik" href="/FlashMatik/en/index.xml">
+<link rel="alternate" hreflang="fr" href="/FlashMatik/documents/">
+<link rel="alternate" hreflang="en" href="/FlashMatik/en/documents/">
+</head>
+<body>
+<div class="sheet">
+
+<div class="disclaimer">⚠️ Warning: crappy AI-generated documentation (self-hosted server with open-source AI). Questions: <a href="https://www.instagram.com/no_filter_booth/">@no_filter_booth</a></div>
+
+<header class="docbar">
+  <span>FLASHMATIK — BUILD FILE</span>
+  <span class="langs"><a href="/FlashMatik/documents/" hreflang="fr">FR</a> <b>EN</b> · DOC-FAB-001 · REV A</span>
+</header>
+
+<nav>
+  <a href="/en/" >Home</a>
+  
+  <a href="/FlashMatik/en/mecanique/" >Mechanics</a>
+  
+  <a href="/FlashMatik/en/electronique/" >Electronics</a>
+  
+  <a href="/FlashMatik/en/logiciel/" >Software</a>
+  
+  <a href="/FlashMatik/en/chimie/" >Chemistry</a>
+  
+  <a href="/FlashMatik/en/modeles/" >3D models</a>
+  
+  <a href="/FlashMatik/en/bom/" >BOM</a>
+  
+  <a href="/FlashMatik/en/documents/" class="active">Documents</a>
+  
+</nav>
+
+<main>
+
+<article class="page">
+<h1><span class="hno">07</span>Technical documents</h1>
+<p>The reference documents live in the repository&rsquo;s <code>doc/</code> folder, sorted by
+topic. The links open the files on GitHub.</p>
+<h2 id="system">System</h2>
+<ul>
+<li><a href="https://github.com/rataflo/FlashMatik/blob/main/doc/systeme.md">systeme.md</a>: reference description of the system (code, axes, hardware, calibration).</li>
+<li><a href="https://github.com/rataflo/FlashMatik/blob/main/doc/manuel/FlashMatik_Manuel.odt">FlashMatik_Manuel.odt</a>: V1.0 user manual (overview, commissioning), in French. ⚠️ Still describes 6 arms / 12 tanks; the current machine has 7 / 14.</li>
+</ul>
+<h2 id="electronics">Electronics</h2>
+<ul>
+<li><a href="https://github.com/rataflo/FlashMatik/blob/main/doc/electronique/Flashmatik_schematic.odg">Flashmatik_schematic.odg</a>: overall schematic.</li>
+<li><a href="https://github.com/rataflo/FlashMatik/blob/main/doc/electronique/WiringDetails.ods">WiringDetails.ods</a>: cable list 0-20.</li>
+<li><strong>MKS GEN_L V2.1</strong>: <a href="https://github.com/rataflo/FlashMatik/blob/main/doc/electronique/mks-gen-l/MKS%20GEN_L%20V2.1_001%20SCH.pdf">schematic</a> · <a href="https://github.com/rataflo/FlashMatik/blob/main/doc/electronique/mks-gen-l/MKS%20GEN_L%20V2.1_001%20PIN.pdf">pinout</a> · <a href="https://github.com/rataflo/FlashMatik/blob/main/doc/electronique/mks-gen-l/MKS%20GEN_L%20V2.1_001%20BOTTOM.pdf">board bottom / template</a></li>
+<li><strong>TMC2226</strong>: <a href="https://github.com/rataflo/FlashMatik/blob/main/doc/electronique/tmc2226/TMC2226_datasheet_rev1.10.pdf">datasheet rev 1.10</a> (<a href="https://github.com/rataflo/FlashMatik/blob/main/doc/electronique/tmc2226/TMC2226_datasheet_rev1.10.txt">text</a>) · <a href="https://github.com/rataflo/FlashMatik/blob/main/doc/electronique/tmc2226/TMC2226_datasheet_rev1.09.pdf">rev 1.09</a> (<a href="https://github.com/rataflo/FlashMatik/blob/main/doc/electronique/tmc2226/TMC2226_datasheet_rev1.09.txt">text</a>) · <a href="https://github.com/rataflo/FlashMatik/blob/main/doc/electronique/tmc2226/tmc2226_datasheet_rev1.08.pdf">rev 1.08</a></li>
+</ul>
+<h2 id="mechanics">Mechanics</h2>
+<ul>
+<li><a href="https://github.com/rataflo/FlashMatik/blob/main/doc/mecanique/nema17.jpg">nema17.jpg</a>: NEMA17 motor.</li>
+<li><a href="https://github.com/rataflo/FlashMatik/blob/main/doc/mecanique/OpticalSensorMount.png">OpticalSensorMount.png</a>: optical sensor mount.</li>
+<li>Fusion 360 inventories: <a href="https://github.com/rataflo/FlashMatik/blob/main/doc/fabrication/inventaire/fusion_inventaire_resume.md">SelfimatikV2 v286</a> · <a href="https://github.com/rataflo/FlashMatik/blob/main/doc/fabrication/inventaire/fusion_camera_resume.md">camera v195</a>. See also the <a href="/FlashMatik/en/bom/">BOM</a>.</li>
+</ul>
+<h2 id="software">Software</h2>
+<ul>
+<li><a href="https://github.com/rataflo/FlashMatik/blob/main/doc/logiciel/Maj_firmware_arduino.txt">Maj_firmware_arduino.txt</a>: flashing the Mega from the Pi (avrdude <code>-c wiring -P /dev/flashmatik</code>).</li>
+<li><a href="https://github.com/rataflo/FlashMatik/blob/main/doc/logiciel/Raspi_udev_arduino.odt">Raspi_udev_arduino.odt</a>: udev rule creating the <code>/dev/flashmatik</code> symlink (in French).</li>
+</ul>
+<h2 id="chemistry">Chemistry</h2>
+<ul>
+<li><a href="https://github.com/rataflo/FlashMatik/blob/main/doc/chimie/Patrick%20Dignan%20-%20150%20DIY%20BLACK%20AND%20WHITE%20POPULAR%20PHOTOGRAPHIC%20FORMULAS.pdf">P. Dignan — 150 DIY Black and White Popular Photographic Formulas</a>: reference B&amp;W recipes.</li>
+</ul>
+
+
+</article>
+
+</main>
+
+<footer class="titleblock">
+  <div class="tb"><span>PROJECT</span>FlashMatik</div>
+  <div class="tb"><span>DOCUMENT</span>Build file</div>
+  <div class="tb"><span>SHEET</span>Technical documents</div>
+  <div class="tb"><span>SCALE</span>N.T.S.</div>
+  <div class="tb"><span>DATE</span>2026-12</div>
+  <div class="tb"><span>REV</span>A</div>
+  <div class="tb"><span>SOURCE</span>github.com/rataflo/FlashMatik</div>
+</footer>
+
+</div>
+</body>
+</html>

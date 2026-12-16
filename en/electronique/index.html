@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electronics — FlashMatik</title>
+<meta name="description" content="FlashMatik build file — automatic analog photo booth: mechanics, electronics, software, paper chemistry, 3D models.">
+<link rel="stylesheet" href="/FlashMatik/style.css">
+<link rel="alternate" type="application/rss+xml" title="FlashMatik" href="/FlashMatik/en/index.xml">
+<link rel="alternate" hreflang="fr" href="/FlashMatik/electronique/">
+<link rel="alternate" hreflang="en" href="/FlashMatik/en/electronique/">
+</head>
+<body>
+<div class="sheet">
+
+<div class="disclaimer">⚠️ Warning: crappy AI-generated documentation (self-hosted server with open-source AI). Questions: <a href="https://www.instagram.com/no_filter_booth/">@no_filter_booth</a></div>
+
+<header class="docbar">
+  <span>FLASHMATIK — BUILD FILE</span>
+  <span class="langs"><a href="/FlashMatik/electronique/" hreflang="fr">FR</a> <b>EN</b> · DOC-FAB-001 · REV A</span>
+</header>
+
+<nav>
+  <a href="/en/" >Home</a>
+  
+  <a href="/FlashMatik/en/mecanique/" >Mechanics</a>
+  
+  <a href="/FlashMatik/en/electronique/" class="active">Electronics</a>
+  
+  <a href="/FlashMatik/en/logiciel/" >Software</a>
+  
+  <a href="/FlashMatik/en/chimie/" >Chemistry</a>
+  
+  <a href="/FlashMatik/en/modeles/" >3D models</a>
+  
+  <a href="/FlashMatik/en/bom/" >BOM</a>
+  
+  <a href="/FlashMatik/en/documents/" >Documents</a>
+  
+</nav>
+
+<main>
+
+<article class="page">
+<h1><span class="hno">02</span>Electronics</h1>
+<h2 id="boards">Boards</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Board</th>
+					<th>Role</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>MKS GEN_L V2.1</strong> (built-in Arduino Mega 2560)</td>
+					<td>Main board: 5 TMC2226 drivers (X/Y/Z/E0/E1 sockets), CH340 USB. Powered by a <strong>24 V DC supply</strong>. PDF schematics in <code>doc/electronique/mks-gen-l/</code>.</td>
+			</tr>
+			<tr>
+					<td><strong>Arduino UNO</strong> &ldquo;exit board&rdquo;</td>
+					<td>Paper delivery after development (DeliveryUnit firmware). Stepper on STEP 8 / DIR 9 / ENABLE 7 (microstepping M0 6 / M1 5), start on input D4, LED D13. Powered with 24 V + 5 V from the main board, electrically separate from the rest.</td>
+			</tr>
+			<tr>
+					<td><strong>Raspberry Pi</strong></td>
+					<td>Payment (MDB cashless, or coins on GPIO 14), customer sequence, night camera filming the development (MJPEG stream, HDMI output at the back). Connected to the MKS over <strong>USB</strong> via <code>/dev/flashmatik</code> (udev symlink, 115200), with an <strong>optical isolator</strong> between the two boards.</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="tmc2226-stepper-drivers">TMC2226 stepper drivers</h2>
+<ul>
+<li>DIP-8, <strong>R_SENSE 110 mΩ</strong>, <strong>UART</strong> mode, TMC2208 register core.</li>
+<li>IRUN = 31 → <strong>1.77 A RMS / 2.5 A peak</strong> per driver.</li>
+<li>Same init for every driver at boot, without read-back: <code>rms_current</code>,
+<code>microsteps</code>, <code>pwm_autoscale</code>, <code>en_spreadCycle</code>, <code>tbl/hend/hstrt</code>.</li>
+<li>Scissor: <strong>full steps</strong> (<code>microsteps(0)</code>) and <strong>MRES=8</strong> forced.</li>
+<li>The UART read path is <strong>only used on the bench</strong> (SG2 diagnostics).</li>
+</ul>
+<h3 id="mega--driver-uart-wiring">Mega ↔ driver UART wiring</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Axis</th>
+					<th>TX→DI</th>
+					<th>RX←DO</th>
+					<th>STEP</th>
+					<th>DIR</th>
+					<th>ENABLE</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>ROT</td>
+					<td>A5</td>
+					<td>A10</td>
+					<td>A6</td>
+					<td>A7</td>
+					<td>A2</td>
+			</tr>
+			<tr>
+					<td>Y</td>
+					<td>40</td>
+					<td>A9</td>
+					<td>A0</td>
+					<td>A1</td>
+					<td>38 (+ brake 7)</td>
+			</tr>
+			<tr>
+					<td>PAPER</td>
+					<td>20</td>
+					<td>12</td>
+					<td>36</td>
+					<td>34</td>
+					<td>30</td>
+			</tr>
+			<tr>
+					<td>SCISSOR</td>
+					<td>42</td>
+					<td>A11</td>
+					<td>46</td>
+					<td>48</td>
+					<td>A8</td>
+			</tr>
+			<tr>
+					<td>SHUTTER</td>
+					<td>44</td>
+					<td>A12</td>
+					<td>26</td>
+					<td>28</td>
+					<td>24</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="sensors-and-outputs-mega">Sensors and outputs (Mega)</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Signal</th>
+					<th>Mega pin</th>
+					<th>Note</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Y endstop</td>
+					<td>3</td>
+					<td>+ electromagnetic brake pin 7</td>
+			</tr>
+			<tr>
+					<td>ROT opto (H2010)</td>
+					<td>6</td>
+					<td>Carousel re-homing</td>
+			</tr>
+			<tr>
+					<td>Shutter microswitch</td>
+					<td>14</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td>Scissor endstop</td>
+					<td>15</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td>Paper opto</td>
+					<td>18</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td>Start button</td>
+					<td>19</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td>Arm servo</td>
+					<td>11</td>
+					<td>Opens / closes the arms</td>
+			</tr>
+			<tr>
+					<td>Paper delivery start</td>
+					<td>2 (output)</td>
+					<td>Signal to the UNO&rsquo;s D4 input</td>
+			</tr>
+			<tr>
+					<td>Flash trigger</td>
+					<td>45</td>
+					<td>Through a small transistor circuit</td>
+			</tr>
+			<tr>
+					<td>Second exposure (tank 6, RA-4)</td>
+					<td>8</td>
+					<td>Light on during the bath</td>
+			</tr>
+			<tr>
+					<td>RGB pre-light</td>
+					<td>4</td>
+					<td>6-LED NeoPixel strip, R/G/B times 100/25/12 ms</td>
+			</tr>
+			<tr>
+					<td>LED matrix</td>
+					<td>CS 5, DIN 51, CLK 52</td>
+					<td>LedControl library</td>
+			</tr>
+			<tr>
+					<td>20×4 LCD</td>
+					<td>RS 16, EN 17, D4–D7 23/25/27/29</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td>Encoder</td>
+					<td>31, 33, button 35</td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="power">Power</h2>
+<ul>
+<li><strong>110 V → 110 V / 220 V</strong> converter at the input.</li>
+<li>110 V AC → <strong>24 V DC</strong>: MKS board (motors, drivers) and exit board.</li>
+<li>110 V AC → <strong>12 V + 5 V DC</strong>.</li>
+<li><em>(Exact references and power ratings: to be specified.)</em></li>
+</ul>
+<h2 id="photo-lighting">Photo lighting</h2>
+<ul>
+<li><strong>3 Godox flashes</strong>: 2 at the top (800 Ws on the designer&rsquo;s machine, 2 × 400 Ws is enough) + 1 at the bottom, a 200 Ws <strong>Godox MS200</strong> (optional, but it makes nicer photos). Triggered by pin 45.</li>
+<li>RGB pre-light (NeoPixel, pin 4) and LED matrix.</li>
+<li>Local display: <strong>20×4 LCD</strong> + rotary encoder (calibration menus).</li>
+</ul>
+<h2 id="reference-documents">Reference documents</h2>
+<ul>
+<li>MKS GEN_L V2.1: <a href="https://github.com/rataflo/FlashMatik/blob/main/doc/electronique/mks-gen-l/MKS%20GEN_L%20V2.1_001%20SCH.pdf">schematic</a>, <a href="https://github.com/rataflo/FlashMatik/blob/main/doc/electronique/mks-gen-l/MKS%20GEN_L%20V2.1_001%20PIN.pdf">pinout</a>, <a href="https://github.com/rataflo/FlashMatik/blob/main/doc/electronique/mks-gen-l/MKS%20GEN_L%20V2.1_001%20BOTTOM.pdf">drilling template</a>.</li>
+<li><a href="https://github.com/rataflo/FlashMatik/blob/main/doc/electronique/WiringDetails.ods">WiringDetails.ods</a>: cable list 0-20.</li>
+<li><a href="https://github.com/rataflo/FlashMatik/blob/main/doc/electronique/Flashmatik_schematic.odg">Flashmatik_schematic.odg</a>: overall schematic.</li>
+<li><a href="https://github.com/rataflo/FlashMatik/blob/main/doc/electronique/tmc2226/TMC2226_datasheet_rev1.10.pdf">TMC2226 datasheet rev 1.10</a>.</li>
+<li><a href="https://github.com/rataflo/FlashMatik/blob/main/doc/logiciel/Raspi_udev_arduino.odt">Raspi_udev_arduino.odt</a>: creating the <code>/dev/flashmatik</code> symlink.</li>
+<li>All documents: <a href="/FlashMatik/en/documents/">Technical documents</a>.</li>
+</ul>
+
+
+</article>
+
+</main>
+
+<footer class="titleblock">
+  <div class="tb"><span>PROJECT</span>FlashMatik</div>
+  <div class="tb"><span>DOCUMENT</span>Build file</div>
+  <div class="tb"><span>SHEET</span>Electronics</div>
+  <div class="tb"><span>SCALE</span>N.T.S.</div>
+  <div class="tb"><span>DATE</span>2026-12</div>
+  <div class="tb"><span>REV</span>A</div>
+  <div class="tb"><span>SOURCE</span>github.com/rataflo/FlashMatik</div>
+</footer>
+
+</div>
+</body>
+</html>

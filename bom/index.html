@@ -7,24 +7,36 @@
 <meta name="description" content="Dossier de fabrication du FlashMatik — cabine photo argentique automatique : mécanique, électronique, logiciel, chimie papier, modèles 3D.">
 <link rel="stylesheet" href="/FlashMatik/style.css">
 <link rel="alternate" type="application/rss+xml" title="FlashMatik" href="/FlashMatik/index.xml">
+<link rel="alternate" hreflang="fr" href="/FlashMatik/bom/">
+<link rel="alternate" hreflang="en" href="/FlashMatik/en/bom/">
 </head>
 <body>
 <div class="sheet">
 
+<div class="disclaimer">⚠️ Attention : documentation IA CACA (serveur auto-hébergé avec IA open source). Questions : <a href="https://www.instagram.com/no_filter_booth/">@no_filter_booth</a></div>
+
 <header class="docbar">
   <span>FLASHMATIK — DOSSIER DE FABRICATION</span>
-  <span>DOC-FAB-001 · RÉV A</span>
+  <span class="langs"><b>FR</b> <a href="/FlashMatik/en/bom/" hreflang="en">EN</a> · DOC-FAB-001 · RÉV A</span>
 </header>
 
 <nav>
   <a href="/" >Accueil</a>
+  
   <a href="/FlashMatik/mecanique/" >Mécanique</a>
+  
   <a href="/FlashMatik/electronique/" >Électronique</a>
+  
   <a href="/FlashMatik/logiciel/" >Logiciel</a>
+  
   <a href="/FlashMatik/chimie/" >Chimie</a>
+  
   <a href="/FlashMatik/modeles/" >Modèles 3D</a>
+  
   <a href="/FlashMatik/bom/" class="active">BOM</a>
+  
   <a href="/FlashMatik/documents/" >Documents</a>
+  
 </nav>
 
 <main>
@@ -36,8 +48,8 @@ imprimées, moteurs, transmission, visserie, électronique, éclairage et
 consommables. Le statut <strong>✔</strong> signifie que l&rsquo;élément est confirmé par le
 concepteur ou par le code. <strong>≈</strong> signifie estimé ou probable, à vérifier
 avant de commander. <strong>?</strong> signifie inconnu.</p>
-<p>Annexes : <a href="../mecanique/bom/">BOM extraite de Fusion « SelfimatikV2 v286 »</a>
-et <a href="../mecanique/bom-camera/">BOM du module caméra</a>.</p>
+<p>Annexes : <a href="/FlashMatik/mecanique/bom/">BOM extraite de Fusion « SelfimatikV2 v286 »</a>
+et <a href="/FlashMatik/mecanique/bom-camera/">BOM du module caméra</a>.</p>
 <h2 id="1-impression-3d">1. Impression 3D</h2>
 <table>
 	<thead>
@@ -98,7 +110,8 @@ et <a href="../mecanique/bom-camera/">BOM du module caméra</a>.</p>
 </table>
 <h3 id="pièces-à-imprimer-sous-dossiers-de-3dstl">Pièces à imprimer (sous-dossiers de <code>3D/stl/</code>)</h3>
 <p>Quantité 1 sauf mention contraire. Les fichiers à la racine de <code>3D/stl/</code>
-sont obsolètes, tout comme <code>tests/</code> (essais) et <code>tools/</code> (outillage).</p>
+sont obsolètes, et <code>tests/</code> ne contient que des essais. <code>tools/</code> contient
+l&rsquo;outillage de montage.</p>
 <table>
 	<thead>
 			<tr>
@@ -288,9 +301,9 @@ généralement en laiton : il existe des modèles en inox.</div>
 trous de <strong>Ø 3,2 mm</strong>, vissées dans des <strong>inserts M3 à chaud</strong> placés dans des
 trous de <strong>Ø 4,2 mm</strong>. Les supports des grosses pièces sur la structure sont
 probablement en <strong>M5</strong> (trous de Ø 5,2 mm, à confirmer).</p>
-<p>J&rsquo;ai compté les trous dans les STL des sous-dossiers, avec les quantités
-ci-dessus. Le comptage automatique en rate une partie, donc ce sont des
-<strong>minimums</strong> :</p>
+<p>Les trous ont été comptés automatiquement dans les STL des sous-dossiers,
+avec les quantités ci-dessus. Le comptage en rate une partie : ce sont des
+<strong>minimums</strong>.</p>
 <table>
 	<thead>
 			<tr>
@@ -486,7 +499,7 @@ ci-dessus. Le comptage automatique en rate une partie, donc ce sont des
 			</tr>
 			<tr>
 					<td>Couleur</td>
-					<td>Révélateur RA-4 + blix (procédé par inversion, voir <a href="../chimie/">Chimie</a>)</td>
+					<td>Révélateur RA-4 + blix (procédé par inversion, voir <a href="/FlashMatik/chimie/">Chimie</a>)</td>
 					<td>produits <strong>?</strong></td>
 			</tr>
 			<tr>

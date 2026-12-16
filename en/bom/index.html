@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOM — project bill of materials — FlashMatik</title>
+<meta name="description" content="FlashMatik build file — automatic analog photo booth: mechanics, electronics, software, paper chemistry, 3D models.">
+<link rel="stylesheet" href="/FlashMatik/style.css">
+<link rel="alternate" type="application/rss+xml" title="FlashMatik" href="/FlashMatik/en/index.xml">
+<link rel="alternate" hreflang="fr" href="/FlashMatik/bom/">
+<link rel="alternate" hreflang="en" href="/FlashMatik/en/bom/">
+</head>
+<body>
+<div class="sheet">
+
+<div class="disclaimer">⚠️ Warning: crappy AI-generated documentation (self-hosted server with open-source AI). Questions: <a href="https://www.instagram.com/no_filter_booth/">@no_filter_booth</a></div>
+
+<header class="docbar">
+  <span>FLASHMATIK — BUILD FILE</span>
+  <span class="langs"><a href="/FlashMatik/bom/" hreflang="fr">FR</a> <b>EN</b> · DOC-FAB-001 · REV A</span>
+</header>
+
+<nav>
+  <a href="/en/" >Home</a>
+  
+  <a href="/FlashMatik/en/mecanique/" >Mechanics</a>
+  
+  <a href="/FlashMatik/en/electronique/" >Electronics</a>
+  
+  <a href="/FlashMatik/en/logiciel/" >Software</a>
+  
+  <a href="/FlashMatik/en/chimie/" >Chemistry</a>
+  
+  <a href="/FlashMatik/en/modeles/" >3D models</a>
+  
+  <a href="/FlashMatik/en/bom/" class="active">BOM</a>
+  
+  <a href="/FlashMatik/en/documents/" >Documents</a>
+  
+</nav>
+
+<main>
+
+<article class="page">
+<h1><span class="hno">06</span>BOM — project bill of materials</h1>
+<p>Bill of materials for everything needed to build a FlashMatik: printed
+parts, motors, transmission, hardware, electronics, lighting and
+consumables. <strong>✔</strong> means confirmed by the designer or by the code. <strong>≈</strong>
+means estimated or likely, to check before ordering. <strong>?</strong> means unknown.</p>
+<p>Appendices: <a href="/FlashMatik/en/mecanique/bom/">BOM extracted from Fusion &ldquo;SelfimatikV2 v286&rdquo;</a>
+and <a href="/FlashMatik/en/mecanique/bom-camera/">camera module BOM</a>.</p>
+<h2 id="1-3d-printing">1. 3D printing</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Setting</th>
+					<th>Value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Printer</td>
+					<td><strong>Creality K2 Plus</strong> (350 × 350 × 350 mm build volume), needed for the large parts</td>
+			</tr>
+			<tr>
+					<td>Material</td>
+					<td><strong>Black PETG</strong> for every part: light-tight, chemical-resistant, recyclable</td>
+			</tr>
+			<tr>
+					<td>Profile</td>
+					<td>Creality Print <strong>&ldquo;Strength&rdquo;</strong> mode</td>
+			</tr>
+			<tr>
+					<td>Layer / nozzle</td>
+					<td><strong>0.2 mm</strong>, <strong>0.4 mm</strong> nozzle</td>
+			</tr>
+	</tbody>
+</table>
+<p>Parts that do not fit on a 256 mm bed:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Part</th>
+					<th>Size (mm)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>camera/housing/lidFix3</code></td>
+					<td>325 × 60 × 15</td>
+			</tr>
+			<tr>
+					<td><code>spider/tankDisc</code></td>
+					<td>276 × 281 × 30</td>
+			</tr>
+			<tr>
+					<td><code>deliveryUnit/structureExit</code></td>
+					<td>277 × 193 × 175</td>
+			</tr>
+			<tr>
+					<td><code>deliveryUnit/exit_bottom_autophotoNYC</code></td>
+					<td>55 × 138 × 275</td>
+			</tr>
+			<tr>
+					<td><code>feedDown/frame2</code></td>
+					<td>66 × 255 × 135</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="parts-to-print-subfolders-of-3dstl">Parts to print (subfolders of <code>3D/stl/</code>)</h3>
+<p>Quantity 1 unless stated otherwise. The files at the root of <code>3D/stl/</code> are
+obsolete, and <code>tests/</code> only holds trials. <code>tools/</code> holds the assembly
+tooling.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Sub-assembly</th>
+					<th>Parts</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>Carousel</strong> <code>spider/</code></td>
+					<td><code>tankDisc</code>, <code>sptArms_7</code> (7-arm hub), <code>sptStructSpider</code>, <code>fix_bearing_sptArm</code>, <code>spacerForTankDisc</code>, <code>carriageSlider</code>, <code>sptNemaRot</code>, <code>sptStepperY</code>, <code>sptMSwitchSpider</code>, <code>sptH2010</code>, <code>stopper_new</code>, <code>riser</code>, <code>bulbcase</code>, <code>posPen_vertical</code></td>
+			</tr>
+			<tr>
+					<td><strong>Arm hub</strong> <code>spider/</code></td>
+					<td><strong>rotArm = <code>sptArms_7</code></strong>, a <strong>single</strong> part: the 14 stainless tubes (2 per arm) fit into it, and the rest of each arm mounts on it. ✔</td>
+			</tr>
+			<tr>
+					<td><strong>Arms ×7</strong> <code>spider/</code></td>
+					<td>Per arm: 2 stainless tubes fitted into <code>sptArms_7</code>, 1 cart sliding on these rods = <code>sptLM6U_Upper_tight_1mm</code> + <code>sptLM6U_Lower_tight_1mm</code> (2 LM6UU sandwiched), 1 <code>carrier</code> holding the strip (variant <code>carrier_gap</code> / <code>_Min1mm</code> / <code>_Min1mm_gap1mm</code>?). The Fusion design only models <strong>one</strong>: print everything <strong>×7</strong>. ✔</td>
+			</tr>
+			<tr>
+					<td><strong>Arm opening</strong> <code>spider/openCloseMechanism/</code></td>
+					<td><code>cartWithGear</code>, <code>gear</code>, <code>sptRod</code>, <code>sptServo</code>. The servo drives a gear that moves an opening lever (<code>armOpener</code>): it opens and closes each arm as it passes.</td>
+			</tr>
+			<tr>
+					<td><strong>Tooling</strong> <code>tools/</code></td>
+					<td><code>cutToolForRod</code>: jig to cut each stainless tube to the profile that fits into <code>sptArms_7</code>. It uses a <strong>standard trapezoid utility blade</strong>. ✔</td>
+			</tr>
+			<tr>
+					<td><strong>Camera</strong> <code>camera/</code></td>
+					<td><code>upFront</code>, <code>downFront</code>, <code>backUp</code>, <code>backDown</code>, <code>plaqueObturateur</code>, <code>bagueObturateur</code>, <code>obturator</code>, <code>sptBearingShutter</code>, <code>endstopShutter</code>, <code>sptZZ6008</code>, <code>sptMirror</code>, <code>sptObjectif1</code>, <code>paperBoxSpt</code>, <code>structPaperFeeder</code>, <code>trappePaperFeeder</code>, <code>knobPaper</code></td>
+			</tr>
+			<tr>
+					<td><strong>Camera housing</strong> <code>camera/housing/</code></td>
+					<td><code>lidFix1</code>, <code>lidFix2</code>, <code>lidFix3</code>, <code>contreCadre</code>, <code>paperDoor</code></td>
+			</tr>
+			<tr>
+					<td><strong>Cutting</strong> <code>feedDown/</code></td>
+					<td><code>frame1</code>, <code>frame2</code>, <code>capot1_Frame</code>, <code>capot3_Frame</code>, <code>backDown</code>, <code>downFront</code>, <code>porteLame</code>, <code>sliderLame</code>, <code>sptBearing1</code>, <code>sptBearing2</code></td>
+			</tr>
+			<tr>
+					<td><strong>Paper delivery</strong> <code>deliveryUnit/</code></td>
+					<td><code>structureExit</code>, <code>basStructureExit</code>, <code>caleStructure</code>, <code>exit_bottom_autophotoNYC</code>, <code>railExit1</code>, <code>railExit2</code>, <code>railExit3</code></td>
+			</tr>
+			<tr>
+					<td><strong>Common</strong> <code>common/</code></td>
+					<td><code>gearRod8mm</code>, <code>rollerSptSmallReinforced</code>, <code>rollerSptWideReinforced</code>, <code>sptHeater</code> (×3 ≈, one per heated tank)</td>
+			</tr>
+			<tr>
+					<td><strong>Tanks</strong></td>
+					<td>Not printed: bought from <strong>Autofoto Barcelona</strong> (see section 7) ✔</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="2-motors">2. Motors</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Axis</th>
+					<th>Motor</th>
+					<th style="text-align: right">Qty</th>
+					<th>Status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>SHUTTER, PAPER, SCISSOR (cutter)</td>
+					<td>&ldquo;Large&rdquo; StepperOnline NEMA17 <strong>17HS24-2104S</strong>: 65 Ncm, 2.1 A, 42 × 42 × 60 mm</td>
+					<td style="text-align: right">3</td>
+					<td>✔ model (the largest StepperOnline NEMA17), ≈ part number</td>
+			</tr>
+			<tr>
+					<td>Y (carriage)</td>
+					<td>Same motor <strong>with brake</strong>: StepperOnline <strong>17HS24-2104D-B025</strong> (0.65 Nm, 0.25 Nm power-off brake, 24 V 5 W)</td>
+					<td style="text-align: right">1</td>
+					<td>✔ brake, ≈ part number</td>
+			</tr>
+			<tr>
+					<td>ROT (carousel)</td>
+					<td>Standard NEMA17 salvaged from a Tevo Tarantula: <strong>17HD40005-22B</strong> (Busheng, 40 mm) according to the community</td>
+					<td style="text-align: right">1</td>
+					<td>≈ part number (read the motor label)</td>
+			</tr>
+			<tr>
+					<td>EXIT (UNO)</td>
+					<td>NEMA17 + driver controlled by STEP 8 / DIR 9 / EN 7 / M0-M1</td>
+					<td style="text-align: right">1</td>
+					<td><strong>?</strong> part numbers</td>
+			</tr>
+			<tr>
+					<td>Arms</td>
+					<td><strong>MG996R</strong> servo</td>
+					<td style="text-align: right">1</td>
+					<td>✔</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Protect the motors</strong>: give the stepper motors a coat of <strong>spray
+varnish</strong>, otherwise they rust quickly with RA-4 chemistry.</p>
+<p>The TMC2226 drivers are limited to <strong>1.77 A RMS</strong>, so the 2.1 A motors run
+slightly below their rated current. The Y-axis brake is driven by pin 7. On
+the MKS GEN_L this is most likely the <strong>HE1</strong> MOSFET output at 24 V
+(≈, to check).</p>
+<h2 id="3-transmission-and-guiding">3. Transmission and guiding</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Item</th>
+					<th>Detail</th>
+					<th>Status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Belts</td>
+					<td><strong>GT2 6 mm</strong></td>
+					<td>✔</td>
+			</tr>
+			<tr>
+					<td>Y-axis belt</td>
+					<td><strong>Open</strong> belt, held on the carriage by plastic zip ties</td>
+					<td>✔ (length?)</td>
+			</tr>
+			<tr>
+					<td>Other belts</td>
+					<td>Closed loops: PAPER (20T/60T), cutter (40T→20T), shutter</td>
+					<td>lengths <strong>?</strong></td>
+			</tr>
+			<tr>
+					<td>Bought GT2 pulleys</td>
+					<td>McMaster 3764N107 ×2, 3764N114 (40T), 3764N118 (60T)</td>
+					<td>≈ (from the design)</td>
+			</tr>
+			<tr>
+					<td>Smooth idlers</td>
+					<td><code>PulleyGT2NoTeeth</code> ×5, printed</td>
+					<td>✔</td>
+			</tr>
+			<tr>
+					<td>Linear bearings</td>
+					<td><strong>LM6UU</strong>: 2 per cart × 7 arms = <strong>14</strong>, plus those of the Y carriage / rail (≈ 8 in the design for a single arm + the rest)</td>
+					<td>✔ 14 for the arms, total ≈</td>
+			</tr>
+			<tr>
+					<td>Bearings</td>
+					<td>McMaster 5972K91 ×3; <strong>6008 ZZ</strong> shutter bearing (<code>sptZZ6008</code>)</td>
+					<td>≈</td>
+			</tr>
+			<tr>
+					<td>Arm rods</td>
+					<td><strong>Stainless Ø 6 mm</strong>, 2 per arm = <strong>14 rods</strong> ≈ 314 mm (length measured in the design), fitted into <code>sptArms_7</code> after cutting to profile with <code>cutToolForRod</code></td>
+					<td>✔ qty, ≈ length</td>
+			</tr>
+			<tr>
+					<td>Other Ø 6 mm rods</td>
+					<td>2 × 173 mm (cutter), 2 × 157 mm (rail), measured in the design. <strong>Stainless</strong></td>
+					<td>≈</td>
+			</tr>
+			<tr>
+					<td>Ø 8 mm rod</td>
+					<td><code>gearRod8mm</code></td>
+					<td>length <strong>?</strong></td>
+			</tr>
+			<tr>
+					<td>X/Y aluminium extrusion</td>
+					<td><strong>500 mm</strong>, <strong>varnished</strong> to protect it from the chemistry (McMaster 5537T911 in the design)</td>
+					<td>✔ length, profile?</td>
+			</tr>
+			<tr>
+					<td>Scissor blade</td>
+					<td>McMaster 38755A32 utility blade</td>
+					<td>✔ (design)</td>
+			</tr>
+			<tr>
+					<td><code>cutToolForRod</code> blade</td>
+					<td>Standard trapezoid utility blade</td>
+					<td>✔</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="4-hardware-not-modelled">4. Hardware (not modelled)</h2>
+<div class="note"><strong>All hardware must be stainless steel</strong> (A2,
+or better A4): screws, nuts, washers, rods and tubes. RA-4 chemistry is very
+corrosive, even to aluminium. Check the heat-set inserts, usually brass:
+stainless ones exist.</div>
+<p>Design rule: <strong>M3 socket head cap screws</strong> through <strong>Ø 3.2 mm</strong> holes,
+screwed into <strong>M3 heat-set inserts</strong> in <strong>Ø 4.2 mm</strong> holes. Large parts are
+probably fixed to the structure with <strong>M5</strong> (Ø 5.2 mm holes, to confirm).</p>
+<p>The holes were counted automatically in the STL files of the subfolders,
+with the quantities above. The count misses some: these are <strong>minimums</strong>.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Item</th>
+					<th style="text-align: right">Holes counted</th>
+					<th>Measured lengths</th>
+					<th>To buy (with margin)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>Stainless</strong> M3 socket head cap screws (ISO 4762)</td>
+					<td style="text-align: right">≥ 79 holes Ø 3.2–3.4</td>
+					<td>Mostly 3–5 mm thick, a few 9–22 mm</td>
+					<td>M3 assortment 6 to 30 mm, <strong>≈ 150 screws</strong></td>
+			</tr>
+			<tr>
+					<td>M3 heat-set inserts (Ø 4.0–4.2 hole)</td>
+					<td style="text-align: right">≥ 48</td>
+					<td>5 to 21 mm deep</td>
+					<td><strong>≈ 100 inserts</strong> (M3 × 5 × Ø 4 type)</td>
+			</tr>
+			<tr>
+					<td><strong>Stainless</strong> M5 screws + nuts / T-nuts</td>
+					<td style="text-align: right">≥ 21 holes Ø 5.2</td>
+					<td>5–15 mm</td>
+					<td>≈ 30, lengths <strong>?</strong></td>
+			</tr>
+			<tr>
+					<td>M3 screws straight into plastic (Ø 3.0 holes)</td>
+					<td style="text-align: right">≥ 15</td>
+					<td>4–10 mm</td>
+					<td>Includes the NEMA17 mounting screws (M3 × 8–10)</td>
+			</tr>
+	</tbody>
+</table>
+<p>The Fusion design also contains a few modelled McMaster screws (91290A194
+×6, 91290A119 ×4, 91290A171, 91310A124), washers (93475A210 ×4, 98689A116)
+and 97260A102 nylon-insert lock nuts ×2.</p>
+<h2 id="5-electronics">5. Electronics</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Item</th>
+					<th style="text-align: right">Qty</th>
+					<th>Status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>MKS GEN_L V2.1</strong> board (built-in Mega 2560)</td>
+					<td style="text-align: right">1</td>
+					<td>✔</td>
+			</tr>
+			<tr>
+					<td><strong>TMC2226</strong> drivers in UART mode (1 UART jumper per driver, &ldquo;Drive IC Power 5V&rdquo; jumper)</td>
+					<td style="text-align: right">5</td>
+					<td>✔</td>
+			</tr>
+			<tr>
+					<td><strong>Arduino UNO</strong> (exit board) + stepper driver</td>
+					<td style="text-align: right">1</td>
+					<td>✔ UNO, driver <strong>?</strong></td>
+			</tr>
+			<tr>
+					<td><strong>Raspberry Pi</strong></td>
+					<td style="text-align: right">1</td>
+					<td>model <strong>?</strong></td>
+			</tr>
+			<tr>
+					<td><strong>20×4 LCD + encoder</strong>. Same pinout as the RepRapDiscount Smart Controller (EXP1/EXP2)</td>
+					<td style="text-align: right">1</td>
+					<td>≈</td>
+			</tr>
+			<tr>
+					<td><strong>H2010</strong> optical sensors (ROT, paper)</td>
+					<td style="text-align: right">2</td>
+					<td>✔</td>
+			</tr>
+			<tr>
+					<td>Microswitches: McMaster 7779K22 (carriage), 7779K42 (shutter), 7658K11 (scissor)</td>
+					<td style="text-align: right">3</td>
+					<td>≈ (design)</td>
+			</tr>
+			<tr>
+					<td>Start button</td>
+					<td style="text-align: right">1</td>
+					<td>✔</td>
+			</tr>
+			<tr>
+					<td>6-LED <strong>NeoPixel</strong> strip (RGB pre-light)</td>
+					<td style="text-align: right">1</td>
+					<td>✔</td>
+			</tr>
+			<tr>
+					<td><strong>MAX7219</strong> LED matrix (LedControl library)</td>
+					<td style="text-align: right">1</td>
+					<td>≈</td>
+			</tr>
+			<tr>
+					<td>Optical USB isolator between the Pi and the MKS</td>
+					<td style="text-align: right">1</td>
+					<td>part number <strong>?</strong></td>
+			</tr>
+			<tr>
+					<td>Small transistor circuit to trigger the flashes</td>
+					<td style="text-align: right">1</td>
+					<td>schematic <strong>?</strong></td>
+			</tr>
+			<tr>
+					<td><strong>24 V DC</strong> power supply (MKS, motors, brake, exit board)</td>
+					<td style="text-align: right">1</td>
+					<td>✔ (power?)</td>
+			</tr>
+			<tr>
+					<td><strong>12 V + 5 V DC</strong> power supply</td>
+					<td style="text-align: right">1</td>
+					<td>✔ (part number?)</td>
+			</tr>
+			<tr>
+					<td>110 V → 110 / 220 V converter</td>
+					<td style="text-align: right">1</td>
+					<td>✔ (part number?)</td>
+			</tr>
+			<tr>
+					<td>Payment: <strong>MDB</strong> cashless reader; pulse coin acceptor (optional)</td>
+					<td style="text-align: right">1</td>
+					<td>model <strong>?</strong></td>
+			</tr>
+			<tr>
+					<td>Night camera for the development (Pi, picamera2)</td>
+					<td style="text-align: right">1</td>
+					<td>model <strong>?</strong></td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="6-camera-and-lighting">6. Camera and lighting</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Item</th>
+					<th style="text-align: right">Qty</th>
+					<th>Status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>Top flashes</strong>: 2 × <strong>800 Ws</strong> on the designer&rsquo;s machine; <strong>2 × 400 Ws is enough</strong>. <strong>Godox</strong> gear</td>
+					<td style="text-align: right">2</td>
+					<td>✔ (exact model?)</td>
+			</tr>
+			<tr>
+					<td><strong>Bottom flash</strong>: <strong>Godox MS200</strong> (200 Ws), <strong>optional</strong>, but it makes nicer photos</td>
+					<td style="text-align: right">1</td>
+					<td>✔</td>
+			</tr>
+			<tr>
+					<td>Lens (<code>sptObjectif1</code>) and mirror (<code>sptMirror</code>)</td>
+					<td style="text-align: right">1 + 1</td>
+					<td>part numbers <strong>?</strong></td>
+			</tr>
+			<tr>
+					<td>G4 bulb for the RA-4 second exposure (<code>sptG4Bulb</code>, pin 8)</td>
+					<td style="text-align: right">1</td>
+					<td>power and colour <strong>?</strong></td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="7-chemistry-and-consumables">7. Chemistry and consumables</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Item</th>
+					<th>Detail</th>
+					<th>Status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Tanks</td>
+					<td>14 × <strong>2.25 L</strong> (≈ 31.5 L of chemistry), bought from <strong>Autofoto Barcelona</strong></td>
+					<td>✔ (part number?)</td>
+			</tr>
+			<tr>
+					<td>Heating (35 °C, 3 tanks)</td>
+					<td><strong>Heating belt</strong> from Autofoto Barcelona (recommended) <strong>or</strong> aquarium heaters</td>
+					<td>✔ (part number?)</td>
+			</tr>
+			<tr>
+					<td>B&amp;W developer</td>
+					<td><strong>Ilford PQ</strong> or <strong>Multigrade</strong> type</td>
+					<td>✔</td>
+			</tr>
+			<tr>
+					<td>Colour</td>
+					<td>RA-4 developer + blix (reversal process, see <a href="/FlashMatik/en/chimie/">Chemistry</a>)</td>
+					<td>products <strong>?</strong></td>
+			</tr>
+			<tr>
+					<td>B&amp;W</td>
+					<td><strong>Slavich</strong> recipe</td>
+					<td>details <strong>?</strong></td>
+			</tr>
+			<tr>
+					<td>Paper</td>
+					<td>Roll, cut into <strong>20 × 4.x cm</strong> strips</td>
+					<td>part number and exact width <strong>?</strong></td>
+			</tr>
+	</tbody>
+</table>
+<div class="note">Inspiration and builds: Instagram
+<a href="https://www.instagram.com/no_filter_booth/">@no_filter_booth</a>,
+<a href="https://www.instagram.com/_minute.papillons_/">@_minute.papillons_</a>,
+website <a href="https://minutepapillons.org">minutepapillons.org</a>.</div>
+
+
+</article>
+
+</main>
+
+<footer class="titleblock">
+  <div class="tb"><span>PROJECT</span>FlashMatik</div>
+  <div class="tb"><span>DOCUMENT</span>Build file</div>
+  <div class="tb"><span>SHEET</span>BOM — project bill of materials</div>
+  <div class="tb"><span>SCALE</span>N.T.S.</div>
+  <div class="tb"><span>DATE</span>2026-12</div>
+  <div class="tb"><span>REV</span>A</div>
+  <div class="tb"><span>SOURCE</span>github.com/rataflo/FlashMatik</div>
+</footer>
+
+</div>
+</body>
+</html>

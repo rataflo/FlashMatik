@@ -365,3 +365,19 @@ hr { border: none; border-top: 1px dashed var(--line-soft); margin: 24px 0; }
   .sheet { border-color: #000; outline: none; }
   nav, .docbar { display: none; }
 }
+
+/* ---------- sélecteur de langue ---------- */
+.docbar .langs a { color: var(--accent); text-decoration: none; }
+.docbar .langs a:hover { text-decoration: underline; }
+.docbar .langs b { color: var(--ink); font-weight: 600; }
+
+/* ---------- avertissement IA ---------- */
+.disclaimer {
+  padding: 8px 16px;
+  font-size: 12px;
+  letter-spacing: .04em;
+  color: #1a1a1a;
+  background: #f0c040;
+  border-bottom: 1px solid var(--line);
+}
+.disclaimer a { color: #1a1a1a; font-weight: 600; }
