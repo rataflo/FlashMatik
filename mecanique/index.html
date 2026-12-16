@@ -23,6 +23,8 @@
   <a href="/FlashMatik/logiciel/" >Logiciel</a>
   <a href="/FlashMatik/chimie/" >Chimie</a>
   <a href="/FlashMatik/modeles/" >Modèles 3D</a>
+  <a href="/FlashMatik/bom/" >BOM</a>
+  <a href="/FlashMatik/documents/" >Documents</a>
 </nav>
 
 <main>
@@ -49,35 +51,35 @@ le tirage.</p>
 			<tr>
 					<td><strong>ROT</strong></td>
 					<td>Carrousel de cuves (<strong>7 bras / 14 cuves</strong> machine actuelle)</td>
-					<td>NEMA17</td>
+					<td>NEMA17 standard (récupéré sur une Tevo Tarantula)</td>
 					<td>Opto H2010 (pin 6)</td>
 					<td>4940 pas/tour ; 353/360 pas/position (pair/impair)</td>
 			</tr>
 			<tr>
 					<td><strong>Y</strong></td>
 					<td>Carrier : descente sous bac, agitation, remontage</td>
-					<td>NEMA17</td>
+					<td>NEMA17 65 Ncm <strong>avec frein</strong> (StepperOnline) ; courroie ouverte tenue par des colliers</td>
 					<td>Butée (pin 3) + frein électromécanique (pin 7)</td>
 					<td>1555 pas pleine course ; 175 pas d&rsquo;agitation</td>
 			</tr>
 			<tr>
 					<td><strong>PAPER</strong></td>
 					<td>Avance du papier depuis le rouleau (boîte papier), synchronisée par courroie avec le feed down</td>
-					<td>NEMA17</td>
+					<td>NEMA17 65 Ncm (StepperOnline)</td>
 					<td>Opto papier (pin 18)</td>
 					<td>Train 20T/60T (×3/2) ; 1797/3651/5361 pas (bande 20,0 cm)</td>
 			</tr>
 			<tr>
 					<td><strong>SCISSOR</strong></td>
 					<td>Lame de cutter actionnée par stepper : coupe la bande avant le développement</td>
-					<td><strong>NEMA34 2,1 A / 65 Ncm</strong></td>
+					<td><strong>NEMA17 65 Ncm / 2,1 A</strong> (StepperOnline, 60 mm)</td>
 					<td>Butée (pin 15)</td>
 					<td>Courroie 40T→20T (×2) ; 220 pas complets = course ; MRES=8</td>
 			</tr>
 			<tr>
 					<td><strong>SHUTTER</strong></td>
 					<td>Obturateur (temps d&rsquo;exposition)</td>
-					<td>NEMA17</td>
+					<td>NEMA17 65 Ncm (StepperOnline)</td>
 					<td>Microswitch (pin 14)</td>
 					<td>215 pas/tour</td>
 			</tr>
@@ -105,6 +107,16 @@ encore 6/12). À chaque position, la bande descend dans le bac, est agitée
 d&rsquo;une position.</li>
 <li><strong>3 bacs chauffés à 35 °C</strong> par des résistances d&rsquo;aquarium, sans pilotage
 par le firmware. Pas de séchoir.</li>
+<li><strong>Bras</strong> (×7, un seul modélisé dans Fusion) : chaque bras (rotArm) porte
+2 <strong>barres inox Ø 6 mm</strong>, enchâssées après découpe au profil avec
+l&rsquo;outil <code>tools/cutToolForRod</code>. Un <strong>cart</strong> glisse sur ces barres grâce à
+2 <strong>LM6UU</strong> pris en sandwich (<code>sptLM6U_Upper/Lower</code>), et il porte le
+<strong>carrier</strong> qui tient la bande.</li>
+<li><strong>Ouverture / fermeture</strong> : le servo MG996R entraîne un engrenage qui
+actionne un bras d&rsquo;ouverture (<code>armOpener</code>), lequel ouvre et ferme chaque
+bras du carrousel.</li>
+<li><strong>Toute la visserie est en inox</strong> : la chimie RA-4 est très corrosive,
+même pour l&rsquo;aluminium.</li>
 <li>Affectation des bains : voir <a href="../chimie/">Chimie</a>.</li>
 <li>Séjours cuve : 25 s (position paire) / 20 s (impaire), goutte à goutte 5 s —
 valeurs dans l&rsquo;EEPROM.</li>
@@ -156,7 +168,7 @@ McMaster déjà référencées dans le design.</li>
 (3764N107/N114/N118).</li>
 </ul>
 <div class="note">À compléter : longueurs des courroies GT2, références
-exactes des NEMA17 / NEMA34 et visserie.</div>
+exactes des moteurs. Nomenclature complète : <a href="../bom/">BOM</a>.</div>
 
 
 <h2>Pages de cette section</h2>

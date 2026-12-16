@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOM — nomenclature du projet — FlashMatik</title>
+<meta name="description" content="Dossier de fabrication du FlashMatik — cabine photo argentique automatique : mécanique, électronique, logiciel, chimie papier, modèles 3D.">
+<link rel="stylesheet" href="/FlashMatik/style.css">
+<link rel="alternate" type="application/rss+xml" title="FlashMatik" href="/FlashMatik/index.xml">
+</head>
+<body>
+<div class="sheet">
+
+<header class="docbar">
+  <span>FLASHMATIK — DOSSIER DE FABRICATION</span>
+  <span>DOC-FAB-001 · RÉV A</span>
+</header>
+
+<nav>
+  <a href="/" >Accueil</a>
+  <a href="/FlashMatik/mecanique/" >Mécanique</a>
+  <a href="/FlashMatik/electronique/" >Électronique</a>
+  <a href="/FlashMatik/logiciel/" >Logiciel</a>
+  <a href="/FlashMatik/chimie/" >Chimie</a>
+  <a href="/FlashMatik/modeles/" >Modèles 3D</a>
+  <a href="/FlashMatik/bom/" class="active">BOM</a>
+  <a href="/FlashMatik/documents/" >Documents</a>
+</nav>
+
+<main>
+
+<article class="page">
+<h1><span class="hno">06</span>BOM — nomenclature du projet</h1>
+<p>Nomenclature de tout ce qu&rsquo;il faut pour construire un FlashMatik : pièces
+imprimées, moteurs, transmission, visserie, électronique, éclairage et
+consommables. Le statut <strong>✔</strong> signifie que l&rsquo;élément est confirmé par le
+concepteur ou par le code. <strong>≈</strong> signifie estimé ou probable, à vérifier
+avant de commander. <strong>?</strong> signifie inconnu.</p>
+<p>Annexes : <a href="../mecanique/bom/">BOM extraite de Fusion « SelfimatikV2 v286 »</a>
+et <a href="../mecanique/bom-camera/">BOM du module caméra</a>.</p>
+<h2 id="1-impression-3d">1. Impression 3D</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Réglage</th>
+					<th>Valeur</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Imprimante</td>
+					<td><strong>Creality K2 Plus</strong> (volume 350 × 350 × 350 mm), nécessaire pour les grandes pièces</td>
+			</tr>
+			<tr>
+					<td>Matière</td>
+					<td><strong>PETG noir</strong> pour toutes les pièces : opaque à la lumière, résistant aux produits chimiques, recyclable</td>
+			</tr>
+			<tr>
+					<td>Profil</td>
+					<td>Mode <strong>« Strength »</strong> de Creality Print</td>
+			</tr>
+			<tr>
+					<td>Couche / buse</td>
+					<td><strong>0,2 mm</strong>, buse <strong>0,4 mm</strong></td>
+			</tr>
+	</tbody>
+</table>
+<p>Pièces qui ne tiennent pas sur un plateau de 256 mm :</p>
+<table>
+	<thead>
+			<tr>
+					<th>Pièce</th>
+					<th>Dimensions (mm)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>camera/housing/lidFix3</code></td>
+					<td>325 × 60 × 15</td>
+			</tr>
+			<tr>
+					<td><code>spider/tankDisc</code></td>
+					<td>276 × 281 × 30</td>
+			</tr>
+			<tr>
+					<td><code>deliveryUnit/structureExit</code></td>
+					<td>277 × 193 × 175</td>
+			</tr>
+			<tr>
+					<td><code>deliveryUnit/exit_bottom_autophotoNYC</code></td>
+					<td>55 × 138 × 275</td>
+			</tr>
+			<tr>
+					<td><code>feedDown/frame2</code></td>
+					<td>66 × 255 × 135</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="pièces-à-imprimer-sous-dossiers-de-3dstl">Pièces à imprimer (sous-dossiers de <code>3D/stl/</code>)</h3>
+<p>Quantité 1 sauf mention contraire. Les fichiers à la racine de <code>3D/stl/</code>
+sont obsolètes, tout comme <code>tests/</code> (essais) et <code>tools/</code> (outillage).</p>
+<table>
+	<thead>
+			<tr>
+					<th>Sous-ensemble</th>
+					<th>Pièces</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>Carrousel</strong> <code>spider/</code></td>
+					<td><code>tankDisc</code>, <code>sptArms_7</code> (moyeu à 7 bras), <code>sptStructSpider</code>, <code>fix_bearing_sptArm</code>, <code>spacerForTankDisc</code>, <code>carriageSlider</code>, <code>sptNemaRot</code>, <code>sptStepperY</code>, <code>sptMSwitchSpider</code>, <code>sptH2010</code>, <code>stopper_new</code>, <code>riser</code>, <code>bulbcase</code>, <code>posPen_vertical</code></td>
+			</tr>
+			<tr>
+					<td><strong>Bras ×7</strong> <code>spider/</code></td>
+					<td>Par bras : 1 bras (rotArm ; fichier <code>arm_short</code> ≈) dans lequel s&rsquo;enchâssent 2 barres inox, 1 cart qui glisse sur ces barres = <code>sptLM6U_Upper_tight_1mm</code> + <code>sptLM6U_Lower_tight_1mm</code> (2 LM6UU pris en sandwich), 1 <code>carrier</code> qui porte la bande (variante <code>carrier_gap</code> / <code>_Min1mm</code> / <code>_Min1mm_gap1mm</code> ?). Le design Fusion n&rsquo;en modélise qu&rsquo;<strong>un seul</strong> : il faut tout imprimer <strong>×7</strong>. ✔</td>
+			</tr>
+			<tr>
+					<td><strong>Ouverture des bras</strong> <code>spider/openCloseMechanism/</code></td>
+					<td><code>cartWithGear</code>, <code>gear</code>, <code>sptRod</code>, <code>sptServo</code>. Le servo entraîne un engrenage qui actionne un bras d&rsquo;ouverture (<code>armOpener</code>) : il ouvre et ferme chaque bras quand celui-ci passe devant.</td>
+			</tr>
+			<tr>
+					<td><strong>Outillage</strong> <code>tools/</code></td>
+					<td><code>cutToolForRod</code> : gabarit pour couper chaque tube inox au bon profil afin qu&rsquo;il s&rsquo;enchâsse dans le bras (≈ ; tu le situais dans <code>common/</code>, mais il est dans <code>tools/</code>)</td>
+			</tr>
+			<tr>
+					<td><strong>Caméra</strong> <code>camera/</code></td>
+					<td><code>upFront</code>, <code>downFront</code>, <code>backUp</code>, <code>backDown</code>, <code>plaqueObturateur</code>, <code>bagueObturateur</code>, <code>obturator</code>, <code>sptBearingShutter</code>, <code>endstopShutter</code>, <code>sptZZ6008</code>, <code>sptMirror</code>, <code>sptObjectif1</code>, <code>paperBoxSpt</code>, <code>structPaperFeeder</code>, <code>trappePaperFeeder</code>, <code>knobPaper</code></td>
+			</tr>
+			<tr>
+					<td><strong>Boîtier caméra</strong> <code>camera/housing/</code></td>
+					<td><code>lidFix1</code>, <code>lidFix2</code>, <code>lidFix3</code>, <code>contreCadre</code>, <code>paperDoor</code></td>
+			</tr>
+			<tr>
+					<td><strong>Coupe</strong> <code>feedDown/</code></td>
+					<td><code>frame1</code>, <code>frame2</code>, <code>capot1_Frame</code>, <code>capot3_Frame</code>, <code>backDown</code>, <code>downFront</code>, <code>porteLame</code>, <code>sliderLame</code>, <code>sptBearing1</code>, <code>sptBearing2</code></td>
+			</tr>
+			<tr>
+					<td><strong>Sortie papier</strong> <code>deliveryUnit/</code></td>
+					<td><code>structureExit</code>, <code>basStructureExit</code>, <code>caleStructure</code>, <code>exit_bottom_autophotoNYC</code>, <code>railExit1</code>, <code>railExit2</code>, <code>railExit3</code></td>
+			</tr>
+			<tr>
+					<td><strong>Commun</strong> <code>common/</code></td>
+					<td><code>gearRod8mm</code>, <code>rollerSptSmallReinforced</code>, <code>rollerSptWideReinforced</code>, <code>sptHeater</code> (×3 ≈, un par bac chauffé)</td>
+			</tr>
+			<tr>
+					<td><strong>Bacs</strong></td>
+					<td>14 bacs de 2,25 L. Imprimés (<code>TANK_2,5L</code> à la racine) ou achetés (« Boîte plastique » dans Fusion) ? <strong>?</strong></td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="2-moteurs">2. Moteurs</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Axe</th>
+					<th>Moteur</th>
+					<th style="text-align: right">Qté</th>
+					<th>Statut</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>SHUTTER, PAPER, SCISSOR (cutter)</td>
+					<td>NEMA17 « grand modèle » StepperOnline <strong>17HS24-2104S</strong> : 65 Ncm, 2,1 A, 42 × 42 × 60 mm</td>
+					<td style="text-align: right">3</td>
+					<td>✔ modèle (le plus gros NEMA17 StepperOnline), ≈ référence</td>
+			</tr>
+			<tr>
+					<td>Y (chariot)</td>
+					<td>Le même moteur <strong>avec frein</strong> : StepperOnline <strong>17HS24-2104D-B025</strong> (0,65 Nm, frein à manque de courant 0,25 Nm, 24 V 5 W)</td>
+					<td style="text-align: right">1</td>
+					<td>✔ frein, ≈ référence</td>
+			</tr>
+			<tr>
+					<td>ROT (carrousel)</td>
+					<td>NEMA17 standard récupéré sur une Tevo Tarantula : <strong>17HD40005-22B</strong> (Busheng, 40 mm) d&rsquo;après la communauté</td>
+					<td style="text-align: right">1</td>
+					<td>≈ référence (lire l&rsquo;étiquette du moteur)</td>
+			</tr>
+			<tr>
+					<td>EXIT (UNO)</td>
+					<td>NEMA17 + driver piloté par STEP 8 / DIR 9 / EN 7 / M0-M1</td>
+					<td style="text-align: right">1</td>
+					<td><strong>?</strong> références</td>
+			</tr>
+			<tr>
+					<td>Bras</td>
+					<td>Servo <strong>MG996R</strong></td>
+					<td style="text-align: right">1</td>
+					<td>✔</td>
+			</tr>
+	</tbody>
+</table>
+<p>Les TMC2226 sont limités à <strong>1,77 A RMS</strong> : les moteurs de 2,1 A tournent
+donc un peu sous leur courant nominal. Le frein de l&rsquo;axe Y est commandé par
+la pin 7. Sur la MKS GEN_L, c&rsquo;est a priori la sortie MOSFET <strong>HE1</strong> en 24 V
+(≈, à vérifier).</p>
+<h2 id="3-transmission-et-guidage">3. Transmission et guidage</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Élément</th>
+					<th>Détail</th>
+					<th>Statut</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Courroies</td>
+					<td><strong>GT2 6 mm</strong></td>
+					<td>✔</td>
+			</tr>
+			<tr>
+					<td>Courroie axe Y</td>
+					<td>Courroie <strong>ouverte</strong>, tenue par des colliers plastiques sur le chariot</td>
+					<td>✔ (longueur ?)</td>
+			</tr>
+			<tr>
+					<td>Autres courroies</td>
+					<td>Boucles fermées : PAPER (20T/60T), cutter (40T→20T), obturateur</td>
+					<td>longueurs <strong>?</strong></td>
+			</tr>
+			<tr>
+					<td>Poulies GT2 achetées</td>
+					<td>McMaster 3764N107 ×2, 3764N114 (40T), 3764N118 (60T)</td>
+					<td>≈ (d&rsquo;après le design)</td>
+			</tr>
+			<tr>
+					<td>Poulies lisses</td>
+					<td><code>PulleyGT2NoTeeth</code> ×5, imprimées</td>
+					<td>✔</td>
+			</tr>
+			<tr>
+					<td>Douilles à billes</td>
+					<td><strong>LM6UU</strong> : 2 par cart × 7 bras = <strong>14</strong>, plus celles du chariot Y / du rail (≈ 8 dans le design pour un seul bras + le reste)</td>
+					<td>✔ 14 pour les bras, total ≈</td>
+			</tr>
+			<tr>
+					<td>Roulements</td>
+					<td>McMaster 5972K91 ×3 ; roulement <strong>6008 ZZ</strong> de l&rsquo;obturateur (<code>sptZZ6008</code>)</td>
+					<td>≈</td>
+			</tr>
+			<tr>
+					<td>Barres des bras</td>
+					<td><strong>Inox Ø 6 mm</strong>, 2 par bras = <strong>14 barres</strong> ≈ 314 mm (longueur mesurée dans le design), enchâssées dans le bras après découpe au profil avec <code>cutToolForRod</code></td>
+					<td>✔ qté, ≈ longueur</td>
+			</tr>
+			<tr>
+					<td>Autres tiges Ø 6 mm</td>
+					<td>2 × 173 mm (coupe), 2 × 157 mm (rail), mesurées dans le design. <strong>En inox</strong></td>
+					<td>≈</td>
+			</tr>
+			<tr>
+					<td>Tige Ø 8 mm</td>
+					<td><code>gearRod8mm</code></td>
+					<td>longueur <strong>?</strong></td>
+			</tr>
+			<tr>
+					<td>Profilé alu</td>
+					<td>McMaster 5537T911, ≈ 502 mm dans le design</td>
+					<td>≈ (section ?)</td>
+			</tr>
+			<tr>
+					<td>Lame</td>
+					<td>Lame de cutter McMaster 38755A32</td>
+					<td>✔ (design)</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="4-visserie-non-modélisée">4. Visserie (non modélisée)</h2>
+<div class="note"><strong>Toute la visserie doit être en inox</strong> (A2, ou
+mieux A4) : vis, écrous, rondelles, tiges et barres. La chimie RA-4 est très
+corrosive, y compris pour l'aluminium. À vérifier pour les inserts à chaud,
+généralement en laiton : il existe des modèles en inox.</div>
+<p>Règle de conception : <strong>vis M3 à tête cylindrique six pans creux</strong> dans des
+trous de <strong>Ø 3,2 mm</strong>, vissées dans des <strong>inserts M3 à chaud</strong> placés dans des
+trous de <strong>Ø 4,2 mm</strong>. Les supports des grosses pièces sur la structure sont
+probablement en <strong>M5</strong> (trous de Ø 5,2 mm, à confirmer).</p>
+<p>J&rsquo;ai compté les trous dans les STL des sous-dossiers, avec les quantités
+ci-dessus. Le comptage automatique en rate une partie, donc ce sont des
+<strong>minimums</strong> :</p>
+<table>
+	<thead>
+			<tr>
+					<th>Article</th>
+					<th style="text-align: right">Trous comptés</th>
+					<th>Longueurs relevées</th>
+					<th>À acheter (avec marge)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Vis M3 six pans creux (ISO 4762) <strong>inox</strong></td>
+					<td style="text-align: right">≥ 79 trous Ø 3,2–3,4</td>
+					<td>Épaisseurs surtout 3–5 mm, quelques-unes 9–22 mm</td>
+					<td>Assortiment M3 de 6 à 30 mm, <strong>≈ 150 vis</strong></td>
+			</tr>
+			<tr>
+					<td>Inserts M3 à chaud (trou Ø 4,0–4,2)</td>
+					<td style="text-align: right">≥ 48</td>
+					<td>Profondeurs de 5 à 21 mm</td>
+					<td><strong>≈ 100 inserts</strong> (type M3 × 5 × Ø 4)</td>
+			</tr>
+			<tr>
+					<td>Vis M5 <strong>inox</strong> + écrous / écrous en T</td>
+					<td style="text-align: right">≥ 21 trous Ø 5,2</td>
+					<td>5–15 mm</td>
+					<td>≈ 30, longueurs <strong>?</strong></td>
+			</tr>
+			<tr>
+					<td>Vis M3 directement dans le plastique (trous Ø 3,0)</td>
+					<td style="text-align: right">≥ 15</td>
+					<td>4–10 mm</td>
+					<td>Fixations des moteurs NEMA17 (M3 × 8–10) comprises</td>
+			</tr>
+	</tbody>
+</table>
+<p>Le design Fusion contient aussi quelques vis McMaster déjà modélisées
+(91290A194 ×6, 91290A119 ×4, 91290A171, 91310A124), des rondelles
+(93475A210 ×4, 98689A116) et des écrous Nylstop 97260A102 ×2.</p>
+<h2 id="5-électronique">5. Électronique</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Élément</th>
+					<th style="text-align: right">Qté</th>
+					<th>Statut</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Carte <strong>MKS GEN_L V2.1</strong> (Mega 2560 intégré)</td>
+					<td style="text-align: right">1</td>
+					<td>✔</td>
+			</tr>
+			<tr>
+					<td>Drivers <strong>TMC2226</strong> en mode UART (1 jumper UART par driver, jumper « Drive IC Power 5V »)</td>
+					<td style="text-align: right">5</td>
+					<td>✔</td>
+			</tr>
+			<tr>
+					<td><strong>Arduino UNO</strong> (exit board) + driver pas à pas</td>
+					<td style="text-align: right">1</td>
+					<td>✔ UNO, driver <strong>?</strong></td>
+			</tr>
+			<tr>
+					<td><strong>Raspberry Pi</strong></td>
+					<td style="text-align: right">1</td>
+					<td>modèle <strong>?</strong></td>
+			</tr>
+			<tr>
+					<td>Écran <strong>LCD 20×4 + encodeur</strong>. Brochage identique au RepRapDiscount Smart Controller (EXP1/EXP2)</td>
+					<td style="text-align: right">1</td>
+					<td>≈</td>
+			</tr>
+			<tr>
+					<td>Capteurs optiques <strong>H2010</strong> (ROT, papier)</td>
+					<td style="text-align: right">2</td>
+					<td>✔</td>
+			</tr>
+			<tr>
+					<td>Micro-switchs : McMaster 7779K22 (chariot), 7779K42 (obturateur), 7658K11 (cisaille)</td>
+					<td style="text-align: right">3</td>
+					<td>≈ (design)</td>
+			</tr>
+			<tr>
+					<td>Bouton start</td>
+					<td style="text-align: right">1</td>
+					<td>✔</td>
+			</tr>
+			<tr>
+					<td>Bande <strong>NeoPixel</strong> de 6 LED (pré-éclairage RGB)</td>
+					<td style="text-align: right">1</td>
+					<td>✔</td>
+			</tr>
+			<tr>
+					<td>Matrice LED <strong>MAX7219</strong> (bibliothèque LedControl)</td>
+					<td style="text-align: right">1</td>
+					<td>≈</td>
+			</tr>
+			<tr>
+					<td>Isolateur USB optique entre le Pi et la MKS</td>
+					<td style="text-align: right">1</td>
+					<td>référence <strong>?</strong></td>
+			</tr>
+			<tr>
+					<td>Petit circuit à transistor pour déclencher les flashs</td>
+					<td style="text-align: right">1</td>
+					<td>schéma <strong>?</strong></td>
+			</tr>
+			<tr>
+					<td>Alimentation <strong>24 V DC</strong> (MKS, moteurs, frein, exit board)</td>
+					<td style="text-align: right">1</td>
+					<td>✔ (puissance ?)</td>
+			</tr>
+			<tr>
+					<td>Alimentation <strong>12 V + 5 V DC</strong></td>
+					<td style="text-align: right">1</td>
+					<td>✔ (référence ?)</td>
+			</tr>
+			<tr>
+					<td>Convertisseur 110 V → 110 / 220 V</td>
+					<td style="text-align: right">1</td>
+					<td>✔ (référence ?)</td>
+			</tr>
+			<tr>
+					<td>Paiement : lecteur cashless <strong>MDB</strong> ; monnayeur à impulsions (optionnel)</td>
+					<td style="text-align: right">1</td>
+					<td>modèle <strong>?</strong></td>
+			</tr>
+			<tr>
+					<td>Caméra de nuit du développement (Pi, picamera2)</td>
+					<td style="text-align: right">1</td>
+					<td>modèle <strong>?</strong></td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="6-prise-de-vue-et-éclairage">6. Prise de vue et éclairage</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Élément</th>
+					<th style="text-align: right">Qté</th>
+					<th>Statut</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>Flashs du haut</strong> : 2 × <strong>800 Ws</strong> chez le concepteur ; <strong>2 × 400 Ws suffisent</strong>. Matériel <strong>Godox</strong></td>
+					<td style="text-align: right">2</td>
+					<td>✔ (modèle exact ?)</td>
+			</tr>
+			<tr>
+					<td><strong>Flash du bas</strong> : <strong>Godox MS200</strong> (200 Ws), <strong>optionnel</strong>, mais il donne de plus jolies photos</td>
+					<td style="text-align: right">1</td>
+					<td>✔</td>
+			</tr>
+			<tr>
+					<td>Objectif (<code>sptObjectif1</code>) et miroir (<code>sptMirror</code>)</td>
+					<td style="text-align: right">1 + 1</td>
+					<td>références <strong>?</strong></td>
+			</tr>
+			<tr>
+					<td>Lampe G4 pour la 2e exposition RA-4 (<code>sptG4Bulb</code>, pin 8)</td>
+					<td style="text-align: right">1</td>
+					<td>puissance et couleur <strong>?</strong></td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="7-chimie-et-consommables">7. Chimie et consommables</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Élément</th>
+					<th>Détail</th>
+					<th>Statut</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Bacs</td>
+					<td>14 × <strong>2,25 L</strong> (≈ 31,5 L de chimie)</td>
+					<td>✔</td>
+			</tr>
+			<tr>
+					<td>Chauffage</td>
+					<td>3 résistances d&rsquo;aquarium, 35 °C</td>
+					<td>✔ (modèle ?)</td>
+			</tr>
+			<tr>
+					<td>Révélateur N&amp;B</td>
+					<td>Type <strong>Ilford PQ</strong> ou <strong>Multigrade</strong></td>
+					<td>✔</td>
+			</tr>
+			<tr>
+					<td>Couleur</td>
+					<td>Révélateur RA-4 + blix (procédé par inversion, voir <a href="../chimie/">Chimie</a>)</td>
+					<td>produits <strong>?</strong></td>
+			</tr>
+			<tr>
+					<td>N&amp;B</td>
+					<td>Recette <strong>Slavich</strong></td>
+					<td>détails <strong>?</strong></td>
+			</tr>
+			<tr>
+					<td>Papier</td>
+					<td>Rouleau, coupé en bandes de <strong>20 × 4,x cm</strong></td>
+					<td>référence et largeur exacte <strong>?</strong></td>
+			</tr>
+	</tbody>
+</table>
+<div class="note">Inspiration et réalisations : Instagram
+<a href="https://www.instagram.com/no_filter_booth/">@no_filter_booth</a>,
+<a href="https://www.instagram.com/_minute.papillons_/">@_minute.papillons_</a>,
+site <a href="https://minutepapillons.org">minutepapillons.org</a>.</div>
+
+
+</article>
+
+</main>
+
+<footer class="titleblock">
+  <div class="tb"><span>PROJET</span>FlashMatik</div>
+  <div class="tb"><span>DOCUMENT</span>Dossier de fabrication</div>
+  <div class="tb"><span>FEUILLE</span>BOM — nomenclature du projet</div>
+  <div class="tb"><span>ÉCHELLE</span>N.T.S.</div>
+  <div class="tb"><span>DATE</span>2026-12</div>
+  <div class="tb"><span>RÉV</span>A</div>
+  <div class="tb"><span>SOURCE</span>github.com/rataflo/FlashMatik</div>
+</footer>
+
+</div>
+</body>
+</html>

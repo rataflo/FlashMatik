@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documents techniques — FlashMatik</title>
+<meta name="description" content="Dossier de fabrication du FlashMatik — cabine photo argentique automatique : mécanique, électronique, logiciel, chimie papier, modèles 3D.">
+<link rel="stylesheet" href="/FlashMatik/style.css">
+<link rel="alternate" type="application/rss+xml" title="FlashMatik" href="/FlashMatik/index.xml">
+</head>
+<body>
+<div class="sheet">
+
+<header class="docbar">
+  <span>FLASHMATIK — DOSSIER DE FABRICATION</span>
+  <span>DOC-FAB-001 · RÉV A</span>
+</header>
+
+<nav>
+  <a href="/" >Accueil</a>
+  <a href="/FlashMatik/mecanique/" >Mécanique</a>
+  <a href="/FlashMatik/electronique/" >Électronique</a>
+  <a href="/FlashMatik/logiciel/" >Logiciel</a>
+  <a href="/FlashMatik/chimie/" >Chimie</a>
+  <a href="/FlashMatik/modeles/" >Modèles 3D</a>
+  <a href="/FlashMatik/bom/" >BOM</a>
+  <a href="/FlashMatik/documents/" class="active">Documents</a>
+</nav>
+
+<main>
+
+<article class="page">
+<h1><span class="hno">07</span>Documents techniques</h1>
+<p>Les documents de référence sont dans le dossier <code>doc/</code> du dépôt, rangés par
+thème. Les liens ouvrent les fichiers sur GitHub.</p>
+<h2 id="système">Système</h2>
+<ul>
+<li><a href="https://github.com/rataflo/FlashMatik/blob/main/doc/systeme.md">systeme.md</a> : description de référence du système (code, axes, matériel, calibration).</li>
+<li><a href="https://github.com/rataflo/FlashMatik/blob/main/doc/manuel/FlashMatik_Manuel.odt">FlashMatik_Manuel.odt</a> : mode d&rsquo;emploi V1.0 (présentation, mise en service). ⚠️ Décrit encore 6 bras / 12 bacs ; la machine actuelle en a 7 / 14.</li>
+</ul>
+<h2 id="électronique">Électronique</h2>
+<ul>
+<li><a href="https://github.com/rataflo/FlashMatik/blob/main/doc/electronique/Flashmatik_schematic.odg">Flashmatik_schematic.odg</a> : schéma global.</li>
+<li><a href="https://github.com/rataflo/FlashMatik/blob/main/doc/electronique/WiringDetails.ods">WiringDetails.ods</a> : liste des câbles 0-20.</li>
+<li><strong>MKS GEN_L V2.1</strong> : <a href="https://github.com/rataflo/FlashMatik/blob/main/doc/electronique/mks-gen-l/MKS%20GEN_L%20V2.1_001%20SCH.pdf">schéma</a> · <a href="https://github.com/rataflo/FlashMatik/blob/main/doc/electronique/mks-gen-l/MKS%20GEN_L%20V2.1_001%20PIN.pdf">brochage</a> · <a href="https://github.com/rataflo/FlashMatik/blob/main/doc/electronique/mks-gen-l/MKS%20GEN_L%20V2.1_001%20BOTTOM.pdf">dessous de carte / gabarit</a></li>
+<li><strong>TMC2226</strong> : <a href="https://github.com/rataflo/FlashMatik/blob/main/doc/electronique/tmc2226/TMC2226_datasheet_rev1.10.pdf">datasheet rev 1.10</a> (<a href="https://github.com/rataflo/FlashMatik/blob/main/doc/electronique/tmc2226/TMC2226_datasheet_rev1.10.txt">texte</a>) · <a href="https://github.com/rataflo/FlashMatik/blob/main/doc/electronique/tmc2226/TMC2226_datasheet_rev1.09.pdf">rev 1.09</a> (<a href="https://github.com/rataflo/FlashMatik/blob/main/doc/electronique/tmc2226/TMC2226_datasheet_rev1.09.txt">texte</a>) · <a href="https://github.com/rataflo/FlashMatik/blob/main/doc/electronique/tmc2226/tmc2226_datasheet_rev1.08.pdf">rev 1.08</a></li>
+</ul>
+<h2 id="mécanique">Mécanique</h2>
+<ul>
+<li><a href="https://github.com/rataflo/FlashMatik/blob/main/doc/mecanique/nema17.jpg">nema17.jpg</a> : moteur NEMA17.</li>
+<li><a href="https://github.com/rataflo/FlashMatik/blob/main/doc/mecanique/OpticalSensorMount.png">OpticalSensorMount.png</a> : montage du capteur optique.</li>
+<li>Inventaires Fusion 360 : <a href="https://github.com/rataflo/FlashMatik/blob/main/doc/fabrication/inventaire/fusion_inventaire_resume.md">SelfimatikV2 v286</a> · <a href="https://github.com/rataflo/FlashMatik/blob/main/doc/fabrication/inventaire/fusion_camera_resume.md">camera v195</a>. Voir aussi la <a href="../bom/">BOM</a>.</li>
+</ul>
+<h2 id="logiciel">Logiciel</h2>
+<ul>
+<li><a href="https://github.com/rataflo/FlashMatik/blob/main/doc/logiciel/Maj_firmware_arduino.txt">Maj_firmware_arduino.txt</a> : flasher la Mega depuis le Pi (avrdude <code>-c wiring -P /dev/flashmatik</code>).</li>
+<li><a href="https://github.com/rataflo/FlashMatik/blob/main/doc/logiciel/Raspi_udev_arduino.odt">Raspi_udev_arduino.odt</a> : règle udev qui crée le symlink <code>/dev/flashmatik</code>.</li>
+</ul>
+<h2 id="chimie">Chimie</h2>
+<ul>
+<li><a href="https://github.com/rataflo/FlashMatik/blob/main/doc/chimie/Patrick%20Dignan%20-%20150%20DIY%20BLACK%20AND%20WHITE%20POPULAR%20PHOTOGRAPHIC%20FORMULAS.pdf">P. Dignan — 150 DIY Black and White Popular Photographic Formulas</a> : recettes N&amp;B de référence.</li>
+</ul>
+
+
+</article>
+
+</main>
+
+<footer class="titleblock">
+  <div class="tb"><span>PROJET</span>FlashMatik</div>
+  <div class="tb"><span>DOCUMENT</span>Dossier de fabrication</div>
+  <div class="tb"><span>FEUILLE</span>Documents techniques</div>
+  <div class="tb"><span>ÉCHELLE</span>N.T.S.</div>
+  <div class="tb"><span>DATE</span>2026-12</div>
+  <div class="tb"><span>RÉV</span>A</div>
+  <div class="tb"><span>SOURCE</span>github.com/rataflo/FlashMatik</div>
+</footer>
+
+</div>
+</body>
+</html>
