@@ -2,7 +2,7 @@
 
 Site statique Hugo présentant la fabrication du FlashMatik (cabine photo
 automatique) : mécanique, BOM, électronique, logiciel, chimie, modèles 3D
-(STP téléchargeables) et questionnaire interactif de clarification.
+(STP téléchargeables).
 
 ## Développement local
 
@@ -60,11 +60,8 @@ site/
 │   ├── electronique/
 │   ├── logiciel/
 │   ├── chimie/
-│   ├── modeles/            # page + liens vers les STEP
-│   └── questions/          # questionnaire interactif
+│   └── modeles/            # page + liens vers les STEP
 └── static/
     ├── style.css           # thème
-    ├── questions.json      # 14 questions du questionnaire
-    ├── app-questions.js    # logique du questionnaire (localStorage)
     └── models/             # STEP téléchargeables (v286, camera v2, camera v1, exit, sptH2010)
 ```

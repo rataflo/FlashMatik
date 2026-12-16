@@ -57,6 +57,5 @@ sous-dossiers :
   « PulleyGT2NoTeeth » (×5) sont imprimées, les poulies GT2 **achetées**
   (3764N107/N114/N118).
 
-<div class="note">Longueurs de courroies GT2, références exactes des
-NEMA17/NEMA34 et visserie : voir le <a href="../questions/">questionnaire</a>
-— réponses en cours.</div>
+<div class="note">À compléter : longueurs des courroies GT2, références
+exactes des NEMA17 / NEMA34 et visserie.</div>

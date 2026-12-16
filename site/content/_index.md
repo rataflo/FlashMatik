@@ -19,8 +19,7 @@ l'unité de sortie livre le tirage.
 </div>
 
 > Ce site est le **dossier de fabrication** open source du FlashMatik :
-> mécanique, électronique, logiciel, chimie, modèles 3D — et les questions
-> posées au concepteur pour combler les points qui manquent encore.
+> mécanique, électronique, logiciel, chimie, modèles 3D.
 
 ## Sections
 
@@ -30,5 +29,4 @@ l'unité de sortie livre le tirage.
   <a class="card" href="logiciel/"><span class="no">03</span><h2>Logiciel</h2><p>Firmware C++ de la Mega (axes, flashs, LCD) et de l'UNO de sortie ; Python sur le Pi (paiement, séquence, caméra de nuit).</p></a>
   <a class="card" href="chimie/"><span class="no">04</span><h2>Chimie</h2><p>RA-4 par inversion (révélateur N&B, 2e exposition, révélateur couleur, blix) ou N&B selon la recette Slavich.</p></a>
   <a class="card" href="modeles/"><span class="no">05</span><h2>Modèles 3D</h2><p>STL d'impression, STEP exportés depuis Fusion 360 (v286, caméra, sortie, support H2010).</p></a>
-  <a class="card" href="questions/"><span class="no">06</span><h2>Questions</h2><p>Questionnaire interactif : 14 questions pour finaliser la documentation, réponses sauvegardées.</p></a>
 </div>
