@@ -21,7 +21,7 @@
 </header>
 
 <nav>
-  <a href="/" >Accueil</a>
+  <a href="/FlashMatik/" >Accueil</a>
   
   <a href="/FlashMatik/mecanique/" >Mécanique</a>
   
@@ -130,7 +130,7 @@ l&rsquo;outillage de montage.</p>
 			</tr>
 			<tr>
 					<td><strong>Bras ×7</strong> <code>spider/</code></td>
-					<td>Par bras : 2 tubes inox enchâssés dans <code>sptArms_7</code>, 1 cart qui glisse sur ces barres = <code>sptLM6U_Upper_tight_1mm</code> + <code>sptLM6U_Lower_tight_1mm</code> (2 LM6UU pris en sandwich), 1 <code>carrier</code> qui porte la bande (variante <code>carrier_gap</code> / <code>_Min1mm</code> / <code>_Min1mm_gap1mm</code> ?). Le design Fusion n&rsquo;en modélise qu&rsquo;<strong>un seul</strong> : il faut tout imprimer <strong>×7</strong>. ✔</td>
+					<td>Par bras : 2 tubes inox enchâssés dans <code>sptArms_7</code>, 1 cart qui glisse sur ces barres = <code>sptLM6U_Upper_tight_1mm</code> + <code>sptLM6U_Lower_tight_1mm</code> (2 LM6UU pris en sandwich), 1 <code>carrier</code> qui porte la bande = <code>carrier_Min1mm_gap1mm</code>, vissé à l&rsquo;extérieur du bras courbe <code>arm_short</code>, 1 butée <code>stopper_new</code> au bout des tubes avec son <code>posPen_vertical</code>. Les 7 bras sont dans le design Fusion (v292) : il faut tout imprimer <strong>×7</strong>. ✔</td>
 			</tr>
 			<tr>
 					<td><strong>Ouverture des bras</strong> <code>spider/openCloseMechanism/</code></td>
@@ -185,9 +185,9 @@ l&rsquo;outillage de montage.</p>
 			</tr>
 			<tr>
 					<td>Y (chariot)</td>
-					<td>Le même moteur <strong>avec frein</strong> : StepperOnline <strong>17HS24-2104D-B025</strong> (0,65 Nm, frein à manque de courant 0,25 Nm, 24 V 5 W)</td>
+					<td>NEMA17 <strong>avec frein</strong> : StepperOnline <a href="https://www.omc-stepperonline.com/p-series-nema-17-stepper-motor-72ncm-101-98oz-in-with-electromagnetic-brake-17bk05-07"><strong>17BK05-07</strong></a> (0,72 Nm, 2,0 A, frein 24 V 0,5 Nm) ; 42,2 × 42,2 × 60,1 mm + 32 mm de frein, axe Ø 5 × 24 mm (<a href="https://www.oyostepper.com/images/upload/File/17BK05-07.pdf">plan</a>)</td>
 					<td style="text-align: right">1</td>
-					<td>✔ frein, ≈ référence</td>
+					<td>✔ référence</td>
 			</tr>
 			<tr>
 					<td>ROT (carrousel)</td>
@@ -232,17 +232,37 @@ la pin 7. Sur la MKS GEN_L, c&rsquo;est a priori la sortie MOSFET <strong>HE1</s
 			</tr>
 			<tr>
 					<td>Courroie axe Y</td>
-					<td>Courroie <strong>ouverte</strong>, tenue par des colliers plastiques sur le chariot</td>
-					<td>✔ (longueur ?)</td>
+					<td>Courroie <strong>ouverte</strong>, tenue par des colliers plastiques sur le chariot. Boucle ≈ 980 mm (calculée) : prévoir un peu plus de 1 m</td>
+					<td>✔, ≈ longueur</td>
 			</tr>
 			<tr>
-					<td>Autres courroies</td>
-					<td>Boucles fermées : PAPER (20T/60T), cutter (40T→20T), obturateur</td>
-					<td>longueurs <strong>?</strong></td>
+					<td>Cutter, moteur → arbre</td>
+					<td>Boucle fermée <strong>158-2GT</strong> (158 mm), 40T → 20T</td>
+					<td>✔ (marquage de la courroie)</td>
+			</tr>
+			<tr>
+					<td>Cutter, arbre → chariot porte-lame</td>
+					<td>Longue courroie 20T → 20T, ≈ 426 mm (calculée)</td>
+					<td>≈ longueur</td>
+			</tr>
+			<tr>
+					<td>PAPER</td>
+					<td>Boucle fermée 20T → 60T, ≈ 200 mm (calculée)</td>
+					<td>≈ longueur</td>
+			</tr>
+			<tr>
+					<td>Obturateur</td>
+					<td>Boucle fermée</td>
+					<td>longueur <strong>?</strong></td>
+			</tr>
+			<tr>
+					<td>Rotation du carrousel</td>
+					<td><strong>Pas de courroie</strong> : pignon <strong>17 dents</strong> (alésage 5 mm) sur le moteur, en prise directe sur la couronne de 105 dents de <code>sptArms_7</code></td>
+					<td>✔ 17 dents, module <strong>?</strong></td>
 			</tr>
 			<tr>
 					<td>Poulies GT2 achetées</td>
-					<td>McMaster 3764N107 ×2, 3764N114 (40T), 3764N118 (60T)</td>
+					<td>20T alésage 8 mm (McMaster 3764N107) ×3 pour le cutter ; 40T (3764N114) ×1 pour le moteur du cutter ; 60T (3764N118) ×1 pour le papier ; 20T alésage 5 mm ×2 pour les moteurs Y et PAPER. Obturateur non compté</td>
 					<td>≈ (d&rsquo;après le design)</td>
 			</tr>
 			<tr>
@@ -252,28 +272,33 @@ la pin 7. Sur la MKS GEN_L, c&rsquo;est a priori la sortie MOSFET <strong>HE1</s
 			</tr>
 			<tr>
 					<td>Douilles à billes</td>
-					<td><strong>LM6UU</strong> : 2 par cart × 7 bras = <strong>14</strong>, plus celles du chariot Y / du rail (≈ 8 dans le design pour un seul bras + le reste)</td>
+					<td><strong>LM6UU</strong> : 2 par cart × 7 bras = <strong>14</strong>, plus celles du chariot Y / du rail (≈ 8 dans le design)</td>
 					<td>✔ 14 pour les bras, total ≈</td>
 			</tr>
 			<tr>
 					<td>Roulements</td>
-					<td>McMaster 5972K91 ×3 ; roulement <strong>6008 ZZ</strong> de l&rsquo;obturateur (<code>sptZZ6008</code>)</td>
+					<td>McMaster 5972K91 ×3 ; <strong>608</strong> (8 × 22 × 7) ×2 pour l&rsquo;arbre du cutter ; roulement <strong>6008 ZZ</strong> de l&rsquo;obturateur (<code>sptZZ6008</code>)</td>
 					<td>≈</td>
 			</tr>
 			<tr>
 					<td>Barres des bras</td>
-					<td><strong>Inox Ø 6 mm</strong>, 2 par bras = <strong>14 barres</strong> ≈ 314 mm (longueur mesurée dans le design), enchâssées dans <code>sptArms_7</code> après découpe au profil avec <code>cutToolForRod</code></td>
+					<td><strong>Inox Ø 6 mm</strong>, 2 par bras = <strong>14 barres</strong> de ≈ <strong>98 mm</strong> (longueur mesurée dans le design v292, soit ≈ 1,4 m de tube plus les coupes), enchâssées dans <code>sptArms_7</code> après découpe au profil avec <code>cutToolForRod</code></td>
 					<td>✔ qté, ≈ longueur</td>
 			</tr>
 			<tr>
 					<td>Autres tiges Ø 6 mm</td>
-					<td>2 × 173 mm (coupe), 2 × 157 mm (rail), mesurées dans le design. <strong>En inox</strong></td>
+					<td>2 × 173 mm (coupe) ; 2 barres de ≈ 317 mm pour l&rsquo;ouvreur (<code>armOpener</code>), Ø 6 mm à confirmer. Mesurées dans le design. <strong>En inox</strong></td>
 					<td>≈</td>
 			</tr>
 			<tr>
 					<td>Tige Ø 8 mm</td>
 					<td><code>gearRod8mm</code></td>
 					<td>longueur <strong>?</strong></td>
+			</tr>
+			<tr>
+					<td>Arbre intermédiaire du cutter</td>
+					<td>Ø 8 mm, ≈ 63 mm (mesuré dans le design)</td>
+					<td>≈</td>
 			</tr>
 			<tr>
 					<td>Profilé alu de l&rsquo;axe X/Y</td>

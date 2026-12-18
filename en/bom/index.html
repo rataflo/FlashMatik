@@ -21,7 +21,7 @@
 </header>
 
 <nav>
-  <a href="/en/" >Home</a>
+  <a href="/FlashMatik/en/" >Home</a>
   
   <a href="/FlashMatik/en/mecanique/" >Mechanics</a>
   
@@ -129,7 +129,7 @@ tooling.</p>
 			</tr>
 			<tr>
 					<td><strong>Arms ×7</strong> <code>spider/</code></td>
-					<td>Per arm: 2 stainless tubes fitted into <code>sptArms_7</code>, 1 cart sliding on these rods = <code>sptLM6U_Upper_tight_1mm</code> + <code>sptLM6U_Lower_tight_1mm</code> (2 LM6UU sandwiched), 1 <code>carrier</code> holding the strip (variant <code>carrier_gap</code> / <code>_Min1mm</code> / <code>_Min1mm_gap1mm</code>?). The Fusion design only models <strong>one</strong>: print everything <strong>×7</strong>. ✔</td>
+					<td>Per arm: 2 stainless tubes fitted into <code>sptArms_7</code>, 1 cart sliding on these rods = <code>sptLM6U_Upper_tight_1mm</code> + <code>sptLM6U_Lower_tight_1mm</code> (2 LM6UU sandwiched), 1 <code>carrier</code> holding the strip = <code>carrier_Min1mm_gap1mm</code>, bolted to the outside of the curved arm <code>arm_short</code>, 1 <code>stopper_new</code> end stop on the tubes with its <code>posPen_vertical</code>. All 7 arms are in the Fusion design (v292): print everything <strong>×7</strong>. ✔</td>
 			</tr>
 			<tr>
 					<td><strong>Arm opening</strong> <code>spider/openCloseMechanism/</code></td>
@@ -184,9 +184,9 @@ tooling.</p>
 			</tr>
 			<tr>
 					<td>Y (carriage)</td>
-					<td>Same motor <strong>with brake</strong>: StepperOnline <strong>17HS24-2104D-B025</strong> (0.65 Nm, 0.25 Nm power-off brake, 24 V 5 W)</td>
+					<td>NEMA17 <strong>with brake</strong>: StepperOnline <a href="https://www.omc-stepperonline.com/p-series-nema-17-stepper-motor-72ncm-101-98oz-in-with-electromagnetic-brake-17bk05-07"><strong>17BK05-07</strong></a> (0.72 Nm, 2.0 A, 24 V 0.5 Nm brake); 42.2 × 42.2 × 60.1 mm + 32 mm brake, shaft Ø 5 × 24 mm (<a href="https://www.oyostepper.com/images/upload/File/17BK05-07.pdf">drawing</a>)</td>
 					<td style="text-align: right">1</td>
-					<td>✔ brake, ≈ part number</td>
+					<td>✔ part number</td>
 			</tr>
 			<tr>
 					<td>ROT (carousel)</td>
@@ -231,17 +231,37 @@ the MKS GEN_L this is most likely the <strong>HE1</strong> MOSFET output at 24 V
 			</tr>
 			<tr>
 					<td>Y-axis belt</td>
-					<td><strong>Open</strong> belt, held on the carriage by plastic zip ties</td>
-					<td>✔ (length?)</td>
+					<td><strong>Open</strong> belt, held on the carriage by plastic zip ties. Loop ≈ 980 mm (calculated): allow a little over 1 m</td>
+					<td>✔, ≈ length</td>
 			</tr>
 			<tr>
-					<td>Other belts</td>
-					<td>Closed loops: PAPER (20T/60T), cutter (40T→20T), shutter</td>
-					<td>lengths <strong>?</strong></td>
+					<td>Cutter, motor → shaft</td>
+					<td>Closed loop <strong>158-2GT</strong> (158 mm), 40T → 20T</td>
+					<td>✔ (belt marking)</td>
+			</tr>
+			<tr>
+					<td>Cutter, shaft → blade cart</td>
+					<td>Long belt 20T → 20T, ≈ 426 mm (calculated)</td>
+					<td>≈ length</td>
+			</tr>
+			<tr>
+					<td>PAPER</td>
+					<td>Closed loop 20T → 60T, ≈ 200 mm (calculated)</td>
+					<td>≈ length</td>
+			</tr>
+			<tr>
+					<td>Shutter</td>
+					<td>Closed loop</td>
+					<td>length <strong>?</strong></td>
+			</tr>
+			<tr>
+					<td>Carousel rotation</td>
+					<td><strong>No belt</strong>: <strong>17-tooth</strong> pinion (5 mm bore) on the motor, meshing directly with the 105-tooth ring of <code>sptArms_7</code></td>
+					<td>✔ 17 teeth, module <strong>?</strong></td>
 			</tr>
 			<tr>
 					<td>Bought GT2 pulleys</td>
-					<td>McMaster 3764N107 ×2, 3764N114 (40T), 3764N118 (60T)</td>
+					<td>20T, 8 mm bore (McMaster 3764N107) ×3 for the cutter; 40T (3764N114) ×1 for the cutter motor; 60T (3764N118) ×1 for the paper; 20T, 5 mm bore ×2 for the Y and PAPER motors. Shutter not counted</td>
 					<td>≈ (from the design)</td>
 			</tr>
 			<tr>
@@ -251,28 +271,33 @@ the MKS GEN_L this is most likely the <strong>HE1</strong> MOSFET output at 24 V
 			</tr>
 			<tr>
 					<td>Linear bearings</td>
-					<td><strong>LM6UU</strong>: 2 per cart × 7 arms = <strong>14</strong>, plus those of the Y carriage / rail (≈ 8 in the design for a single arm + the rest)</td>
+					<td><strong>LM6UU</strong>: 2 per cart × 7 arms = <strong>14</strong>, plus those of the Y carriage / rail (≈ 8 in the design)</td>
 					<td>✔ 14 for the arms, total ≈</td>
 			</tr>
 			<tr>
 					<td>Bearings</td>
-					<td>McMaster 5972K91 ×3; <strong>6008 ZZ</strong> shutter bearing (<code>sptZZ6008</code>)</td>
+					<td>McMaster 5972K91 ×3; <strong>608</strong> (8 × 22 × 7) ×2 for the cutter shaft; <strong>6008 ZZ</strong> shutter bearing (<code>sptZZ6008</code>)</td>
 					<td>≈</td>
 			</tr>
 			<tr>
 					<td>Arm rods</td>
-					<td><strong>Stainless Ø 6 mm</strong>, 2 per arm = <strong>14 rods</strong> ≈ 314 mm (length measured in the design), fitted into <code>sptArms_7</code> after cutting to profile with <code>cutToolForRod</code></td>
+					<td><strong>Stainless Ø 6 mm</strong>, 2 per arm = <strong>14 rods</strong> of ≈ <strong>98 mm</strong> (length measured in the v292 design, i.e. ≈ 1.4 m of tube plus cuts), fitted into <code>sptArms_7</code> after cutting to profile with <code>cutToolForRod</code></td>
 					<td>✔ qty, ≈ length</td>
 			</tr>
 			<tr>
 					<td>Other Ø 6 mm rods</td>
-					<td>2 × 173 mm (cutter), 2 × 157 mm (rail), measured in the design. <strong>Stainless</strong></td>
+					<td>2 × 173 mm (cutter); 2 rods of ≈ 317 mm for the opener (<code>armOpener</code>), Ø 6 mm to be confirmed. Measured in the design. <strong>Stainless</strong></td>
 					<td>≈</td>
 			</tr>
 			<tr>
 					<td>Ø 8 mm rod</td>
 					<td><code>gearRod8mm</code></td>
 					<td>length <strong>?</strong></td>
+			</tr>
+			<tr>
+					<td>Cutter intermediate shaft</td>
+					<td>Ø 8 mm, ≈ 63 mm (measured in the design)</td>
+					<td>≈</td>
 			</tr>
 			<tr>
 					<td>X/Y aluminium extrusion</td>

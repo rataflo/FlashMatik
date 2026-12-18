@@ -14,6 +14,18 @@
                 href="/FlashMatik/en/mecanique/"
                 />
   </url><url>
+    <loc>/FlashMatik/mecanique/eclates/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="fr"
+                href="/FlashMatik/mecanique/eclates/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="/FlashMatik/en/mecanique/eclates/"
+                />
+  </url><url>
     <loc>/FlashMatik/mecanique/bom/</loc>
     <xhtml:link
                 rel="alternate"

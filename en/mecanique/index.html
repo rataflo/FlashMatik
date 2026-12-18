@@ -21,7 +21,7 @@
 </header>
 
 <nav>
-  <a href="/en/" >Home</a>
+  <a href="/FlashMatik/en/" >Home</a>
   
   <a href="/FlashMatik/en/mecanique/" class="active">Mechanics</a>
   
@@ -63,14 +63,14 @@ hands out the print.</p>
 			<tr>
 					<td><strong>ROT</strong></td>
 					<td>Tank carousel (<strong>7 arms / 14 tanks</strong> on the current machine)</td>
-					<td>Standard NEMA17 (salvaged from a Tevo Tarantula)</td>
+					<td>Standard NEMA17 (salvaged from a Tevo Tarantula), mounted on <code>sptNemaRot</code>; 17-tooth pinion in direct mesh, no belt</td>
 					<td>H2010 opto (pin 6)</td>
-					<td>4940 steps/turn; 353/360 steps/position (even/odd)</td>
+					<td>17/105 teeth; 4940 steps/turn; 353/360 steps/position (even/odd)</td>
 			</tr>
 			<tr>
 					<td><strong>Y</strong></td>
 					<td>Carrier: lowers into the tank, agitates, lifts</td>
-					<td>NEMA17 65 Ncm <strong>with brake</strong> (StepperOnline); open belt held by zip ties</td>
+					<td>NEMA17 72 Ncm <strong>with brake</strong> (StepperOnline <strong>17BK05-07</strong>), on <code>sptStepperY</code> at the top left of the column; open belt held by zip ties</td>
 					<td>Endstop (pin 3) + electromagnetic brake (pin 7)</td>
 					<td>1555 steps full travel; 175 agitation steps</td>
 			</tr>
@@ -86,7 +86,7 @@ hands out the print.</p>
 					<td>Stepper-driven utility blade: cuts the strip before development</td>
 					<td><strong>NEMA17 65 Ncm / 2.1 A</strong> (StepperOnline, 60 mm)</td>
 					<td>Endstop (pin 15)</td>
-					<td>40T→20T belt (×2); 220 full steps = travel; MRES=8</td>
+					<td>158-2GT belt 40T→20T (×2), shaft, then cart belt; 220 full steps = travel; MRES=8</td>
 			</tr>
 			<tr>
 					<td><strong>SHUTTER</strong></td>
@@ -121,25 +121,42 @@ turns by one position.</li>
 heated by a <strong>heating belt</strong> (the best option, also from Autofoto
 Barcelona) or by aquarium heaters. Heating is not controlled by the
 firmware. No dryer.</li>
-<li><strong>Arms</strong> (×7, only one modelled in Fusion): each arm has 2 <strong>stainless
+<li><strong>Arms</strong> (×7, all in the Fusion design since v292): each arm has 2 <strong>stainless
 tubes Ø 6 mm</strong> fitted into the single hub <strong>rotArm (<code>sptArms_7</code>)</strong>, after
 being cut to profile with the <code>tools/cutToolForRod</code> jig (standard
 trapezoid utility blade). A <strong>cart</strong> slides on these rods on 2 <strong>LM6UU</strong>
-bearings sandwiched in <code>sptLM6U_Upper/Lower</code>, and carries the <strong>carrier</strong>
-that holds the strip.</li>
+bearings sandwiched in <code>sptLM6U_Upper/Lower</code>, and carries the
+curved arm <code>arm_short</code>; the <strong>carrier</strong> that holds the strip is bolted to
+its outer side. An end stop (<code>stopper_new</code>) closes the end of the tubes:
+with the cart against it, the carrier sits above the tank.
+Each tube is ≈ 98 mm long (measured in the design).</li>
 <li><strong>Opening / closing</strong>: the MG996R servo drives a gear that moves an
 opening lever (<code>armOpener</code>), which opens and closes each arm of the
 carousel.</li>
 <li><strong>All hardware is stainless steel</strong>: RA-4 chemistry is very corrosive, even
 to aluminium. The X/Y aluminium extrusion (500 mm) is varnished, and it is
 best to also give the <strong>stepper motors a coat of spray varnish</strong>: otherwise
-they rust quickly with RA-4.</li>
+they rust quickly with RA-4.
+<img src="../../images/bras-eclate.jpg" alt="Exploded view of an arm"></li>
+</ul>
+<p>Key and other subassemblies: <a href="/FlashMatik/en/mecanique/eclates/">Exploded views</a>.</p>
+<ul>
 <li>Bath order: see <a href="/FlashMatik/en/chimie/">Chemistry</a>.</li>
 <li>Bath time: 25 s (tanks 1/3/…/13) / 20 s (tanks 2/4/…/14), 5 s drip —
 values stored in EEPROM.</li>
 <li>Bearings: <strong>LM6UU</strong> (2 per cart, 14 for the arms) and McMaster ball
 bearings <strong>5972K91 ×3</strong> — details in the <a href="/FlashMatik/en/bom/">BOM</a>.</li>
 </ul>
+<h2 id="cutter-drive">Cutter drive</h2>
+<ol>
+<li>Motor with a <strong>40T</strong> pulley, closed <strong>158-2GT</strong> belt.</li>
+<li><strong>20T</strong> pulley on a Ø 8 mm intermediate shaft, carried by two 608 bearings
+in <code>frame2</code>. The motor mounting slots set the tension.</li>
+<li>Second <strong>20T</strong> pulley on the same shaft, then a long belt pulling the blade
+cart to the opposite pulley, with a smooth tensioner.</li>
+</ol>
+<p><img src="../../images/cutter-eclate.jpg" alt="Exploded view of the cutter"></p>
+<p>Key: <a href="/FlashMatik/en/mecanique/eclates/#cutter">Exploded views</a>.</p>
 <h2 id="printed-parts-current-3dstl-tree">Printed parts (current <code>3D/stl/</code> tree)</h2>
 <p>The files at the root of <code>3D/stl/</code> are <strong>obsolete</strong>; the subfolders are the
 reference:</p>
@@ -177,6 +194,11 @@ reference:</p>
 			</tr>
 	</tbody>
 </table>
+<h2 id="exploded-views">Exploded views</h2>
+<ul>
+<li><a href="/FlashMatik/en/mecanique/eclates/">13 captioned views of the subassemblies</a>: housing, shutter, paper
+feed, cutter, carousel, arm, Y axis, opener, delivery.</li>
+</ul>
 <h2 id="bill-of-materials">Bill of materials</h2>
 <ul>
 <li><a href="/FlashMatik/en/mecanique/bom/">BOM extracted from the Fusion design (91 unique components)</a> —
@@ -185,7 +207,7 @@ McMaster parts already referenced in the design.</li>
 idlers (×5) are printed, the GT2 pulleys are <strong>bought</strong>
 (3764N107/N114/N118).</li>
 </ul>
-<div class="note">To be completed: GT2 belt lengths, exact motor references.
+<div class="note">To be completed: shutter belt length, paper delivery belts, exact motor references.
 Full bill of materials: <a href="../bom/">BOM</a>.</div>
 
 
@@ -195,6 +217,8 @@ Full bill of materials: <a href="../bom/">BOM</a>.</div>
   <li><a href="/FlashMatik/en/mecanique/bom/">BOM — Fusion design v286</a></li>
 
   <li><a href="/FlashMatik/en/mecanique/bom-camera/">Camera BOM — camera v195 design</a></li>
+
+  <li><a href="/FlashMatik/en/mecanique/eclates/">Exploded views</a></li>
 
 </ul>
 

@@ -21,7 +21,7 @@
 </header>
 
 <nav>
-  <a href="/" >Accueil</a>
+  <a href="/FlashMatik/" >Accueil</a>
   
   <a href="/FlashMatik/mecanique/" class="active">Mécanique</a>
   
@@ -63,14 +63,14 @@ le tirage.</p>
 			<tr>
 					<td><strong>ROT</strong></td>
 					<td>Carrousel de cuves (<strong>7 bras / 14 cuves</strong> machine actuelle)</td>
-					<td>NEMA17 standard (récupéré sur une Tevo Tarantula)</td>
+					<td>NEMA17 standard (récupéré sur une Tevo Tarantula), posé sur <code>sptNemaRot</code> ; pignon 17 dents en prise directe, sans courroie</td>
 					<td>Opto H2010 (pin 6)</td>
-					<td>4940 pas/tour ; 353/360 pas/position (pair/impair)</td>
+					<td>17/105 dents ; 4940 pas/tour ; 353/360 pas/position (pair/impair)</td>
 			</tr>
 			<tr>
 					<td><strong>Y</strong></td>
 					<td>Carrier : descente sous bac, agitation, remontage</td>
-					<td>NEMA17 65 Ncm <strong>avec frein</strong> (StepperOnline) ; courroie ouverte tenue par des colliers</td>
+					<td>NEMA17 72 Ncm <strong>avec frein</strong> (StepperOnline <strong>17BK05-07</strong>), sur <code>sptStepperY</code> en haut à gauche de la colonne ; courroie ouverte tenue par des colliers</td>
 					<td>Butée (pin 3) + frein électromécanique (pin 7)</td>
 					<td>1555 pas pleine course ; 175 pas d&rsquo;agitation</td>
 			</tr>
@@ -86,7 +86,7 @@ le tirage.</p>
 					<td>Lame de cutter actionnée par stepper : coupe la bande avant le développement</td>
 					<td><strong>NEMA17 65 Ncm / 2,1 A</strong> (StepperOnline, 60 mm)</td>
 					<td>Butée (pin 15)</td>
-					<td>Courroie 40T→20T (×2) ; 220 pas complets = course ; MRES=8</td>
+					<td>Courroie 158-2GT 40T→20T (×2), arbre, puis courroie du chariot ; 220 pas complets = course ; MRES=8</td>
 			</tr>
 			<tr>
 					<td><strong>SHUTTER</strong></td>
@@ -119,25 +119,42 @@ encore 6/12). À chaque position, la bande descend dans le bac, est agitée
 d&rsquo;une position.</li>
 <li><strong>Bacs</strong> achetés chez <strong>Autofoto Barcelona</strong> ; les 3 bacs chauffés à 35 °C le sont par une <strong>ceinture chauffante</strong> (la meilleure solution, achetée chez Autofoto Barcelona) ou par des résistances d&rsquo;aquarium. Le chauffage n&rsquo;est pas piloté
 par le firmware. Pas de séchoir.</li>
-<li><strong>Bras</strong> (×7, un seul modélisé dans Fusion) : chaque bras a 2 <strong>tubes inox
+<li><strong>Bras</strong> (×7, tous dans le design Fusion depuis la v292) : chaque bras a 2 <strong>tubes inox
 Ø 6 mm</strong> enchâssés dans le moyeu unique <strong>rotArm (<code>sptArms_7</code>)</strong>, après
 découpe au profil avec l&rsquo;outil <code>tools/cutToolForRod</code> (lame de cutter
 standard trapézoïdale). Un <strong>cart</strong> glisse sur ces barres grâce à
 2 <strong>LM6UU</strong> pris en sandwich (<code>sptLM6U_Upper/Lower</code>), et il porte le
-<strong>carrier</strong> qui tient la bande.</li>
+bras courbe <code>arm_short</code>, sur lequel le <strong>carrier</strong> qui tient la bande est
+vissé côté extérieur. Une butée (<code>stopper_new</code>) ferme le bout des tubes :
+chariot contre la butée, le carrier est au-dessus du bac.
+Chaque tube mesure ≈ 98 mm (mesuré dans le design).</li>
 <li><strong>Ouverture / fermeture</strong> : le servo MG996R entraîne un engrenage qui
 actionne un bras d&rsquo;ouverture (<code>armOpener</code>), lequel ouvre et ferme chaque
 bras du carrousel.</li>
 <li><strong>Toute la visserie est en inox</strong> : la chimie RA-4 est très corrosive,
 même pour l&rsquo;aluminium. Le profilé alu de l&rsquo;axe X/Y (500 mm) est recouvert
 d&rsquo;un vernis, et il vaut mieux passer aussi une couche de <strong>vernis en bombe
-sur les moteurs pas à pas</strong> : sinon ils rouillent vite avec le RA-4.</li>
+sur les moteurs pas à pas</strong> : sinon ils rouillent vite avec le RA-4.
+<img src="../images/bras-eclate.jpg" alt="Vue éclatée d’un bras"></li>
+</ul>
+<p>Légende et autres sous-ensembles : <a href="/FlashMatik/mecanique/eclates/">Vues éclatées</a>.</p>
+<ul>
 <li>Affectation des bains : voir <a href="/FlashMatik/chimie/">Chimie</a>.</li>
 <li>Durée de bain : 25 s (bacs 1/3/…/13) / 20 s (bacs 2/4/…/14), égouttage 5 s —
 valeurs dans l&rsquo;EEPROM.</li>
 <li>Roulements : <strong>LM6UU</strong> (2 par cart, 14 pour les bras) et roulements à billes
 McMaster <strong>5972K91 ×3</strong> — détail dans la <a href="/FlashMatik/bom/">BOM</a>.</li>
 </ul>
+<h2 id="transmission-du-cutter">Transmission du cutter</h2>
+<ol>
+<li>Moteur avec poulie <strong>40T</strong>, courroie fermée <strong>158-2GT</strong>.</li>
+<li>Poulie <strong>20T</strong> sur un arbre intermédiaire Ø 8 mm, guidé par deux roulements
+608 dans <code>frame2</code>. Les lumières de fixation du moteur règlent la tension.</li>
+<li>Deuxième poulie <strong>20T</strong> sur le même arbre, puis longue courroie qui tire le
+chariot porte-lame jusqu&rsquo;au galet opposé, avec un galet tendeur lisse.</li>
+</ol>
+<p><img src="../images/cutter-eclate.jpg" alt="Vue éclatée du cutter"></p>
+<p>Légende : <a href="/FlashMatik/mecanique/eclates/#cutter">Vues éclatées</a>.</p>
 <h2 id="pièces-imprimées-arborescence-actuelle-3dstl">Pièces imprimées (arborescence actuelle <code>3D/stl/</code>)</h2>
 <p>Les fichiers racine de <code>3D/stl/</code> sont <strong>obsolètes</strong> ; la référence sont les
 sous-dossiers :</p>
@@ -175,6 +192,11 @@ sous-dossiers :</p>
 			</tr>
 	</tbody>
 </table>
+<h2 id="vues-éclatées">Vues éclatées</h2>
+<ul>
+<li><a href="/FlashMatik/mecanique/eclates/">13 vues légendées des sous-ensembles</a> : boîtier, obturateur, avance
+du papier, cutter, carrousel, bras, axe Y, ouvreur, sortie.</li>
+</ul>
 <h2 id="bill-of-materials">Bill of materials</h2>
 <ul>
 <li><a href="/FlashMatik/mecanique/bom/">BOM extraite du design Fusion (91 composants uniques)</a> — pièces
@@ -183,7 +205,7 @@ McMaster déjà référencées dans le design.</li>
 « PulleyGT2NoTeeth » (×5) sont imprimées, les poulies GT2 <strong>achetées</strong>
 (3764N107/N114/N118).</li>
 </ul>
-<div class="note">À compléter : longueurs des courroies GT2, références
+<div class="note">À compléter : longueur de la courroie de l'obturateur, courroies de la sortie papier, références
 exactes des moteurs. Nomenclature complète : <a href="../bom/">BOM</a>.</div>
 
 
@@ -193,6 +215,8 @@ exactes des moteurs. Nomenclature complète : <a href="../bom/">BOM</a>.</div>
   <li><a href="/FlashMatik/mecanique/bom/">BOM — design Fusion v286</a></li>
 
   <li><a href="/FlashMatik/mecanique/bom-camera/">BOM caméra — design « camera v195 »</a></li>
+
+  <li><a href="/FlashMatik/mecanique/eclates/">Vues éclatées</a></li>
 
 </ul>
 
