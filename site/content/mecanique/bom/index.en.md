@@ -7,6 +7,8 @@ weight: 20
 
 > Extracted via the fusion360 MCP (list_components). Normalised names (mirror/vN suffixes removed); qty = number of instances in the assembly.
 > Total instances: 183 — unique names: 91
+>
+> Inventory frozen at this version. Added since (SelfimatikV2 v292, camera v197): 7 arms, Y motor with brake, rotation pinion, cutter drive and belts. See the project BOM.
 
 | Name (normalised) | Qty | Detected ref |
 |---|---:|---|

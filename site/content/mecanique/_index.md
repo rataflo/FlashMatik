@@ -14,10 +14,10 @@ le tirage.
 
 | Axe | Rôle | Moteur | Recadrage (home) | Valeurs clés |
 |---|---|---|---|---|
-| **ROT** | Carrousel de cuves (**7 bras / 14 cuves** machine actuelle) | NEMA17 standard (récupéré sur une Tevo Tarantula) | Opto H2010 (pin 6) | 4940 pas/tour ; 353/360 pas/position (pair/impair) |
-| **Y** | Carrier : descente sous bac, agitation, remontage | NEMA17 65 Ncm **avec frein** (StepperOnline) ; courroie ouverte tenue par des colliers | Butée (pin 3) + frein électromécanique (pin 7) | 1555 pas pleine course ; 175 pas d'agitation |
+| **ROT** | Carrousel de cuves (**7 bras / 14 cuves** machine actuelle) | NEMA17 standard (récupéré sur une Tevo Tarantula), posé sur `sptNemaRot` ; pignon 17 dents en prise directe, sans courroie | Opto H2010 (pin 6) | 17/105 dents ; 4940 pas/tour ; 353/360 pas/position (pair/impair) |
+| **Y** | Carrier : descente sous bac, agitation, remontage | NEMA17 72 Ncm **avec frein** (StepperOnline **17BK05-07**), sur `sptStepperY` en haut à gauche de la colonne ; courroie ouverte tenue par des colliers | Butée (pin 3) + frein électromécanique (pin 7) | 1555 pas pleine course ; 175 pas d'agitation |
 | **PAPER** | Avance du papier depuis le rouleau (boîte papier), synchronisée par courroie avec le feed down | NEMA17 65 Ncm (StepperOnline) | Opto papier (pin 18) | Train 20T/60T (×3/2) ; 1797/3651/5361 pas (bande 20,0 cm) |
-| **SCISSOR** | Lame de cutter actionnée par stepper : coupe la bande avant le développement | **NEMA17 65 Ncm / 2,1 A** (StepperOnline, 60 mm) | Butée (pin 15) | Courroie 40T→20T (×2) ; 220 pas complets = course ; MRES=8 |
+| **SCISSOR** | Lame de cutter actionnée par stepper : coupe la bande avant le développement | **NEMA17 65 Ncm / 2,1 A** (StepperOnline, 60 mm) | Butée (pin 15) | Courroie 158-2GT 40T→20T (×2), arbre, puis courroie du chariot ; 220 pas complets = course ; MRES=8 |
 | **SHUTTER** | Obturateur (temps d'exposition) | NEMA17 65 Ncm (StepperOnline) | Microswitch (pin 14) | 215 pas/tour |
 | **EXIT** | Sortie papier en fin de développement — **Arduino UNO** | NEMA17 (UNO, STEP 8 / DIR 9) | — | Firmware DeliveryUnit, départ par la pin 2 de la Mega |
 | **SERVO** | Ouverture / fermeture des bras (pin 11) | Servo (MG996R) | Positions EEPROM | idle/open/close ≈ 10…140 |
@@ -30,12 +30,15 @@ le tirage.
   d'une position.
 - **Bacs** achetés chez **Autofoto Barcelona** ; les 3 bacs chauffés à 35 °C le sont par une **ceinture chauffante** (la meilleure solution, achetée chez Autofoto Barcelona) ou par des résistances d'aquarium. Le chauffage n'est pas piloté
   par le firmware. Pas de séchoir.
-- **Bras** (×7, un seul modélisé dans Fusion) : chaque bras a 2 **tubes inox
+- **Bras** (×7, tous dans le design Fusion depuis la v292) : chaque bras a 2 **tubes inox
   Ø 6 mm** enchâssés dans le moyeu unique **rotArm (`sptArms_7`)**, après
   découpe au profil avec l'outil `tools/cutToolForRod` (lame de cutter
   standard trapézoïdale). Un **cart** glisse sur ces barres grâce à
   2 **LM6UU** pris en sandwich (`sptLM6U_Upper/Lower`), et il porte le
-  **carrier** qui tient la bande.
+  bras courbe `arm_short`, sur lequel le **carrier** qui tient la bande est
+  vissé côté extérieur. Une butée (`stopper_new`) ferme le bout des tubes :
+  chariot contre la butée, le carrier est au-dessus du bac.
+  Chaque tube mesure ≈ 98 mm (mesuré dans le design).
 - **Ouverture / fermeture** : le servo MG996R entraîne un engrenage qui
   actionne un bras d'ouverture (`armOpener`), lequel ouvre et ferme chaque
   bras du carrousel.
@@ -43,11 +46,27 @@ le tirage.
   même pour l'aluminium. Le profilé alu de l'axe X/Y (500 mm) est recouvert
   d'un vernis, et il vaut mieux passer aussi une couche de **vernis en bombe
   sur les moteurs pas à pas** : sinon ils rouillent vite avec le RA-4.
+![Vue éclatée d'un bras](../images/bras-eclate.jpg)
+
+Légende et autres sous-ensembles : [Vues éclatées](eclates/).
+
 - Affectation des bains : voir [Chimie](../chimie/).
 - Durée de bain : 25 s (bacs 1/3/…/13) / 20 s (bacs 2/4/…/14), égouttage 5 s —
   valeurs dans l'EEPROM.
 - Roulements : **LM6UU** (2 par cart, 14 pour les bras) et roulements à billes
   McMaster **5972K91 ×3** — détail dans la [BOM](../bom/).
+
+## Transmission du cutter
+
+1. Moteur avec poulie **40T**, courroie fermée **158-2GT**.
+2. Poulie **20T** sur un arbre intermédiaire Ø 8 mm, guidé par deux roulements
+   608 dans `frame2`. Les lumières de fixation du moteur règlent la tension.
+3. Deuxième poulie **20T** sur le même arbre, puis longue courroie qui tire le
+   chariot porte-lame jusqu'au galet opposé, avec un galet tendeur lisse.
+
+![Vue éclatée du cutter](../images/cutter-eclate.jpg)
+
+Légende : [Vues éclatées](eclates/#cutter).
 
 ## Pièces imprimées (arborescence actuelle `3D/stl/`)
 
@@ -63,6 +82,11 @@ sous-dossiers :
 | `common/` | Tiges d'engrenage, rouleaux renforcés, support résistance |
 | `tests/`, `tools/` | Pièces de test et outillage |
 
+## Vues éclatées
+
+- [13 vues légendées des sous-ensembles](eclates/) : boîtier, obturateur, avance
+  du papier, cutter, carrousel, bras, axe Y, ouvreur, sortie.
+
 ## Bill of materials
 
 - [BOM extraite du design Fusion (91 composants uniques)](bom/) — pièces
@@ -71,5 +95,5 @@ sous-dossiers :
   « PulleyGT2NoTeeth » (×5) sont imprimées, les poulies GT2 **achetées**
   (3764N107/N114/N118).
 
-<div class="note">À compléter : longueurs des courroies GT2, références
+<div class="note">À compléter : longueur de la courroie de l'obturateur, courroies de la sortie papier, références
 exactes des moteurs. Nomenclature complète : <a href="../bom/">BOM</a>.</div>

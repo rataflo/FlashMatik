@@ -20,7 +20,7 @@
 </header>
 
 <nav>
-  <a href="{{ "/" | relLangURL }}" {{ if or (eq .Kind "home") (eq .Section "") }}class="active"{{ end }}>{{ i18n "home" }}</a>
+  <a href="{{ site.Home.RelPermalink }}" {{ if or (eq .Kind "home") (eq .Section "") }}class="active"{{ end }}>{{ i18n "home" }}</a>
   {{ range slice "mecanique" "electronique" "logiciel" "chimie" "modeles" "bom" "documents" }}
   <a href="{{ printf "%s/" . | relLangURL }}" {{ if eq $.Section . }}class="active"{{ end }}>{{ i18n . }}</a>
   {{ end }}

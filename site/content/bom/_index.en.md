@@ -41,7 +41,7 @@ tooling.
 |---|---|
 | **Carousel** `spider/` | `tankDisc`, `sptArms_7` (7-arm hub), `sptStructSpider`, `fix_bearing_sptArm`, `spacerForTankDisc`, `carriageSlider`, `sptNemaRot`, `sptStepperY`, `sptMSwitchSpider`, `sptH2010`, `stopper_new`, `riser`, `bulbcase`, `posPen_vertical` |
 | **Arm hub** `spider/` | **rotArm = `sptArms_7`**, a **single** part: the 14 stainless tubes (2 per arm) fit into it, and the rest of each arm mounts on it. ✔ |
-| **Arms ×7** `spider/` | Per arm: 2 stainless tubes fitted into `sptArms_7`, 1 cart sliding on these rods = `sptLM6U_Upper_tight_1mm` + `sptLM6U_Lower_tight_1mm` (2 LM6UU sandwiched), 1 `carrier` holding the strip (variant `carrier_gap` / `_Min1mm` / `_Min1mm_gap1mm`?). The Fusion design only models **one**: print everything **×7**. ✔ |
+| **Arms ×7** `spider/` | Per arm: 2 stainless tubes fitted into `sptArms_7`, 1 cart sliding on these rods = `sptLM6U_Upper_tight_1mm` + `sptLM6U_Lower_tight_1mm` (2 LM6UU sandwiched), 1 `carrier` holding the strip = `carrier_Min1mm_gap1mm`, bolted to the outside of the curved arm `arm_short`, 1 `stopper_new` end stop on the tubes with its `posPen_vertical`. All 7 arms are in the Fusion design (v292): print everything **×7**. ✔ |
 | **Arm opening** `spider/openCloseMechanism/` | `cartWithGear`, `gear`, `sptRod`, `sptServo`. The servo drives a gear that moves an opening lever (`armOpener`): it opens and closes each arm as it passes. |
 | **Tooling** `tools/` | `cutToolForRod`: jig to cut each stainless tube to the profile that fits into `sptArms_7`. It uses a **standard trapezoid utility blade**. ✔ |
 | **Camera** `camera/` | `upFront`, `downFront`, `backUp`, `backDown`, `plaqueObturateur`, `bagueObturateur`, `obturator`, `sptBearingShutter`, `endstopShutter`, `sptZZ6008`, `sptMirror`, `sptObjectif1`, `paperBoxSpt`, `structPaperFeeder`, `trappePaperFeeder`, `knobPaper` |
@@ -56,7 +56,7 @@ tooling.
 | Axis | Motor | Qty | Status |
 |---|---|---:|---|
 | SHUTTER, PAPER, SCISSOR (cutter) | "Large" StepperOnline NEMA17 **17HS24-2104S**: 65 Ncm, 2.1 A, 42 × 42 × 60 mm | 3 | ✔ model (the largest StepperOnline NEMA17), ≈ part number |
-| Y (carriage) | Same motor **with brake**: StepperOnline **17HS24-2104D-B025** (0.65 Nm, 0.25 Nm power-off brake, 24 V 5 W) | 1 | ✔ brake, ≈ part number |
+| Y (carriage) | NEMA17 **with brake**: StepperOnline [**17BK05-07**](https://www.omc-stepperonline.com/p-series-nema-17-stepper-motor-72ncm-101-98oz-in-with-electromagnetic-brake-17bk05-07) (0.72 Nm, 2.0 A, 24 V 0.5 Nm brake); 42.2 × 42.2 × 60.1 mm + 32 mm brake, shaft Ø 5 × 24 mm ([drawing](https://www.oyostepper.com/images/upload/File/17BK05-07.pdf)) | 1 | ✔ part number |
 | ROT (carousel) | Standard NEMA17 salvaged from a Tevo Tarantula: **17HD40005-22B** (Busheng, 40 mm) according to the community | 1 | ≈ part number (read the motor label) |
 | EXIT (UNO) | NEMA17 + driver controlled by STEP 8 / DIR 9 / EN 7 / M0-M1 | 1 | **?** part numbers |
 | Arms | **MG996R** servo | 1 | ✔ |
@@ -74,15 +74,20 @@ the MKS GEN_L this is most likely the **HE1** MOSFET output at 24 V
 | Item | Detail | Status |
 |---|---|---|
 | Belts | **GT2 6 mm** | ✔ |
-| Y-axis belt | **Open** belt, held on the carriage by plastic zip ties | ✔ (length?) |
-| Other belts | Closed loops: PAPER (20T/60T), cutter (40T→20T), shutter | lengths **?** |
-| Bought GT2 pulleys | McMaster 3764N107 ×2, 3764N114 (40T), 3764N118 (60T) | ≈ (from the design) |
+| Y-axis belt | **Open** belt, held on the carriage by plastic zip ties. Loop ≈ 980 mm (calculated): allow a little over 1 m | ✔, ≈ length |
+| Cutter, motor → shaft | Closed loop **158-2GT** (158 mm), 40T → 20T | ✔ (belt marking) |
+| Cutter, shaft → blade cart | Long belt 20T → 20T, ≈ 426 mm (calculated) | ≈ length |
+| PAPER | Closed loop 20T → 60T, ≈ 200 mm (calculated) | ≈ length |
+| Shutter | Closed loop | length **?** |
+| Carousel rotation | **No belt**: **17-tooth** pinion (5 mm bore) on the motor, meshing directly with the 105-tooth ring of `sptArms_7` | ✔ 17 teeth, module **?** |
+| Bought GT2 pulleys | 20T, 8 mm bore (McMaster 3764N107) ×3 for the cutter; 40T (3764N114) ×1 for the cutter motor; 60T (3764N118) ×1 for the paper; 20T, 5 mm bore ×2 for the Y and PAPER motors. Shutter not counted | ≈ (from the design) |
 | Smooth idlers | `PulleyGT2NoTeeth` ×5, printed | ✔ |
-| Linear bearings | **LM6UU**: 2 per cart × 7 arms = **14**, plus those of the Y carriage / rail (≈ 8 in the design for a single arm + the rest) | ✔ 14 for the arms, total ≈ |
-| Bearings | McMaster 5972K91 ×3; **6008 ZZ** shutter bearing (`sptZZ6008`) | ≈ |
-| Arm rods | **Stainless Ø 6 mm**, 2 per arm = **14 rods** ≈ 314 mm (length measured in the design), fitted into `sptArms_7` after cutting to profile with `cutToolForRod` | ✔ qty, ≈ length |
-| Other Ø 6 mm rods | 2 × 173 mm (cutter), 2 × 157 mm (rail), measured in the design. **Stainless** | ≈ |
+| Linear bearings | **LM6UU**: 2 per cart × 7 arms = **14**, plus those of the Y carriage / rail (≈ 8 in the design) | ✔ 14 for the arms, total ≈ |
+| Bearings | McMaster 5972K91 ×3; **608** (8 × 22 × 7) ×2 for the cutter shaft; **6008 ZZ** shutter bearing (`sptZZ6008`) | ≈ |
+| Arm rods | **Stainless Ø 6 mm**, 2 per arm = **14 rods** of ≈ **98 mm** (length measured in the v292 design, i.e. ≈ 1.4 m of tube plus cuts), fitted into `sptArms_7` after cutting to profile with `cutToolForRod` | ✔ qty, ≈ length |
+| Other Ø 6 mm rods | 2 × 173 mm (cutter); 2 rods of ≈ 317 mm for the opener (`armOpener`), Ø 6 mm to be confirmed. Measured in the design. **Stainless** | ≈ |
 | Ø 8 mm rod | `gearRod8mm` | length **?** |
+| Cutter intermediate shaft | Ø 8 mm, ≈ 63 mm (measured in the design) | ≈ |
 | X/Y aluminium extrusion | **500 mm**, **varnished** to protect it from the chemistry (McMaster 5537T911 in the design) | ✔ length, profile? |
 | Scissor blade | McMaster 38755A32 utility blade | ✔ (design) |
 | `cutToolForRod` blade | Standard trapezoid utility blade | ✔ |

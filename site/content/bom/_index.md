@@ -42,7 +42,7 @@ l'outillage de montage.
 |---|---|
 | **Carrousel** `spider/` | `tankDisc`, `sptArms_7` (moyeu à 7 bras), `sptStructSpider`, `fix_bearing_sptArm`, `spacerForTankDisc`, `carriageSlider`, `sptNemaRot`, `sptStepperY`, `sptMSwitchSpider`, `sptH2010`, `stopper_new`, `riser`, `bulbcase`, `posPen_vertical` |
 | **Moyeu des bras** `spider/` | **rotArm = `sptArms_7`**, pièce **unique** : les 14 tubes inox (2 par bras) s'y enchâssent, et tout le reste du bras vient dessus. ✔ |
-| **Bras ×7** `spider/` | Par bras : 2 tubes inox enchâssés dans `sptArms_7`, 1 cart qui glisse sur ces barres = `sptLM6U_Upper_tight_1mm` + `sptLM6U_Lower_tight_1mm` (2 LM6UU pris en sandwich), 1 `carrier` qui porte la bande (variante `carrier_gap` / `_Min1mm` / `_Min1mm_gap1mm` ?). Le design Fusion n'en modélise qu'**un seul** : il faut tout imprimer **×7**. ✔ |
+| **Bras ×7** `spider/` | Par bras : 2 tubes inox enchâssés dans `sptArms_7`, 1 cart qui glisse sur ces barres = `sptLM6U_Upper_tight_1mm` + `sptLM6U_Lower_tight_1mm` (2 LM6UU pris en sandwich), 1 `carrier` qui porte la bande = `carrier_Min1mm_gap1mm`, vissé à l'extérieur du bras courbe `arm_short`, 1 butée `stopper_new` au bout des tubes avec son `posPen_vertical`. Les 7 bras sont dans le design Fusion (v292) : il faut tout imprimer **×7**. ✔ |
 | **Ouverture des bras** `spider/openCloseMechanism/` | `cartWithGear`, `gear`, `sptRod`, `sptServo`. Le servo entraîne un engrenage qui actionne un bras d'ouverture (`armOpener`) : il ouvre et ferme chaque bras quand celui-ci passe devant. |
 | **Outillage** `tools/` | `cutToolForRod` : gabarit pour couper chaque tube inox au profil d'enchâssement dans `sptArms_7`. Il utilise une **lame de cutter standard trapézoïdale**. ✔ |
 | **Caméra** `camera/` | `upFront`, `downFront`, `backUp`, `backDown`, `plaqueObturateur`, `bagueObturateur`, `obturator`, `sptBearingShutter`, `endstopShutter`, `sptZZ6008`, `sptMirror`, `sptObjectif1`, `paperBoxSpt`, `structPaperFeeder`, `trappePaperFeeder`, `knobPaper` |
@@ -57,7 +57,7 @@ l'outillage de montage.
 | Axe | Moteur | Qté | Statut |
 |---|---|---:|---|
 | SHUTTER, PAPER, SCISSOR (cutter) | NEMA17 « grand modèle » StepperOnline **17HS24-2104S** : 65 Ncm, 2,1 A, 42 × 42 × 60 mm | 3 | ✔ modèle (le plus gros NEMA17 StepperOnline), ≈ référence |
-| Y (chariot) | Le même moteur **avec frein** : StepperOnline **17HS24-2104D-B025** (0,65 Nm, frein à manque de courant 0,25 Nm, 24 V 5 W) | 1 | ✔ frein, ≈ référence |
+| Y (chariot) | NEMA17 **avec frein** : StepperOnline [**17BK05-07**](https://www.omc-stepperonline.com/p-series-nema-17-stepper-motor-72ncm-101-98oz-in-with-electromagnetic-brake-17bk05-07) (0,72 Nm, 2,0 A, frein 24 V 0,5 Nm) ; 42,2 × 42,2 × 60,1 mm + 32 mm de frein, axe Ø 5 × 24 mm ([plan](https://www.oyostepper.com/images/upload/File/17BK05-07.pdf)) | 1 | ✔ référence |
 | ROT (carrousel) | NEMA17 standard récupéré sur une Tevo Tarantula : **17HD40005-22B** (Busheng, 40 mm) d'après la communauté | 1 | ≈ référence (lire l'étiquette du moteur) |
 | EXIT (UNO) | NEMA17 + driver piloté par STEP 8 / DIR 9 / EN 7 / M0-M1 | 1 | **?** références |
 | Bras | Servo **MG996R** | 1 | ✔ |
@@ -75,15 +75,20 @@ la pin 7. Sur la MKS GEN_L, c'est a priori la sortie MOSFET **HE1** en 24 V
 | Élément | Détail | Statut |
 |---|---|---|
 | Courroies | **GT2 6 mm** | ✔ |
-| Courroie axe Y | Courroie **ouverte**, tenue par des colliers plastiques sur le chariot | ✔ (longueur ?) |
-| Autres courroies | Boucles fermées : PAPER (20T/60T), cutter (40T→20T), obturateur | longueurs **?** |
-| Poulies GT2 achetées | McMaster 3764N107 ×2, 3764N114 (40T), 3764N118 (60T) | ≈ (d'après le design) |
+| Courroie axe Y | Courroie **ouverte**, tenue par des colliers plastiques sur le chariot. Boucle ≈ 980 mm (calculée) : prévoir un peu plus de 1 m | ✔, ≈ longueur |
+| Cutter, moteur → arbre | Boucle fermée **158-2GT** (158 mm), 40T → 20T | ✔ (marquage de la courroie) |
+| Cutter, arbre → chariot porte-lame | Longue courroie 20T → 20T, ≈ 426 mm (calculée) | ≈ longueur |
+| PAPER | Boucle fermée 20T → 60T, ≈ 200 mm (calculée) | ≈ longueur |
+| Obturateur | Boucle fermée | longueur **?** |
+| Rotation du carrousel | **Pas de courroie** : pignon **17 dents** (alésage 5 mm) sur le moteur, en prise directe sur la couronne de 105 dents de `sptArms_7` | ✔ 17 dents, module **?** |
+| Poulies GT2 achetées | 20T alésage 8 mm (McMaster 3764N107) ×3 pour le cutter ; 40T (3764N114) ×1 pour le moteur du cutter ; 60T (3764N118) ×1 pour le papier ; 20T alésage 5 mm ×2 pour les moteurs Y et PAPER. Obturateur non compté | ≈ (d'après le design) |
 | Poulies lisses | `PulleyGT2NoTeeth` ×5, imprimées | ✔ |
-| Douilles à billes | **LM6UU** : 2 par cart × 7 bras = **14**, plus celles du chariot Y / du rail (≈ 8 dans le design pour un seul bras + le reste) | ✔ 14 pour les bras, total ≈ |
-| Roulements | McMaster 5972K91 ×3 ; roulement **6008 ZZ** de l'obturateur (`sptZZ6008`) | ≈ |
-| Barres des bras | **Inox Ø 6 mm**, 2 par bras = **14 barres** ≈ 314 mm (longueur mesurée dans le design), enchâssées dans `sptArms_7` après découpe au profil avec `cutToolForRod` | ✔ qté, ≈ longueur |
-| Autres tiges Ø 6 mm | 2 × 173 mm (coupe), 2 × 157 mm (rail), mesurées dans le design. **En inox** | ≈ |
+| Douilles à billes | **LM6UU** : 2 par cart × 7 bras = **14**, plus celles du chariot Y / du rail (≈ 8 dans le design) | ✔ 14 pour les bras, total ≈ |
+| Roulements | McMaster 5972K91 ×3 ; **608** (8 × 22 × 7) ×2 pour l'arbre du cutter ; roulement **6008 ZZ** de l'obturateur (`sptZZ6008`) | ≈ |
+| Barres des bras | **Inox Ø 6 mm**, 2 par bras = **14 barres** de ≈ **98 mm** (longueur mesurée dans le design v292, soit ≈ 1,4 m de tube plus les coupes), enchâssées dans `sptArms_7` après découpe au profil avec `cutToolForRod` | ✔ qté, ≈ longueur |
+| Autres tiges Ø 6 mm | 2 × 173 mm (coupe) ; 2 barres de ≈ 317 mm pour l'ouvreur (`armOpener`), Ø 6 mm à confirmer. Mesurées dans le design. **En inox** | ≈ |
 | Tige Ø 8 mm | `gearRod8mm` | longueur **?** |
+| Arbre intermédiaire du cutter | Ø 8 mm, ≈ 63 mm (mesuré dans le design) | ≈ |
 | Profilé alu de l'axe X/Y | **500 mm**, **recouvert d'un vernis** pour le protéger de la chimie (McMaster 5537T911 dans le design) | ✔ longueur, section ? |
 | Lame de la cisaille | Lame de cutter McMaster 38755A32 | ✔ (design) |
 | Lame de l'outil `cutToolForRod` | Lame de cutter standard trapézoïdale | ✔ |

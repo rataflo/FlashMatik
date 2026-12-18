@@ -117,18 +117,18 @@ chimie (7 bras, 14 bacs de 2,25 L), puis l'unité de sortie la restitue.
 
 | Axe | Rôle | Moteur | Recadrage (home) | Valeurs clés |
 |---|---|---|---|---|
-| **ROT** | Carrousel de cuves (**7 bras / 14 cuves** machine actuelle ; manuel V1.0 = 6 bras / 12 bacs) | NEMA17 | Opto H2010 (pin 6) | 4940 pas/tour ; 353 (pair) / 360 (impair, valeur machine) pas/position |
-| **Y** | Carrier : descente sous bac, agitation, remontage | NEMA17 | Butée (pin 3) + frein électromécanique (pin 7) | 1555 pas pleine course ; 175 pas d'agitation ; 102 pas en sortie |
+| **ROT** | Carrousel de cuves (**7 bras / 14 cuves** machine actuelle ; manuel V1.0 = 6 bras / 12 bacs) | NEMA17 sur `sptNemaRot`, pignon 17 dents en prise directe sur la couronne 105 dents de `sptArms_7` (pas de courroie) | Opto H2010 (pin 6) | 4940 pas/tour ; 353 (pair) / 360 (impair, valeur machine) pas/position |
+| **Y** | Carrier : descente sous bac, agitation, remontage | NEMA17 avec frein, sur `sptStepperY` (haut gauche de la colonne) | Butée (pin 3) + frein électromécanique (pin 7) | 1555 pas pleine course ; 175 pas d'agitation ; 102 pas en sortie |
 | **PAPER** | Avance du papier depuis le rouleau (boîte papier), train 20T/60T (×3/2), synchronisée par courroie avec le feed down | NEMA17 | Opto papier (pin 18) | 1797 / 3651 / 5361 pas (bande 20,0 cm, série 20/20,3 — EEPROM) |
-| **SCISSOR** | **Lame de cutter** actionnée par stepper (feed down) : coupe la bande avant le développement | **NEMA17 65 Ncm / 2,1 A** (StepperOnline, 60 mm), courroie 40T→20T (×2) | Butée (pin 15) | **220 pas complets** = course machine ; MRES=8 forcé |
+| **SCISSOR** | **Lame de cutter** actionnée par stepper (feed down) : coupe la bande avant le développement | **NEMA17 65 Ncm / 2,1 A** (StepperOnline, 60 mm), courroie 158-2GT 40T→20T (×2), arbre Ø 8 sur 2 roulements 608, puis courroie 20T du chariot porte-lame | Butée (pin 15) | **220 pas complets** = course machine ; MRES=8 forcé |
 | **SHUTTER** | Obturateur (temps d'exposition) | NEMA17 | Microswitch (pin 14) | 215 pas/tour |
 | **EXIT** | Sortie papier fin de développement — **Arduino UNO** (DeliveryUnit) | NEMA17 (UNO, STEP 8 / DIR 9) | — | cf. `src/DeliveryUnit/` ; départ par la pin 2 de la Mega |
 | **SERVO** | **Ouverture / fermeture des bras** (pin 11) | Servo MG996R | Positions EEPROM | idle/open/close (10…140) |
 
 Autres éléments :
-- **Bras** (×7, un seul modélisé dans Fusion) : 2 tubes inox Ø 6 par bras, enchâssés dans le
+- **Bras** (×7, tous dans Fusion depuis SelfimatikV2 v292) : 2 tubes inox Ø 6 par bras (≈ 98 mm), enchâssés dans le
   moyeu unique rotArm = `sptArms_7` (découpe au profil avec `3D/stl/tools/cutToolForRod`, lame de cutter trapézoïdale), cart à 2 LM6UU pris en sandwich
-  qui glisse sur les barres et porte le carrier. Ouverture / fermeture : servo → engrenage →
+  qui glisse sur les barres et porte `arm_short`, avec le carrier (`carrier_Min1mm_gap1mm`) vissé côté extérieur ; butée `stopper_new` au bout. Ouverture / fermeture : servo → engrenage →
   bras d'ouverture (`armOpener`). **Toute la visserie est en inox** (RA-4 corrosive, même pour l'alu) ; profilé alu X/Y de 500 mm verni ; moteurs pas à pas
   à protéger par une couche de vernis en bombe (ils rouillent vite avec le RA-4).
 - **Bacs de chimie** : 14 bacs de **2,25 L** achetés chez Autofoto Barcelona ; 3 bacs chauffés
@@ -155,8 +155,8 @@ Autres éléments :
 | Supervision | **Raspberry Pi** (modèle : à préciser), câblé en USB à la carte principale via connecteur optique d'isolement |
 | Drivers stepper | **TMC2226** DIP-8, R_SENSE 110 mΩ, UART (cœur de registres TMC2208) |
 | Courant max / driver | IRUN=31 → **1,77 A RMS / 2,5 A peak** (R_SENSE 0,11) |
-| Moteurs | **NEMA17** partout : SHUTTER, PAPER et SCISSOR = plus gros NEMA17 StepperOnline (65 Ncm, 2,1 A, ≈ 17HS24-2104S) ; Y = même moteur **avec frein** (≈ 17HS24-2104D-B025, frein 24 V sur la pin 7) ; ROT = NEMA17 standard récupéré sur une Tevo Tarantula |
-| Courroies | GT2 6 mm ; axe Y en courroie ouverte tenue par des colliers sur le chariot, les autres en boucles fermées |
+| Moteurs | **NEMA17** partout : SHUTTER, PAPER et SCISSOR = plus gros NEMA17 StepperOnline (65 Ncm, 2,1 A, ≈ 17HS24-2104S) ; Y = StepperOnline **17BK05-07** avec frein (72 Ncm, 2,0 A, frein 24 V 0,5 Nm sur la pin 7) ; ROT = NEMA17 standard récupéré sur une Tevo Tarantula |
+| Courroies | GT2 6 mm ; axe Y en courroie ouverte tenue par des colliers sur le chariot, boucle ≈ 980 mm ; cutter 158-2GT + ≈ 426 mm ; papier ≈ 200 mm ; obturateur à mesurer ; aucune courroie sur la rotation (longueurs ≈ calculées d'après le modèle) |
 | Visserie | M3 six pans creux (trous Ø 3,2) dans des inserts à chaud (trous Ø 4,2) ; M5 pour les grosses pièces sur la structure (à confirmer) |
 | Impression 3D | Creality K2 Plus, PETG noir, profil « Strength », couche 0,2 mm, buse 0,4 mm |
 | Affichage local | LCD **20×4** + encodeur rotatif |

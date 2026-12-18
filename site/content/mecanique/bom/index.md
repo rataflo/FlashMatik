@@ -7,6 +7,8 @@ weight: 20
 
 > Extrait via MCP fusion360 (list_components). Noms normalisés (suffixes miroir/vN retirés) ; qte = nombre d'instances dans l'assemblage.
 > Total instances : 183 — noms uniques : 91
+>
+> Inventaire figé à cette version. Depuis (SelfimatikV2 v292, camera v197) : 7 bras, moteur Y avec frein, pignon de rotation, transmission du cutter et courroies. Voir la BOM du projet.
 
 | Nom (normalisé) | Qté | Réf détectée |
 |---|---:|---|

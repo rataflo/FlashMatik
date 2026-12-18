@@ -6,17 +6,18 @@ ref: "05"
 
 ## Source de vérité
 
-- **Fusion 360** (cloud) : design principal « **SelfimatikV2 v286** »
-  (183 composants, 564 corps) + design « **camera v195** » (module photo).
+- **Fusion 360** (cloud) : design principal « **SelfimatikV2 v292** »
+  (209 composants, 730 corps) + design « **camera v197** » (module photo).
+- Illustrations : [vues éclatées](../mecanique/eclates/).
 - Le dépôt git contient les **exports** : STEP, STL, DXF.
 
 ## Exports STEP (dans cette doc)
 
 | Fichier | Contenu | Taille |
 |---|---|---|
-| [SelfimatikV2_v286.step](../models/SelfimatikV2_v286.step) | Assemblage complet de la machine | 34 Mo |
-| [camera_v2.step](../models/camera_v2.step) | Module photo « camera v195 » : caméra, obturateur, avance papier, cutter (66 composants) | 3,5 Mo |
-| [camera.step](../models/camera.step) | ⚠️ Export antérieur (oct.), remplacé par camera_v2 | 10 Mo |
+| [SelfimatikV2_v292.step.zip](../models/SelfimatikV2_v292.step.zip) | Assemblage complet de la machine : 7 bras, moteurs Y et rotation en place, courroies Y, cutter et papier | 14 Mo (79 Mo décompressé) |
+| [camera_v197.step](../models/camera_v197.step) | Module photo « camera v197 » : caméra, obturateur, avance papier, cutter et sa transmission (72 composants) | 9 Mo |
+| [camera.step](../models/camera.step) | ⚠️ Export antérieur (oct.), remplacé par camera_v197 | 10 Mo |
 | [exit.step](../models/exit.step) | Sortie papier (exit board) | 3 Mo |
 | [sptH2010.step](../models/sptH2010.step) | Support capteur optique H2010 | 42 Ko |
 

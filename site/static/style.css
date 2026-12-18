@@ -381,3 +381,5 @@ hr { border: none; border-top: 1px dashed var(--line-soft); margin: 24px 0; }
   border-bottom: 1px solid var(--line);
 }
 .disclaimer a { color: #1a1a1a; font-weight: 600; }
+
+main img { max-width: 100%; height: auto; }
