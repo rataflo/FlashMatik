@@ -84,6 +84,7 @@ the MKS GEN_L this is most likely the **HE1** MOSFET output at 24 V
 | Smooth idlers | `PulleyGT2NoTeeth` ×5, printed | ✔ |
 | Linear bearings | **LM6UU**: 2 per cart × 7 arms = **14**, plus those of the Y carriage / rail (≈ 8 in the design) | ✔ 14 for the arms, total ≈ |
 | Bearings | McMaster 5972K91 ×3; **608** (8 × 22 × 7) ×2 for the cutter shaft; **6008 ZZ** shutter bearing (`sptZZ6008`) | ≈ |
+| Arm magnets | Rectangular, **1 mm thick**. 4 slots per arm in the design (hub, cart ×2, arm tip) = **28**. Slot ≈ 21 × 11.5 mm, so probably 20 × 10 × 1 mm magnets | ✔ thickness, ≈ size and quantity |
 | Arm rods | **Stainless Ø 6 mm**, 2 per arm = **14 rods** of ≈ **98 mm** (length measured in the v292 design, i.e. ≈ 1.4 m of tube plus cuts), fitted into `sptArms_7` after cutting to profile with `cutToolForRod` | ✔ qty, ≈ length |
 | Other Ø 6 mm rods | 2 × 173 mm (cutter); 2 rods of ≈ 317 mm for the opener (`armOpener`), Ø 6 mm to be confirmed. Measured in the design. **Stainless** | ≈ |
 | Ø 8 mm rod | `gearRod8mm` | length **?** |

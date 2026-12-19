@@ -7,14 +7,7 @@ Vues tirées du modèle Fusion 360 (SelfimatikV2 v292, camera v197). Dans les
 vues éclatées, les pièces sont écartées pour montrer le montage ; les couleurs servent seulement à les
 distinguer. Les noms `en code` sont ceux des pièces dans Fusion 360.
 
-## La machine en mouvement
-
-Un cycle simplifié, tiré du modèle et des courses du firmware : course de
-311 mm, agitation de 35 mm, rotation d'un bac (25,7°). Les vitesses ne sont pas
-réelles. L'ouverture des bras et l'attente entre les bains ne sont pas montrées.
-Les bacs et la sortie sont transparents pour laisser voir les bandes.
-
-![Machine en mouvement](../../images/mouvements-fr.gif)
+Pour voir la machine bouger : [Animations](../animations/).
 
 ## Machine complète
 

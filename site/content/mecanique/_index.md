@@ -39,13 +39,21 @@ le tirage.
   vissé côté extérieur. Une butée (`stopper_new`) ferme le bout des tubes :
   chariot contre la butée, le carrier est au-dessus du bac.
   Chaque tube mesure ≈ 98 mm (mesuré dans le design).
-- **Ouverture / fermeture** : le servo MG996R entraîne un engrenage qui
-  actionne un bras d'ouverture (`armOpener`), lequel ouvre et ferme chaque
-  bras du carrousel.
+- **Ouverture / fermeture** : le servo MG996R entraîne un engrenage, qui déplace
+  le chariot `cartWithGear` (`armOpener`) ; son doigt pousse ou tire la vis du
+  bras sur ≈ 34 mm. **Sorti**, le bras reçoit la bande et plonge dans les bacs ;
+  **rentré** (vide), il reste au centre du carrousel. Voir
+  l'[animation](animations/#ouverture-et-fermeture-des-bras).
+- **Aimants** : chaque position est tenue par des aimants rectangulaires de
+  **1 mm d'épaisseur**, enchâssés dans le moyeu `sptArms_7`, dans le chariot du
+  bras (deux faces) et dans le bout du bras (`stopper_new`).
+- **Capteur de position** : le bout du bras porte `posPen_vertical`, qui passe
+  devant l'opto ROT placé **au-dessus du feed down**.
 - **Toute la visserie est en inox** : la chimie RA-4 est très corrosive,
   même pour l'aluminium. Le profilé alu de l'axe X/Y (500 mm) est recouvert
   d'un vernis, et il vaut mieux passer aussi une couche de **vernis en bombe
   sur les moteurs pas à pas** : sinon ils rouillent vite avec le RA-4.
+
 ![Vue éclatée d'un bras](../images/bras-eclate.jpg)
 
 Légende et autres sous-ensembles : [Vues éclatées](eclates/).
@@ -84,7 +92,9 @@ sous-dossiers :
 
 ## Vues de la machine
 
-- [Animation, vues complètes et vues éclatées légendées](eclates/) : boîtier, obturateur, avance
+- [Animations](animations/) : cycle complet, prise de vue, cutter, ouverture des
+  bras, développement.
+- [Vues complètes et vues éclatées légendées](eclates/) : boîtier, obturateur, avance
   du papier, cutter, carrousel, bras, axe Y, ouvreur, sortie.
 
 ## Bill of materials

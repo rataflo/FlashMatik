@@ -41,13 +41,21 @@ hands out the print.
   its outer side. An end stop (`stopper_new`) closes the end of the tubes:
   with the cart against it, the carrier sits above the tank.
   Each tube is ≈ 98 mm long (measured in the design).
-- **Opening / closing**: the MG996R servo drives a gear that moves an
-  opening lever (`armOpener`), which opens and closes each arm of the
-  carousel.
+- **Opening / closing**: the MG996R servo drives a gear that moves the
+  `cartWithGear` cart (`armOpener`); its finger pushes or pulls the arm's screw
+  over ≈ 34 mm. When **open**, the arm receives the strip and dips into the
+  tanks; when **closed** (empty), it stays in the centre of the carousel. See the
+  [animation](animations/#opening-and-closing-the-arms).
+- **Magnets**: each position is held by rectangular magnets, **1 mm thick**,
+  embedded in the `sptArms_7` hub, in the arm cart (both faces) and in the arm
+  tip (`stopper_new`).
+- **Position sensor**: the arm tip carries `posPen_vertical`, which passes in
+  front of the ROT opto placed **above the feed down**.
 - **All hardware is stainless steel**: RA-4 chemistry is very corrosive, even
   to aluminium. The X/Y aluminium extrusion (500 mm) is varnished, and it is
   best to also give the **stepper motors a coat of spray varnish**: otherwise
   they rust quickly with RA-4.
+
 ![Exploded view of an arm](../../images/bras-eclate.jpg)
 
 Key and other subassemblies: [Exploded views](eclates/).
@@ -86,7 +94,9 @@ reference:
 
 ## Views of the machine
 
-- [Animation, full views and captioned exploded views](eclates/): housing, shutter, paper
+- [Animations](animations/): full cycle, taking photos, cutter, arm opening,
+  development.
+- [Full views and captioned exploded views](eclates/): housing, shutter, paper
   feed, cutter, carousel, arm, Y axis, opener, delivery.
 
 ## Bill of materials

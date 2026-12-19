@@ -7,14 +7,7 @@ Views taken from the Fusion 360 model (SelfimatikV2 v292, camera v197). In the
 exploded views, parts are spread out to show how they fit together; colours only help tell them
 apart. Names `in code` are the part names in Fusion 360.
 
-## The machine in motion
-
-A simplified cycle, based on the model and the travel values of the firmware:
-311 mm travel, 35 mm agitation, rotation by one tank (25.7°). Speeds are not
-real. Arm opening and the waiting time between baths are not shown. The tanks
-and the delivery unit are transparent so that the strips can be seen.
-
-![Machine in motion](../../../images/mouvements-en.gif)
+To see the machine move: [Animations](../animations/).
 
 ## Full machine
 

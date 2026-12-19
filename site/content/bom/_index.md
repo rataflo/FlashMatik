@@ -85,6 +85,7 @@ la pin 7. Sur la MKS GEN_L, c'est a priori la sortie MOSFET **HE1** en 24 V
 | Poulies lisses | `PulleyGT2NoTeeth` ×5, imprimées | ✔ |
 | Douilles à billes | **LM6UU** : 2 par cart × 7 bras = **14**, plus celles du chariot Y / du rail (≈ 8 dans le design) | ✔ 14 pour les bras, total ≈ |
 | Roulements | McMaster 5972K91 ×3 ; **608** (8 × 22 × 7) ×2 pour l'arbre du cutter ; roulement **6008 ZZ** de l'obturateur (`sptZZ6008`) | ≈ |
+| Aimants des bras | Rectangulaires, **1 mm d'épaisseur**. 4 logements par bras dans le design (moyeu, chariot ×2, bout du bras) = **28**. Logement ≈ 21 × 11,5 mm, donc sans doute des aimants de 20 × 10 × 1 mm | ✔ épaisseur, ≈ format et quantité |
 | Barres des bras | **Inox Ø 6 mm**, 2 par bras = **14 barres** de ≈ **98 mm** (longueur mesurée dans le design v292, soit ≈ 1,4 m de tube plus les coupes), enchâssées dans `sptArms_7` après découpe au profil avec `cutToolForRod` | ✔ qté, ≈ longueur |
 | Autres tiges Ø 6 mm | 2 × 173 mm (coupe) ; 2 barres de ≈ 317 mm pour l'ouvreur (`armOpener`), Ø 6 mm à confirmer. Mesurées dans le design. **En inox** | ≈ |
 | Tige Ø 8 mm | `gearRod8mm` | longueur **?** |

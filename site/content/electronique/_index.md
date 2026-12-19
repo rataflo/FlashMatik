@@ -36,7 +36,7 @@ ref: "02"
 | Signal | Pin Mega | Note |
 |---|---|---|
 | Butée Y | 3 | + frein électromécanique pin 7 |
-| Opto ROT (H2010) | 6 | Recalage du carrousel |
+| Opto ROT (H2010) | 6 | Recalage du carrousel ; au-dessus du feed down, détecte le bout du bras |
 | Microswitch obturateur | 14 | |
 | Butée cisaille | 15 | |
 | Opto papier | 18 | |

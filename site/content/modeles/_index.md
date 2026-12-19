@@ -8,7 +8,7 @@ ref: "05"
 
 - **Fusion 360** (cloud) : design principal « **SelfimatikV2 v292** »
   (209 composants, 730 corps) + design « **camera v197** » (module photo).
-- Illustrations : [animation, vues complètes et éclatées](../mecanique/eclates/).
+- Illustrations : [animations](../mecanique/animations/), [vues complètes et éclatées](../mecanique/eclates/).
 - Le dépôt git contient les **exports** : STEP, STL, DXF.
 
 ## Exports STEP (dans cette doc)

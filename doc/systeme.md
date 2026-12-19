@@ -129,7 +129,10 @@ Autres éléments :
 - **Bras** (×7, tous dans Fusion depuis SelfimatikV2 v292) : 2 tubes inox Ø 6 par bras (≈ 98 mm), enchâssés dans le
   moyeu unique rotArm = `sptArms_7` (découpe au profil avec `3D/stl/tools/cutToolForRod`, lame de cutter trapézoïdale), cart à 2 LM6UU pris en sandwich
   qui glisse sur les barres et porte `arm_short`, avec le carrier (`carrier_Min1mm_gap1mm`) vissé côté extérieur ; butée `stopper_new` au bout. Ouverture / fermeture : servo → engrenage →
-  bras d'ouverture (`armOpener`). **Toute la visserie est en inox** (RA-4 corrosive, même pour l'alu) ; profilé alu X/Y de 500 mm verni ; moteurs pas à pas
+  chariot `cartWithGear` (`armOpener`), dont le doigt pousse ou tire la vis du bras (≈ 34 mm). Deux positions tenues par des
+  **aimants rectangulaires de 1 mm d'épaisseur** enchâssés dans `sptArms_7`, dans le chariot du bras (2 faces) et dans le bout du bras
+  (`stopper_new`). Sorti : reçoit la bande et plonge dans les bacs ; rentré (vide) : descend au centre, hors des bacs (rayon 126 mm contre 128,5 mm).
+  Le bout du bras (`posPen_vertical`) passe devant l'opto ROT, placé au-dessus du feed down. **Toute la visserie est en inox** (RA-4 corrosive, même pour l'alu) ; profilé alu X/Y de 500 mm verni ; moteurs pas à pas
   à protéger par une couche de vernis en bombe (ils rouillent vite avec le RA-4).
 - **Bacs de chimie** : 14 bacs de **2,25 L** achetés chez Autofoto Barcelona ; 3 bacs chauffés
   à 35 °C par une ceinture chauffante Autofoto (recommandée) ou des résistances d'aquarium

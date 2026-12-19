@@ -36,7 +36,7 @@ ref: "02"
 | Signal | Mega pin | Note |
 |---|---|---|
 | Y endstop | 3 | + electromagnetic brake pin 7 |
-| ROT opto (H2010) | 6 | Carousel re-homing |
+| ROT opto (H2010) | 6 | Carousel re-homing; above the feed down, detects the arm tip |
 | Shutter microswitch | 14 | |
 | Scissor endstop | 15 | |
 | Paper opto | 18 | |
