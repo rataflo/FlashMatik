@@ -21,6 +21,13 @@ hands out the print.
 > This site is the open-source **build file** of the FlashMatik:
 > mechanics, electronics, software, chemistry, 3D models.
 
+## See the machine
+
+<div class="grid feature">
+  <a class="card" href="mecanique/animations/"><img src="../images/vignette-animations.jpg" alt=""><h2>▶ Animations</h2><p>See the machine move: full cycle, taking photos, cutter, arm opening, development.</p></a>
+  <a class="card" href="mecanique/eclates/"><img src="../images/cutter-eclate.jpg" alt=""><h2>Exploded views</h2><p>Every part, with captions: housing, shutter, paper, cutter, carousel, arm, Y axis, delivery. Plus the full machine from all four sides.</p></a>
+</div>
+
 ## Sections
 
 <div class="grid">

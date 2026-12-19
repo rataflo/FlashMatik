@@ -11,6 +11,19 @@ voir le mécanisme. Pour les noms des pièces : [Vues de la machine](../eclates/
 
 ![Cycle complet de la machine](../../images/mouvements-fr.gif)
 
+Pour bien suivre, un seul bras (vert) travaille ici ; les six autres (gris) sont
+vides et fermés. L'enchaînement est celui du firmware :
+
+1. Quatre poses, avec l'avance du papier entre chaque.
+2. Le servo ouvre le bras qui attend sous le feed down.
+3. La lame coupe la bande.
+4. La bande descend dans le carrier.
+5. Le bras plonge dans le bac 1, remonte, tourne d'un bac, et ainsi de suite
+   jusqu'au bac 14 (passages 2 à 13 accélérés).
+6. En remontant du bac 14, la bande est prise par l'unité de sortie.
+7. Le bras vide revient sous le feed down.
+8. Le servo le referme.
+
 ## Prise de vue, avance du papier et découpe
 
 ![Prise de vue, avance du papier et découpe](../../images/anim-prise-de-vue-fr.gif)
@@ -58,6 +71,6 @@ Le moteur fait 220 pas, soit 396°. La poulie de 40 dents entraîne celle de
 
 ![Descente des bras, agitation et rotation](../../images/anim-developpement-fr.gif)
 
-Tous les bras descendent ensemble. Les bras sortis (verts) plongent dans les
-bacs. Les bras vides (rouges) restent rentrés : d'après le modèle, ils
+Tous les bras descendent ensemble. Le bras sorti (vert), qui porte la bande,
+plonge dans le bac. Les bras vides (gris) restent fermés : d'après le modèle, ils
 descendent au centre du carrousel, sans toucher les bains.

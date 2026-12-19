@@ -10,6 +10,11 @@ into a 20 × 4.x cm strip before development**. The strip goes through the
 chemistry carousel (**7 arms, 14 tanks of 2.25 L**), and the delivery unit
 hands out the print.
 
+<div class="grid feature">
+  <a class="card" href="animations/"><img src="../../images/vignette-animations.jpg" alt=""><h2>▶ Animations</h2><p>See the machine move: full cycle, taking photos, cutter, arm opening, development.</p></a>
+  <a class="card" href="eclates/"><img src="../../images/cutter-eclate.jpg" alt=""><h2>Exploded views</h2><p>Every part, with captions: housing, shutter, paper, cutter, carousel, arm, Y axis, delivery. Plus the full machine from all four sides.</p></a>
+</div>
+
 ## Axes and drives
 
 | Axis | Role | Motor | Homing | Key values |
@@ -91,13 +96,6 @@ reference:
 | `deliveryUnit/` | Paper delivery: structure, rails |
 | `common/` | Gear rods, reinforced rollers, heater holder |
 | `tests/`, `tools/` | Test parts and tooling |
-
-## Views of the machine
-
-- [Animations](animations/): full cycle, taking photos, cutter, arm opening,
-  development.
-- [Full views and captioned exploded views](eclates/): housing, shutter, paper
-  feed, cutter, carousel, arm, Y axis, opener, delivery.
 
 ## Bill of materials
 

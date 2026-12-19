@@ -21,6 +21,13 @@ l'unité de sortie livre le tirage.
 > Ce site est le **dossier de fabrication** open source du FlashMatik :
 > mécanique, électronique, logiciel, chimie, modèles 3D.
 
+## Voir la machine
+
+<div class="grid feature">
+  <a class="card" href="mecanique/animations/"><img src="images/vignette-animations.jpg" alt=""><h2>▶ Animations</h2><p>Voir la machine bouger : cycle complet, prise de vue, cutter, ouverture des bras, développement.</p></a>
+  <a class="card" href="mecanique/eclates/"><img src="images/cutter-eclate.jpg" alt=""><h2>Vues éclatées</h2><p>Toutes les pièces, avec légendes : boîtier, obturateur, papier, cutter, carrousel, bras, axe Y, sortie. Et la machine complète des quatre côtés.</p></a>
+</div>
+
 ## Sections
 
 <div class="grid">

@@ -11,6 +11,19 @@ For part names, see [Views of the machine](../eclates/).
 
 ![Full cycle of the machine](../../../images/mouvements-en.gif)
 
+To keep it readable, only one arm (green) is working here; the other six (grey)
+are empty and closed. The order is the one used by the firmware:
+
+1. Four shots, with a paper feed after each one.
+2. The servo opens the arm waiting under the feed down.
+3. The blade cuts the strip.
+4. The strip goes down into the carrier.
+5. The arm dips into tank 1, comes up, turns by one tank, and so on up to
+   tank 14 (tanks 2 to 13 are sped up).
+6. On the way up from tank 14, the delivery unit takes the strip.
+7. The empty arm comes back under the feed down.
+8. The servo closes it.
+
 ## Taking photos, feeding and cutting the paper
 
 ![Taking photos, feeding and cutting the paper](../../../images/anim-prise-de-vue-en.gif)
@@ -57,6 +70,6 @@ the shaft turns twice as far (792°) and pulls the cart over 88 mm.
 
 ![Arms going down, agitation and rotation](../../../images/anim-developpement-en.gif)
 
-All arms go down together. Open arms (green) dip into the tanks. Empty arms (red)
-stay closed: according to the model, they go down in the centre of the carousel
+All arms go down together. The open arm (green), which carries the strip, dips
+into the tank. Empty arms (grey) stay closed: according to the model, they go down in the centre of the carousel
 without touching the baths.

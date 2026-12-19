@@ -386,3 +386,9 @@ main img { max-width: 100%; height: auto; }
 
 .vues { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
 .vues p { margin: 0; }
+
+/* ---------- cartes illustrées (animations, vues éclatées) ---------- */
+.feature { margin: 18px 0 30px; }
+.feature .card { border: 2px solid var(--accent); }
+.feature .card img { display: block; width: 100%; height: 230px; margin: 0 0 14px; object-fit: contain; background: #fafafa; border: none; }
+.feature .card h2 { font-size: 17px; color: var(--accent); }

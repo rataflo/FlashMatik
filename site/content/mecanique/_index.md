@@ -10,6 +10,11 @@ pellicule. Le papier vient d'un **rouleau**, reçoit 4 poses, puis le cutter le
 carrousel de chimie (**7 bras, 14 bacs de 2,25 L**), et l'unité de sortie livre
 le tirage.
 
+<div class="grid feature">
+  <a class="card" href="animations/"><img src="../images/vignette-animations.jpg" alt=""><h2>▶ Animations</h2><p>Voir la machine bouger : cycle complet, prise de vue, cutter, ouverture des bras, développement.</p></a>
+  <a class="card" href="eclates/"><img src="../images/cutter-eclate.jpg" alt=""><h2>Vues éclatées</h2><p>Toutes les pièces, avec légendes : boîtier, obturateur, papier, cutter, carrousel, bras, axe Y, sortie. Et la machine complète des quatre côtés.</p></a>
+</div>
+
 ## Axes et entraînements
 
 | Axe | Rôle | Moteur | Recadrage (home) | Valeurs clés |
@@ -89,13 +94,6 @@ sous-dossiers :
 | `deliveryUnit/` | Sortie papier : structure, rails |
 | `common/` | Tiges d'engrenage, rouleaux renforcés, support résistance |
 | `tests/`, `tools/` | Pièces de test et outillage |
-
-## Vues de la machine
-
-- [Animations](animations/) : cycle complet, prise de vue, cutter, ouverture des
-  bras, développement.
-- [Vues complètes et vues éclatées légendées](eclates/) : boîtier, obturateur, avance
-  du papier, cutter, carrousel, bras, axe Y, ouvreur, sortie.
 
 ## Bill of materials
 
