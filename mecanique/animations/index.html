@@ -48,6 +48,19 @@ ne sont pas réelles. Certaines pièces sont transparentes ou masquées pour lai
 voir le mécanisme. Pour les noms des pièces : <a href="../eclates/">Vues de la machine</a>.</p>
 <h2 id="cycle-complet">Cycle complet</h2>
 <p><img src="../../images/mouvements-fr.gif" alt="Cycle complet de la machine"></p>
+<p>Pour bien suivre, un seul bras (vert) travaille ici ; les six autres (gris) sont
+vides et fermés. L&rsquo;enchaînement est celui du firmware :</p>
+<ol>
+<li>Quatre poses, avec l&rsquo;avance du papier entre chaque.</li>
+<li>Le servo ouvre le bras qui attend sous le feed down.</li>
+<li>La lame coupe la bande.</li>
+<li>La bande descend dans le carrier.</li>
+<li>Le bras plonge dans le bac 1, remonte, tourne d&rsquo;un bac, et ainsi de suite
+jusqu&rsquo;au bac 14 (passages 2 à 13 accélérés).</li>
+<li>En remontant du bac 14, la bande est prise par l&rsquo;unité de sortie.</li>
+<li>Le bras vide revient sous le feed down.</li>
+<li>Le servo le referme.</li>
+</ol>
 <h2 id="prise-de-vue-avance-du-papier-et-découpe">Prise de vue, avance du papier et découpe</h2>
 <p><img src="../../images/anim-prise-de-vue-fr.gif" alt="Prise de vue, avance du papier et découpe"></p>
 <ol>
@@ -87,8 +100,8 @@ place de l&rsquo;autre côté de la vis et ramène le bras contre le moyeu.</li>
 </ul>
 <h2 id="développement">Développement</h2>
 <p><img src="../../images/anim-developpement-fr.gif" alt="Descente des bras, agitation et rotation"></p>
-<p>Tous les bras descendent ensemble. Les bras sortis (verts) plongent dans les
-bacs. Les bras vides (rouges) restent rentrés : d&rsquo;après le modèle, ils
+<p>Tous les bras descendent ensemble. Le bras sorti (vert), qui porte la bande,
+plonge dans le bac. Les bras vides (gris) restent fermés : d&rsquo;après le modèle, ils
 descendent au centre du carrousel, sans toucher les bains.</p>
 
 </article>
