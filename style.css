@@ -383,3 +383,6 @@ hr { border: none; border-top: 1px dashed var(--line-soft); margin: 24px 0; }
 .disclaimer a { color: #1a1a1a; font-weight: 600; }
 
 main img { max-width: 100%; height: auto; }
+
+.vues { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.vues p { margin: 0; }

@@ -2,18 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>/FlashMatik/en/mecanique/eclates/</loc>
-    <xhtml:link
-                rel="alternate"
-                hreflang="fr"
-                href="/FlashMatik/mecanique/eclates/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="/FlashMatik/en/mecanique/eclates/"
-                />
-  </url><url>
     <loc>/FlashMatik/en/mecanique/</loc>
     <xhtml:link
                 rel="alternate"
@@ -24,6 +12,18 @@
                 rel="alternate"
                 hreflang="en"
                 href="/FlashMatik/en/mecanique/"
+                />
+  </url><url>
+    <loc>/FlashMatik/en/mecanique/eclates/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="fr"
+                href="/FlashMatik/mecanique/eclates/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="/FlashMatik/en/mecanique/eclates/"
                 />
   </url><url>
     <loc>/FlashMatik/en/mecanique/bom/</loc>
