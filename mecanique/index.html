@@ -128,15 +128,22 @@ bras courbe <code>arm_short</code>, sur lequel le <strong>carrier</strong> qui t
 vissé côté extérieur. Une butée (<code>stopper_new</code>) ferme le bout des tubes :
 chariot contre la butée, le carrier est au-dessus du bac.
 Chaque tube mesure ≈ 98 mm (mesuré dans le design).</li>
-<li><strong>Ouverture / fermeture</strong> : le servo MG996R entraîne un engrenage qui
-actionne un bras d&rsquo;ouverture (<code>armOpener</code>), lequel ouvre et ferme chaque
-bras du carrousel.</li>
+<li><strong>Ouverture / fermeture</strong> : le servo MG996R entraîne un engrenage, qui déplace
+le chariot <code>cartWithGear</code> (<code>armOpener</code>) ; son doigt pousse ou tire la vis du
+bras sur ≈ 34 mm. <strong>Sorti</strong>, le bras reçoit la bande et plonge dans les bacs ;
+<strong>rentré</strong> (vide), il reste au centre du carrousel. Voir
+l&rsquo;<a href="/FlashMatik/mecanique/animations/#ouverture-et-fermeture-des-bras">animation</a>.</li>
+<li><strong>Aimants</strong> : chaque position est tenue par des aimants rectangulaires de
+<strong>1 mm d&rsquo;épaisseur</strong>, enchâssés dans le moyeu <code>sptArms_7</code>, dans le chariot du
+bras (deux faces) et dans le bout du bras (<code>stopper_new</code>).</li>
+<li><strong>Capteur de position</strong> : le bout du bras porte <code>posPen_vertical</code>, qui passe
+devant l&rsquo;opto ROT placé <strong>au-dessus du feed down</strong>.</li>
 <li><strong>Toute la visserie est en inox</strong> : la chimie RA-4 est très corrosive,
 même pour l&rsquo;aluminium. Le profilé alu de l&rsquo;axe X/Y (500 mm) est recouvert
 d&rsquo;un vernis, et il vaut mieux passer aussi une couche de <strong>vernis en bombe
-sur les moteurs pas à pas</strong> : sinon ils rouillent vite avec le RA-4.
-<img src="../images/bras-eclate.jpg" alt="Vue éclatée d’un bras"></li>
+sur les moteurs pas à pas</strong> : sinon ils rouillent vite avec le RA-4.</li>
 </ul>
+<p><img src="../images/bras-eclate.jpg" alt="Vue éclatée d’un bras"></p>
 <p>Légende et autres sous-ensembles : <a href="/FlashMatik/mecanique/eclates/">Vues éclatées</a>.</p>
 <ul>
 <li>Affectation des bains : voir <a href="/FlashMatik/chimie/">Chimie</a>.</li>
@@ -194,7 +201,9 @@ sous-dossiers :</p>
 </table>
 <h2 id="vues-de-la-machine">Vues de la machine</h2>
 <ul>
-<li><a href="/FlashMatik/mecanique/eclates/">Animation, vues complètes et vues éclatées légendées</a> : boîtier, obturateur, avance
+<li><a href="/FlashMatik/mecanique/animations/">Animations</a> : cycle complet, prise de vue, cutter, ouverture des
+bras, développement.</li>
+<li><a href="/FlashMatik/mecanique/eclates/">Vues complètes et vues éclatées légendées</a> : boîtier, obturateur, avance
 du papier, cutter, carrousel, bras, axe Y, ouvreur, sortie.</li>
 </ul>
 <h2 id="bill-of-materials">Bill of materials</h2>
@@ -211,6 +220,8 @@ exactes des moteurs. Nomenclature complète : <a href="../bom/">BOM</a>.</div>
 
 <h2>Pages de cette section</h2>
 <ul>
+
+  <li><a href="/FlashMatik/mecanique/animations/">Animations</a></li>
 
   <li><a href="/FlashMatik/mecanique/bom/">BOM — design Fusion v286</a></li>
 

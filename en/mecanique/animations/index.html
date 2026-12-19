@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animations — FlashMatik</title>
+<meta name="description" content="FlashMatik build file — automatic analog photo booth: mechanics, electronics, software, paper chemistry, 3D models.">
+<link rel="stylesheet" href="/FlashMatik/style.css">
+<link rel="alternate" type="application/rss+xml" title="FlashMatik" href="/FlashMatik/en/index.xml">
+<link rel="alternate" hreflang="fr" href="/FlashMatik/mecanique/animations/">
+<link rel="alternate" hreflang="en" href="/FlashMatik/en/mecanique/animations/">
+</head>
+<body>
+<div class="sheet">
+
+<div class="disclaimer">⚠️ Warning: crappy AI-generated documentation (self-hosted server with open-source AI). Questions: <a href="https://www.instagram.com/no_filter_booth/">@no_filter_booth</a></div>
+
+<header class="docbar">
+  <span>FLASHMATIK — BUILD FILE</span>
+  <span class="langs"><a href="/FlashMatik/mecanique/animations/" hreflang="fr">FR</a> <b>EN</b> · DOC-FAB-001 · REV A</span>
+</header>
+
+<nav>
+  <a href="/FlashMatik/en/" >Home</a>
+  
+  <a href="/FlashMatik/en/mecanique/" class="active">Mechanics</a>
+  
+  <a href="/FlashMatik/en/electronique/" >Electronics</a>
+  
+  <a href="/FlashMatik/en/logiciel/" >Software</a>
+  
+  <a href="/FlashMatik/en/chimie/" >Chemistry</a>
+  
+  <a href="/FlashMatik/en/modeles/" >3D models</a>
+  
+  <a href="/FlashMatik/en/bom/" >BOM</a>
+  
+  <a href="/FlashMatik/en/documents/" >Documents</a>
+  
+</nav>
+
+<main>
+
+<article class="page">
+<h1>Animations</h1>
+<p>Animations made from the Fusion 360 model and the travel values of the firmware.
+Speeds are not real. Some parts are transparent or hidden to show the mechanism.
+For part names, see <a href="../eclates/">Views of the machine</a>.</p>
+<h2 id="full-cycle">Full cycle</h2>
+<p><img src="../../../images/mouvements-en.gif" alt="Full cycle of the machine"></p>
+<h2 id="taking-photos-feeding-and-cutting-the-paper">Taking photos, feeding and cutting the paper</h2>
+<p><img src="../../../images/anim-prise-de-vue-en.gif" alt="Taking photos, feeding and cutting the paper"></p>
+<ol>
+<li><strong>Exposure</strong>: the shutter is a half disc. One turn uncovers the opening once:
+the mirror reflects the light through the lens and onto the paper.</li>
+<li><strong>Feed</strong>: after each exposure the paper moves down 50 mm. The belt keeps the
+upper and lower rollers turning together.</li>
+<li><strong>Cut</strong>: after the 4th photo the strip moves down to the cutting position and
+the blade separates it from the roll (20 cm).</li>
+<li><strong>Delivery to the arm</strong>: the lower rollers push the strip into the carrier,
+then the roll rewinds to the position of the first exposure.</li>
+</ol>
+<p>The colours on the paper mark the 4 photos; in reality the image stays invisible
+until development.</p>
+<h2 id="cutter">Cutter</h2>
+<p><img src="../../../images/anim-cutter-en.gif" alt="How the cutter works"></p>
+<p>The motor makes 220 steps, or 396°. The 40-tooth pulley drives a 20-tooth one:
+the shaft turns twice as far (792°) and pulls the cart over 88 mm.</p>
+<h2 id="opening-and-closing-the-arms">Opening and closing the arms</h2>
+<p><img src="../../../images/anim-ouvreur-en.gif" alt="Opening and closing an arm with the servo"></p>
+<ul>
+<li><strong>Two positions, held by magnets.</strong> The arm slides ≈ 34 mm on its two tubes.
+Rectangular magnets, 1 mm thick, are embedded in the hub (<code>sptArms_7</code>), on both
+faces of the arm cart and in the arm tip (<code>stopper_new</code>). The arm therefore
+stays closed against the hub or open against the tip, with no load on the
+servo.</li>
+<li><strong>The sensor.</strong> The arm tip carries a small pin (<code>posPen_vertical</code>) that passes
+in front of the sensor placed above the feed down. The carousel stops a few
+steps later (<code>Stp center</code>), with the arm centred. The sensor is not in the
+model: it is drawn here schematically.</li>
+<li><strong>Opening.</strong> The servo turns the gear, which moves the <code>cartWithGear</code> cart. Its
+finger pushes the arm&rsquo;s screw outwards. The carrier is then under the paper
+feed down, ready to receive the strip.</li>
+<li><strong>Closing.</strong> When the arm comes back empty after development, the finger moves
+to the other side of the screw and brings the arm back against the hub.</li>
+</ul>
+<h2 id="development">Development</h2>
+<p><img src="../../../images/anim-developpement-en.gif" alt="Arms going down, agitation and rotation"></p>
+<p>All arms go down together. Open arms (green) dip into the tanks. Empty arms (red)
+stay closed: according to the model, they go down in the centre of the carousel
+without touching the baths.</p>
+
+</article>
+
+</main>
+
+<footer class="titleblock">
+  <div class="tb"><span>PROJECT</span>FlashMatik</div>
+  <div class="tb"><span>DOCUMENT</span>Build file</div>
+  <div class="tb"><span>SHEET</span>Animations</div>
+  <div class="tb"><span>SCALE</span>N.T.S.</div>
+  <div class="tb"><span>DATE</span>2026-12</div>
+  <div class="tb"><span>REV</span>A</div>
+  <div class="tb"><span>SOURCE</span>github.com/rataflo/FlashMatik</div>
+</footer>
+
+</div>
+</body>
+</html>

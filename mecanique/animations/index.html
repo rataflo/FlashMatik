@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animations — FlashMatik</title>
+<meta name="description" content="Dossier de fabrication du FlashMatik — cabine photo argentique automatique : mécanique, électronique, logiciel, chimie papier, modèles 3D.">
+<link rel="stylesheet" href="/FlashMatik/style.css">
+<link rel="alternate" type="application/rss+xml" title="FlashMatik" href="/FlashMatik/index.xml">
+<link rel="alternate" hreflang="fr" href="/FlashMatik/mecanique/animations/">
+<link rel="alternate" hreflang="en" href="/FlashMatik/en/mecanique/animations/">
+</head>
+<body>
+<div class="sheet">
+
+<div class="disclaimer">⚠️ Attention : documentation IA CACA (serveur auto-hébergé avec IA open source). Questions : <a href="https://www.instagram.com/no_filter_booth/">@no_filter_booth</a></div>
+
+<header class="docbar">
+  <span>FLASHMATIK — DOSSIER DE FABRICATION</span>
+  <span class="langs"><b>FR</b> <a href="/FlashMatik/en/mecanique/animations/" hreflang="en">EN</a> · DOC-FAB-001 · RÉV A</span>
+</header>
+
+<nav>
+  <a href="/FlashMatik/" >Accueil</a>
+  
+  <a href="/FlashMatik/mecanique/" class="active">Mécanique</a>
+  
+  <a href="/FlashMatik/electronique/" >Électronique</a>
+  
+  <a href="/FlashMatik/logiciel/" >Logiciel</a>
+  
+  <a href="/FlashMatik/chimie/" >Chimie</a>
+  
+  <a href="/FlashMatik/modeles/" >Modèles 3D</a>
+  
+  <a href="/FlashMatik/bom/" >BOM</a>
+  
+  <a href="/FlashMatik/documents/" >Documents</a>
+  
+</nav>
+
+<main>
+
+<article class="page">
+<h1>Animations</h1>
+<p>Animations tirées du modèle Fusion 360 et des courses du firmware. Les vitesses
+ne sont pas réelles. Certaines pièces sont transparentes ou masquées pour laisser
+voir le mécanisme. Pour les noms des pièces : <a href="../eclates/">Vues de la machine</a>.</p>
+<h2 id="cycle-complet">Cycle complet</h2>
+<p><img src="../../images/mouvements-fr.gif" alt="Cycle complet de la machine"></p>
+<h2 id="prise-de-vue-avance-du-papier-et-découpe">Prise de vue, avance du papier et découpe</h2>
+<p><img src="../../images/anim-prise-de-vue-fr.gif" alt="Prise de vue, avance du papier et découpe"></p>
+<ol>
+<li><strong>Pose</strong> : l&rsquo;obturateur est un demi-disque. Un tour découvre l&rsquo;ouverture une
+fois : la lumière est renvoyée par le miroir, traverse l&rsquo;objectif et expose
+le papier.</li>
+<li><strong>Avance</strong> : après chaque pose, le papier descend de 50 mm. Les rouleaux du
+haut et du bas tournent ensemble grâce à la courroie.</li>
+<li><strong>Coupe</strong> : après la 4e photo, la bande descend en position de coupe et la
+lame la sépare du rouleau (20 cm).</li>
+<li><strong>Sortie</strong> : les rouleaux du bas poussent la bande dans le carrier du bras,
+puis le rouleau se rembobine jusqu&rsquo;à la position de la première pose.</li>
+</ol>
+<p>Les couleurs sur le papier repèrent les 4 photos ; en vrai, l&rsquo;image reste
+invisible jusqu&rsquo;au développement.</p>
+<h2 id="cutter">Cutter</h2>
+<p><img src="../../images/anim-cutter-fr.gif" alt="Fonctionnement du cutter"></p>
+<p>Le moteur fait 220 pas, soit 396°. La poulie de 40 dents entraîne celle de
+20 dents : l&rsquo;arbre tourne deux fois plus (792°) et tire le chariot sur 88 mm.</p>
+<h2 id="ouverture-et-fermeture-des-bras">Ouverture et fermeture des bras</h2>
+<p><img src="../../images/anim-ouvreur-fr.gif" alt="Ouverture et fermeture d’un bras par le servo"></p>
+<ul>
+<li><strong>Deux positions, tenues par des aimants.</strong> Le bras coulisse de ≈ 34 mm sur ses
+deux tubes. Des aimants rectangulaires de 1 mm d&rsquo;épaisseur sont enchâssés dans
+le moyeu (<code>sptArms_7</code>), sur les deux faces du chariot du bras et dans le bout
+du bras (<code>stopper_new</code>). Le bras reste donc rentré contre le moyeu ou sorti
+contre le bout, sans que le servo force.</li>
+<li><strong>Le capteur.</strong> Le bout du bras porte un petit doigt (<code>posPen_vertical</code>) qui
+passe devant le capteur placé au-dessus du feed down. Le carrousel s&rsquo;arrête
+quelques pas plus loin (<code>Stp center</code>), bras centré. Le capteur n&rsquo;est pas dans
+le modèle : il est dessiné ici de façon schématique.</li>
+<li><strong>Ouverture.</strong> Le servo fait tourner l&rsquo;engrenage, qui déplace le chariot
+<code>cartWithGear</code>. Son doigt pousse la vis du bras vers l&rsquo;extérieur. Le carrier
+est alors sous la descente du papier, prêt à recevoir la bande.</li>
+<li><strong>Fermeture.</strong> Quand le bras revient vide après le développement, le doigt se
+place de l&rsquo;autre côté de la vis et ramène le bras contre le moyeu.</li>
+</ul>
+<h2 id="développement">Développement</h2>
+<p><img src="../../images/anim-developpement-fr.gif" alt="Descente des bras, agitation et rotation"></p>
+<p>Tous les bras descendent ensemble. Les bras sortis (verts) plongent dans les
+bacs. Les bras vides (rouges) restent rentrés : d&rsquo;après le modèle, ils
+descendent au centre du carrousel, sans toucher les bains.</p>
+
+</article>
+
+</main>
+
+<footer class="titleblock">
+  <div class="tb"><span>PROJET</span>FlashMatik</div>
+  <div class="tb"><span>DOCUMENT</span>Dossier de fabrication</div>
+  <div class="tb"><span>FEUILLE</span>Animations</div>
+  <div class="tb"><span>ÉCHELLE</span>N.T.S.</div>
+  <div class="tb"><span>DATE</span>2026-12</div>
+  <div class="tb"><span>RÉV</span>A</div>
+  <div class="tb"><span>SOURCE</span>github.com/rataflo/FlashMatik</div>
+</footer>
+
+</div>
+</body>
+</html>
