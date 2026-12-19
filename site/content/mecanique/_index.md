@@ -82,9 +82,9 @@ sous-dossiers :
 | `common/` | Tiges d'engrenage, rouleaux renforcés, support résistance |
 | `tests/`, `tools/` | Pièces de test et outillage |
 
-## Vues éclatées
+## Vues de la machine
 
-- [13 vues légendées des sous-ensembles](eclates/) : boîtier, obturateur, avance
+- [Animation, vues complètes et vues éclatées légendées](eclates/) : boîtier, obturateur, avance
   du papier, cutter, carrousel, bras, axe Y, ouvreur, sortie.
 
 ## Bill of materials

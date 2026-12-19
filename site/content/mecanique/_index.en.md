@@ -84,9 +84,9 @@ reference:
 | `common/` | Gear rods, reinforced rollers, heater holder |
 | `tests/`, `tools/` | Test parts and tooling |
 
-## Exploded views
+## Views of the machine
 
-- [13 captioned views of the subassemblies](eclates/): housing, shutter, paper
+- [Animation, full views and captioned exploded views](eclates/): housing, shutter, paper
   feed, cutter, carousel, arm, Y axis, opener, delivery.
 
 ## Bill of materials

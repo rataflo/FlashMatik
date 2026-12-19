@@ -1,15 +1,36 @@
 ---
-title: "Exploded views"
+title: "Views of the machine"
 weight: 10
 ---
 
-Views taken from the Fusion 360 model (SelfimatikV2 v292, camera v197). Parts
-are spread out to show how they fit together; colours only help tell them
+Views taken from the Fusion 360 model (SelfimatikV2 v292, camera v197). In the
+exploded views, parts are spread out to show how they fit together; colours only help tell them
 apart. Names `in code` are the part names in Fusion 360.
+
+## The machine in motion
+
+A simplified cycle, based on the model and the travel values of the firmware:
+311 mm travel, 35 mm agitation, rotation by one tank (25.7°). Speeds are not
+real. Arm opening and the waiting time between baths are not shown. The tanks
+and the delivery unit are transparent so that the strips can be seen.
+
+![Machine in motion](../../../images/mouvements-en.gif)
 
 ## Full machine
 
-![Full machine](../../../images/machine-ensemble.jpg)
+<div class="vues">
+
+![Front, left side](../../../images/machine-avant-gauche.jpg)
+
+![Front, right side](../../../images/machine-avant-droite.jpg)
+
+![Rear, left side](../../../images/machine-arriere-gauche.jpg)
+
+![Rear, right side](../../../images/machine-arriere-droite.jpg)
+
+</div>
+
+Front, left side · Front, right side · Rear, left side · Rear, right side.
 
 | No. | Part |
 |---:|---|
